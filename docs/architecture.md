@@ -23,11 +23,11 @@ UI components are placed in the `components/` folder. Key files include `ifc-vie
 
 ## IFC Parsing with web-ifc
 
-Browser-side parsing is handled by the `web-ifc` engine. The viewer initializes an `IfcAPI` instance and loads the WebAssembly modules from the CDN.
+Browser-side parsing is handled by the `web-ifc` engine. The viewer initializes an `IfcAPI` instance and loads the WebAssembly module from `public/wasm/web-ifc`. `scripts/copy-wasm.mjs` copies it there from the installed package before `npm run dev` and `npm run build`, so it always matches the JavaScript version.
 
 ```ts
 const ifcAPIInstance = new IfcAPI();
-ifcAPIInstance.SetWasmPath("https://cdn.jsdelivr.net/npm/web-ifc@0.0.70/", true);
+ifcAPIInstance.SetWasmPath("/wasm/web-ifc/", true);
 await ifcAPIInstance.Init();
 ```
 

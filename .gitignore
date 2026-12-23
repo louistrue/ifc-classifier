@@ -42,3 +42,5 @@ next-env.d.ts
 .env.test.local
 .env.production.local
 
+# copied from node_modules by scripts/copy-wasm.mjs
+/public/wasm/web-ifc/
