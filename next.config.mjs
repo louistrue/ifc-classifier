@@ -21,6 +21,7 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   // Do not write an AGENTS.md on every `next dev`
   agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;

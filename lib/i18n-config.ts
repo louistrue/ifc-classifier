@@ -27,6 +27,8 @@ i18n
     supportedLngs: ["en", "de", "fr", "it"],
     ns: ["common"],
     defaultNS: "common",
+    // "properties" is empty on purpose; without this its key is shown
+    returnEmptyString: true,
     backend: {
       loadPath: "/locales/{{lng}}/{{ns}}.json",
     },
