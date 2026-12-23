@@ -9,7 +9,8 @@ import { useTranslation } from "react-i18next";
 
 const Menubar = () => {
   const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
+  // resolvedTheme is what is shown, also when the setting is "system"
+  const { resolvedTheme, setTheme } = useTheme();
   const [isDocsModalOpen, setIsDocsModalOpen] = useState(false);
   const { t, i18n } = useTranslation();
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
@@ -127,11 +128,11 @@ const Menubar = () => {
               )}
             </div>
             <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               className="p-2 rounded-md hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring"
               aria-label={t('toggleTheme')}
             >
-              {theme === "dark" ? (
+              {resolvedTheme === "dark" ? (
                 <Sun className="h-6 w-6 text-foreground" />
               ) : (
                 <Moon className="h-6 w-6 text-foreground" />
