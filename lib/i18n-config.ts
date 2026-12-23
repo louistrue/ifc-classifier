@@ -27,6 +27,8 @@ i18n
     supportedLngs: ["en", "de", "fr", "it"],
     ns: ["common"],
     defaultNS: "common",
+    // "properties" is empty on purpose; without this its key is shown
+    returnEmptyString: true,
     detection: {
       // Browsers in Switzerland report "de-CH" or "fr-CH". Without the region
       // stripped, the exact match on <html lang="en"> wins over them.

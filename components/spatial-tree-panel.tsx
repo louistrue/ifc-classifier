@@ -52,6 +52,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { useSchemaPreview } from "@/lib/useSchemaPreview";
+import type { TFunction } from "i18next";
 import { useTranslation, Trans } from "react-i18next";
 import { SchemaReader } from "./schema-reader";
 
@@ -117,9 +118,9 @@ interface TreeNodeProps {
   expandedNodeKeys: Set<string>;
   toggleNodeExpansion: (nodeKey: string) => void;
   selectedNodeKeyForScroll: string | null;
-  selectedNodeActualRef: React.RefObject<HTMLDivElement> | null;
+  selectedNodeActualRef: React.RefObject<HTMLDivElement | null> | null;
   modelID: number | null;
-  t: (key: string, options?: any) => string;
+  t: TFunction;
   searchQuery: string;
 }
 
@@ -519,14 +520,14 @@ interface TypesTreePanelProps {
   searchQuery: string;
   expandedNodeKeys: Set<string>;
   toggleNodeExpansion: (key: string) => void;
-  selectedNodeRef: React.RefObject<HTMLDivElement>;
+  selectedNodeRef: React.RefObject<HTMLDivElement | null>;
   selectedNodeKeyForScroll: string | null;
   setSelectedNodeKeyForScroll: (key: string | null) => void;
   isUserBrowsingTree: boolean;
   isNewSelection: (current: SelectedElementInfo | null, previous: SelectedElementInfo | null) => boolean;
   lastSelectedElement: SelectedElementInfo | null;
   setLastSelectedElement: (element: SelectedElementInfo | null) => void;
-  t: (key: string, options?: any) => string;
+  t: TFunction;
   lang: string;
 }
 
@@ -1586,7 +1587,7 @@ export function SpatialTreePanel() {
                 t={t}
                 i18nKey="models.confirmRemoveModel"
                 values={{ name: modelToRemove.name }}
-                components={{ name: <span className="font-semibold text-foreground" /> }}
+                components={{ code: <span className="font-semibold text-foreground" /> }}
               />
             </DialogDescription>
             <DialogFooter className="mt-6 sm:justify-end gap-2">
@@ -1602,7 +1603,7 @@ export function SpatialTreePanel() {
                 onClick={confirmRemove}
                 className="sm:w-auto w-full"
               >
-                {t("buttons.removeModel", { name: modelToRemove.name })}
+                {t("modelViewer.removeModel", { name: modelToRemove.name })}
               </Button>
             </DialogFooter>
           </DialogContent>

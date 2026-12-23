@@ -19,6 +19,9 @@ const nextConfig = {
   },
   // This is required to support PostHog trailing slash API requests
   skipTrailingSlashRedirect: true,
+  // Do not write an AGENTS.md on every `next dev`
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;

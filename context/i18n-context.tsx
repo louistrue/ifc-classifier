@@ -1,18 +1,19 @@
 "use client";
 import React, { createContext, useContext, useEffect } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Language } from "@/lib/i18n";
 
 interface I18nContextProps {
   lang: Language;
   setLang: (l: Language) => void;
-  t: (key: string, options?: any) => string;
+  t: TFunction;
 }
 
 const I18nContext = createContext<I18nContextProps>({
   lang: "en",
   setLang: () => { },
-  t: (key: string) => key,
+  t: ((key: string) => key) as unknown as TFunction,
 });
 
 export const I18nProvider = ({ children }: { children: React.ReactNode }) => {

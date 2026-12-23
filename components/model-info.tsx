@@ -33,6 +33,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useSchemaPreview } from "@/lib/useSchemaPreview";
 import { SchemaReader } from "./schema-reader";
@@ -67,7 +68,7 @@ const renderPropertyValue = (
   value: any,
   keyHint?: string,
   ifcApi?: IfcAPI | null,
-  t?: (key: string, options?: any) => string,
+  t?: TFunction,
 ): React.ReactNode => {
   const lowerKeyHint = keyHint?.toLowerCase();
 
@@ -202,7 +203,7 @@ interface PropertyRowProps {
   propValue: any;
   icon?: React.ReactNode;
   copyValue?: string;
-  t?: (key: string, options?: any) => string;
+  t?: TFunction;
 }
 
 const PropertyRow: React.FC<PropertyRowProps> = ({
