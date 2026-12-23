@@ -1436,6 +1436,10 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const removeIFCModel = useCallback(
     (id: string) => {
+      // Elements of the removed model must not stay selected: they could still
+      // be assigned to a classification.
+      const removedModelID = loadedModels.find((m) => m.id === id)?.modelID;
+      setSelectedElements((prev) => prev.filter((el) => el.modelID !== removedModelID));
       setLoadedModels((prev) => {
         const filtered = prev.filter((m) => {
           if (m.id === id && m.modelID !== null && ifcApiInternal) {
@@ -1448,7 +1452,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
             }
             setAvailableCategoriesInternal((prevCats) => {
               const newCats = { ...prevCats };
-              if (m.modelID) delete newCats[m.modelID];
+              if (m.modelID !== null) delete newCats[m.modelID];
               return newCats;
             });
           }
@@ -1475,6 +1479,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       setLoadedModels,
       setAvailableCategoriesInternal,
       setSelectedElement,
+      setSelectedElements,
       setElementPropertiesInternal,
     ],
   );
