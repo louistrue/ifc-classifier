@@ -83,19 +83,25 @@ export class IFCElementExtractor {
             let processedCount = 0;
             let validElementCount = 0;
             let errorCount = 0;
+            const typeNames = new Map<number, string>();
 
             for (let i = 0; i < totalLines; i++) {
                 const expressID = allLines.get(i);
                 processedCount++;
 
                 try {
-                    const element = ifcApi.GetLine(modelID, expressID, false);
-                    if (element && element.type) {
-                        const typeName = ifcApi.GetNameFromTypeCode(element.type);
+                    // The type alone, without parsing the line
+                    const typeCode = ifcApi.GetLineType(modelID, expressID);
+                    if (typeCode) {
+                        let typeName = typeNames.get(typeCode);
+                        if (typeName === undefined) {
+                            typeName = ifcApi.GetNameFromTypeCode(typeCode);
+                            typeNames.set(typeCode, typeName);
+                        }
                         allElements.push({
                             expressID,
                             type: typeName,
-                            typeCode: element.type
+                            typeCode
                         });
                         validElementCount++;
                     }
@@ -207,6 +213,29 @@ export class IFCElementExtractor {
         this.checkMemoryUsage();
 
         return allElements;
+    }
+
+    /**
+     * Get the lines that are IFC objects or types, leaving out geometry,
+     * property sets, relationships and other resources
+     */
+    static getObjects(ifcApi: IfcAPI, modelID: number): IFCElement[] {
+        const objectTypes = new Map<number, boolean>();
+        return this.getAllElements(ifcApi, modelID).filter(({ expressID, typeCode }) => {
+            let isObject = objectTypes.get(typeCode);
+            if (isObject === undefined) {
+                // Attributes of IfcObject (and IfcProject) and of IfcTypeObject
+                let line;
+                try {
+                    line = ifcApi.GetLine(modelID, expressID, false);
+                } catch {
+                    return false; // unreadable itself, but the next of its type may not be
+                }
+                isObject = "ObjectType" in line || "HasPropertySets" in line;
+                objectTypes.set(typeCode, isObject);
+            }
+            return isObject;
+        });
     }
 
     /**

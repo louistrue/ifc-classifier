@@ -51,6 +51,9 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
+import { ElementSet } from "@/lib/element-set";
+import { descendantIds, visibleTreeRows, type TreeRow } from "@/lib/tree-rows";
+import { FixedSizeList, type ListChildComponentProps } from "react-window";
 import { useSchemaPreview } from "@/lib/useSchemaPreview";
 import type { TFunction } from "i18next";
 import { useTranslation, Trans } from "react-i18next";
@@ -91,16 +94,6 @@ const getNodeKey = (
   return `${modelID}-${node.expressID}`;
 };
 
-const gatherDescendantIds = (node: SpatialStructureNode): number[] => {
-  let ids: number[] = [node.expressID];
-  if (node.children && node.children.length > 0) {
-    node.children.forEach((child) => {
-      ids = ids.concat(gatherDescendantIds(child));
-    });
-  }
-  return ids;
-};
-
 interface PathFindingResult {
   pathKeys: string[];
   storeyKey: string | null;
@@ -117,9 +110,6 @@ interface TreeNodeProps {
   onAttemptRemoveModel?: (modelId: string, modelName: string) => void;
   expandedNodeKeys: Set<string>;
   toggleNodeExpansion: (nodeKey: string) => void;
-  selectedNodeKeyForScroll: string | null;
-  selectedNodeActualRef: React.RefObject<HTMLDivElement | null> | null;
-  modelID: number | null;
   t: TFunction;
   searchQuery: string;
 }
@@ -134,9 +124,6 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   onAttemptRemoveModel,
   expandedNodeKeys,
   toggleNodeExpansion,
-  selectedNodeKeyForScroll,
-  selectedNodeActualRef,
-  modelID,
   t,
   searchQuery,
 }) => {
@@ -150,8 +137,8 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   } = useIFCContext();
   const { i18n } = useTranslation();
   const lang = i18n.language === "de" ? "de" : "en";
-  const memoizedChildren = useMemo(() => node.children || [], [node.children]);
 
+  const [tooltipOpen, setTooltipOpen] = useState(false);
   const [schemaReaderOpen, setSchemaReaderOpen] = useState(false);
 
   const currentModelIDForNode = isRootModelNode
@@ -160,22 +147,13 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   const nodeKey = getNodeKey(node, currentModelIDForNode, isRootModelNode);
   const isExpanded = expandedNodeKeys.has(nodeKey);
 
-  // Check if this node should be scrolled to
-  const shouldScrollToThisNode = selectedNodeKeyForScroll === nodeKey;
-
-  // Debug logging for ref attachment
-  useEffect(() => {
-    if (shouldScrollToThisNode) {
-    }
-  }, [shouldScrollToThisNode, nodeKey, node.expressID, node.type]);
-
   const isModelHidden = isRootModelNode
     ? hiddenModelIds.includes(modelFileInfo.id)
     : false;
 
   const storeyDescendantIds = useMemo(() => {
     if (node.type.includes("STOREY")) {
-      return gatherDescendantIds(node);
+      return descendantIds(node);
     }
     return [] as number[];
   }, [node]);
@@ -183,11 +161,9 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   const isStoreyHidden = useMemo(() => {
     if (!node.type.includes("STOREY") || modelFileInfo.modelID === null)
       return false;
-    return storeyDescendantIds.every((id) =>
-      userHiddenElements.some(
-        (el) => el.modelID === modelFileInfo.modelID && el.expressID === id,
-      ),
-    );
+    if (userHiddenElements.length < storeyDescendantIds.length) return false;
+    const hidden = new ElementSet(userHiddenElements).idsIn(modelFileInfo.modelID);
+    return storeyDescendantIds.every((id) => hidden.has(id));
   }, [
     userHiddenElements,
     storeyDescendantIds,
@@ -305,7 +281,9 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   const naturalNameResult = getNaturalIfcClassName(originalIfcType, lang);
   const naturalIfcName = naturalNameResult?.name ?? "";
   const schemaUrl = naturalNameResult?.schemaUrl ?? "";
-  const { preview: schemaPreview, loading: schemaLoading, error: schemaError } = useSchemaPreview(schemaUrl);
+  const { preview: schemaPreview, loading: schemaLoading, error: schemaError } = useSchemaPreview(
+    tooltipOpen || schemaReaderOpen ? schemaUrl : undefined,
+  );
 
   const openSchemaReader = () => {
     if (schemaUrl) {
@@ -337,7 +315,6 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   return (
     <>
       <div
-        ref={shouldScrollToThisNode ? selectedNodeActualRef : null}
         className={cn(
           "flex items-center py-1.5 px-2 rounded-md hover:bg-accent group transition-colors",
           isSelected && "bg-accent text-accent-foreground font-semibold",
@@ -369,7 +346,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
         )}
         {getIcon(originalIfcType)}
         <TooltipProvider delayDuration={300}>
-          <Tooltip>
+          <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
             <TooltipTrigger asChild>
               <span className="truncate flex-grow">{displayName}</span>
             </TooltipTrigger>
@@ -433,7 +410,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
-        {!memoizedChildren.length && <div className="w-4 mr-1 flex-shrink-0" />}
+        {!node.children?.length && <div className="w-4 mr-1 flex-shrink-0" />}
         {isRootModelNode && (
           <Button
             variant="ghost"
@@ -477,36 +454,86 @@ const TreeNode: React.FC<TreeNodeProps> = ({
         )}
       </div>
 
-      {isExpanded && memoizedChildren.map((child, index) => (
-        <TreeNode
-          key={getNodeKey(child, modelID)}
-          node={child}
-          level={level + 1}
-          onSelectNode={onSelectNode}
-          selectedElementInfo={selectedElementInfo}
-          isRootModelNode={false}
-          modelFileInfo={modelFileInfo}
-          onAttemptRemoveModel={onAttemptRemoveModel}
-          expandedNodeKeys={expandedNodeKeys}
-          toggleNodeExpansion={toggleNodeExpansion}
-          selectedNodeKeyForScroll={selectedNodeKeyForScroll}
-          selectedNodeActualRef={selectedNodeActualRef}
-          modelID={modelID}
-          t={t}
-          searchQuery={searchQuery}
+      {schemaReaderOpen && (
+        <SchemaReader
+          isOpen
+          onClose={() => setSchemaReaderOpen(false)}
+          schemaUrl={schemaUrl}
+          ifcClassName={naturalIfcName || originalIfcType}
+          initialPreview={schemaPreview || undefined}
         />
-      ))}
-
-      <SchemaReader
-        isOpen={schemaReaderOpen}
-        onClose={() => setSchemaReaderOpen(false)}
-        schemaUrl={schemaUrl}
-        ifcClassName={naturalIfcName || originalIfcType}
-        initialPreview={schemaPreview || undefined}
-      />
+      )}
     </>
   );
 };
+
+const TREE_ROW_HEIGHT = 36;
+
+type ModelFileInfo = NonNullable<TreeNodeProps["modelFileInfo"]>;
+
+type SpatialRow = TreeRow<SpatialStructureNode> & { model: ModelFileInfo };
+
+type SpatialRowData = Omit<
+  TreeNodeProps,
+  "node" | "level" | "isRootModelNode" | "modelFileInfo"
+> & { rows: SpatialRow[] };
+
+function SpatialTreeRow({ index, style, data }: ListChildComponentProps<SpatialRowData>) {
+  const { rows, ...props } = data;
+  const { node, level, model } = rows[index];
+  return (
+    <div style={style}>
+      <TreeNode
+        {...props}
+        node={node}
+        level={level}
+        isRootModelNode={level === 0}
+        modelFileInfo={model}
+      />
+    </div>
+  );
+}
+
+/** Mounts only the rows in view: a storey can hold tens of thousands. */
+function SpatialTreeList({
+  scrollToKey,
+  ...data
+}: SpatialRowData & { scrollToKey: string | null }) {
+  const { rows } = data;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<FixedSizeList<SpatialRowData>>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new ResizeObserver(() => setHeight(container.clientHeight));
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!scrollToKey) return;
+    const index = rows.findIndex((row) => row.key === scrollToKey);
+    if (index >= 0) listRef.current?.scrollToItem(index, "center");
+  }, [scrollToKey, rows]);
+
+  return (
+    <div ref={containerRef} className="flex-1 min-h-0 overflow-hidden">
+      <FixedSizeList
+        ref={listRef}
+        width="100%"
+        height={height}
+        itemCount={rows.length}
+        itemSize={TREE_ROW_HEIGHT}
+        itemKey={(index, { rows }) => rows[index].key}
+        itemData={data}
+      >
+        {SpatialTreeRow}
+      </FixedSizeList>
+    </div>
+  );
+}
 
 // TypesTreePanel component for the types view
 interface TypesTreePanelProps {
@@ -1285,6 +1312,24 @@ export function SpatialTreePanel() {
     });
   }, [loadedModels, deferredSearchQuery, filterTree]);
 
+  const spatialRows = useMemo(
+    () =>
+      filteredModels.flatMap((entry): SpatialRow[] => {
+        if (!entry.filteredTree) return [];
+        const root: SpatialStructureNode = {
+          expressID: -1,
+          type: "MODEL_FILE",
+          Name: entry.name,
+          children: [entry.filteredTree],
+        };
+        const model = { id: entry.id, name: entry.name, modelID: entry.modelID };
+        return visibleTreeRows(root, expandedNodeKeys, (node, level) =>
+          getNodeKey(node, entry.modelID, level === 0),
+        ).map((row) => ({ ...row, model }));
+      }),
+    [filteredModels, expandedNodeKeys],
+  );
+
   useEffect(() => {
     // Only handle spatial tree selection when in spatial view mode
     if (viewMode !== 'spatial') return;
@@ -1448,7 +1493,7 @@ export function SpatialTreePanel() {
   }
 
   return (
-    <div className="flex-1 overflow-auto flex flex-col">
+    <div className="h-full overflow-hidden flex flex-col">
       {/* View Switcher Tabs */}
       <div className="p-2 border-b">
         <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as ViewMode)}>
@@ -1474,75 +1519,31 @@ export function SpatialTreePanel() {
 
       {/* Content Area */}
       {viewMode === 'spatial' ? (
-        <div className="flex-1 p-0 space-y-0 overflow-y-auto text-xs">
-          {filteredModels.map((modelEntry) => {
-            if (!modelEntry.spatialTree && modelEntry.modelID === null) {
-              return (
-                <div
-                  key={modelEntry.id}
-                  className="p-2 text-sm text-foreground/80 flex items-center gap-2"
-                >
-                  <span className="animate-pulse block w-2 h-2 bg-foreground/40 rounded-full"></span>
-                  <span className="text-base font-medium">
-                    {t('modelInitializing', { name: modelEntry.name })}
-                  </span>
-                </div>
-              );
-            }
-            if (!modelEntry.spatialTree && modelEntry.modelID !== null) {
-              return (
-                <div
-                  key={modelEntry.id}
-                  className="p-2 text-sm text-foreground/80 flex items-center gap-2"
-                >
-                  <span className="animate-pulse block w-2 h-2 bg-foreground/40 rounded-full"></span>
-                  <span className="text-base font-medium">
-                    {t('modelLoadingStructure', { name: modelEntry.name })}
-                  </span>
-                </div>
-              );
-            }
-            const treeToRender = deferredSearchQuery.trim()
-              ? modelEntry.filteredTree
-              : modelEntry.spatialTree;
-            if (treeToRender) {
-              const modelRootNodeForTree: SpatialStructureNode = {
-                expressID: -1,
-                type: "MODEL_FILE",
-                Name: modelEntry.name,
-                children: [treeToRender],
-              };
-              const modelRootKey = getNodeKey(
-                modelRootNodeForTree,
-                modelEntry.modelID,
-                true,
-              );
-              return (
-                <TreeNode
-                  key={modelRootKey}
-                  node={modelRootNodeForTree}
-                  level={0}
-                  onSelectNode={handleNodeSelection}
-                  selectedElementInfo={selectedElement}
-                  isRootModelNode={true}
-                  modelFileInfo={{
-                    id: modelEntry.id,
-                    name: modelEntry.name,
-                    modelID: modelEntry.modelID,
-                  }}
-                  onAttemptRemoveModel={handleAttemptRemoveModel}
-                  expandedNodeKeys={expandedNodeKeys}
-                  toggleNodeExpansion={toggleNodeExpansion}
-                  selectedNodeKeyForScroll={selectedNodeKeyForScroll}
-                  selectedNodeActualRef={selectedNodeRef}
-                  modelID={modelEntry.modelID}
-                  t={t}
-                  searchQuery={searchQuery}
-                />
-              );
-            }
-            return null;
-          })}
+        <div className="flex-1 min-h-0 flex flex-col text-xs">
+          <SpatialTreeList
+            rows={spatialRows}
+            scrollToKey={selectedNodeKeyForScroll}
+            onSelectNode={handleNodeSelection}
+            selectedElementInfo={selectedElement}
+            onAttemptRemoveModel={handleAttemptRemoveModel}
+            expandedNodeKeys={expandedNodeKeys}
+            toggleNodeExpansion={toggleNodeExpansion}
+            t={t}
+            searchQuery={searchQuery}
+          />
+          {filteredModels
+            .filter((entry) => !entry.spatialTree)
+            .map((entry) => (
+              <div
+                key={entry.id}
+                className="p-2 text-sm text-foreground/80 flex items-center gap-2"
+              >
+                <span className="animate-pulse block w-2 h-2 bg-foreground/40 rounded-full"></span>
+                <span className="text-base font-medium">
+                  {t(entry.modelID === null ? 'modelInitializing' : 'modelLoadingStructure', { name: entry.name })}
+                </span>
+              </div>
+            ))}
         </div>
       ) : (
         <TypesTreePanel

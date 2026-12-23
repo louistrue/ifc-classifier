@@ -8,11 +8,13 @@ import {
   useEffect,
   useLayoutEffect,
   Fragment,
+  Suspense,
+  useMemo,
   forwardRef,
   useImperativeHandle,
   useCallback,
 } from "react";
-import { Canvas, useThree, useFrame } from "@react-three/fiber";
+import { Canvas, invalidate, useThree, useFrame } from "@react-three/fiber";
 import { OrbitControls, Environment } from "@react-three/drei";
 import { IFCModel } from "@/components/ifc-model";
 import { ClassificationPanel } from "@/components/classification-panel";
@@ -62,6 +64,8 @@ import { IFCContextProvider } from "@/context/ifc-context";
 import { IfcAPI, Properties } from "web-ifc";
 import { SpatialTreePanel } from "@/components/spatial-tree-panel";
 import { cn } from "@/lib/utils";
+import { ElementSet } from "@/lib/element-set";
+import { FixedSizeList, type ListChildComponentProps } from "react-window";
 import { updateSavedModels, type ModelSource } from "@/lib/demo-models";
 import * as THREE from "three";
 import {
@@ -217,7 +221,7 @@ function ViewToolbar({
 }: ViewToolbarProps) {
   const {
     selectedElements,
-    toggleUserHideElement,
+    toggleUserHideElements,
     userHiddenElements,
     loadedModels,
     clearSelection,
@@ -235,7 +239,7 @@ function ViewToolbar({
 
       // Then hide the elements - they will disappear immediately
       // since they're no longer selected
-      elementsToHide.forEach((el) => toggleUserHideElement(el));
+      toggleUserHideElements(elementsToHide);
     }
   };
 
@@ -340,9 +344,57 @@ function ViewToolbar({
   );
 }
 
+interface SelectionRowData {
+  elements: SelectedElementInfo[];
+  selected: ElementSet;
+}
+
+function SelectionRow({ index, style, data }: ListChildComponentProps<SelectionRowData>) {
+  const { getElementPropertiesCached, toggleElementSelection } = useIFCContext();
+  const element = data.elements[index];
+  const [name, setName] = useState("");
+
+  useEffect(() => {
+    let mounted = true;
+    getElementPropertiesCached(element.modelID, element.expressID).then((p) => {
+      if (mounted) setName(String(p?.attributes?.Name?.value || p?.attributes?.Name || element.expressID));
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [element, getElementPropertiesCached]);
+
+  const toggle = () => toggleElementSelection(element, true); // additive
+
+  return (
+    <div
+      style={style}
+      className="flex items-center gap-2 hover:bg-accent/50 rounded px-2 transition-colors"
+    >
+      <Checkbox
+        checked={data.selected.has(element)}
+        onCheckedChange={toggle}
+        className="h-3.5 w-3.5 flex-shrink-0"
+      />
+      <label
+        className="text-xs truncate flex-1 cursor-pointer select-none"
+        title={name}
+        onClick={(e) => {
+          e.preventDefault();
+          toggle();
+        }}
+      >
+        {name || `#${element.expressID}`}
+      </label>
+    </div>
+  );
+}
+
+const SELECTION_ROW_HEIGHT = 26;
+const SELECTION_LIST_HEIGHT = 200;
+
 function SelectionListOverlay() {
-  const { selectedElements, loadedModels, getElementPropertiesCached, toggleElementSelection } = useIFCContext();
-  const [names, setNames] = useState<Record<string, string>>({});
+  const { selectedElements, loadedModels } = useIFCContext();
   const [displayElements, setDisplayElements] = useState<SelectedElementInfo[]>([]);
 
   // Update display elements when selection changes
@@ -350,92 +402,43 @@ function SelectionListOverlay() {
     if (selectedElements.length === 0) {
       // Only clear the display list when no elements are selected
       setDisplayElements([]);
-      setNames({});
     } else if (selectedElements.length > 1) {
       // Add new elements to display list if they're not already there
       setDisplayElements(prev => {
         // Deselected rows stay so they can be ticked again, unless their model is gone
-        const newElements = prev.filter(el =>
-          loadedModels.some(model => model.modelID === el.modelID)
-        );
+        const modelIDs = new Set(loadedModels.map(model => model.modelID));
+        const newElements = prev.filter(el => modelIDs.has(el.modelID));
+        const listed = new ElementSet(newElements);
         selectedElements.forEach(el => {
-          const exists = newElements.some(
-            existing => existing.modelID === el.modelID && existing.expressID === el.expressID
-          );
-          if (!exists) {
-            newElements.push(el);
-          }
+          if (listed.add(el)) newElements.push(el);
         });
         return newElements;
       });
     }
   }, [selectedElements, loadedModels]);
 
-  // Fetch names for display elements
-  useEffect(() => {
-    if (displayElements.length === 0) return;
-
-    let mounted = true;
-    Promise.all(
-      displayElements.map((el) =>
-        getElementPropertiesCached(el.modelID, el.expressID).then((p) => ({
-          key: `${el.modelID}-${el.expressID}`,
-          name: p?.attributes?.Name?.value || p?.attributes?.Name || `${el.expressID}`,
-        })),
-      )
-    ).then((res) => {
-      if (!mounted) return;
-      const map: Record<string, string> = {};
-      res.forEach((r) => {
-        map[r.key] = r.name;
-      });
-      setNames(map);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [displayElements, getElementPropertiesCached]);
+  const rowData = useMemo(
+    () => ({ elements: displayElements, selected: new ElementSet(selectedElements) }),
+    [displayElements, selectedElements]
+  );
 
   if (selectedElements.length <= 1) return null;
 
-  const handleToggleElement = (element: SelectedElementInfo) => {
-    toggleElementSelection(element, true); // Use additive mode to toggle selection
-  };
-
   return (
-    <div className="absolute top-2 right-2 z-20 max-h-60 overflow-y-auto p-3 bg-background/90 backdrop-blur-sm border border-border rounded-lg shadow-lg pointer-events-auto">
+    <div className="absolute top-2 right-2 z-20 p-3 bg-background/90 backdrop-blur-sm border border-border rounded-lg shadow-lg pointer-events-auto">
       <div className="text-xs font-medium mb-2 text-muted-foreground">
         Selected Elements ({selectedElements.length})
       </div>
-      <div className="space-y-1">
-        {displayElements.map((el) => {
-          const key = `${el.modelID}-${el.expressID}`;
-          const isSelected = selectedElements.some(
-            (sel) => sel.modelID === el.modelID && sel.expressID === el.expressID
-          );
-          return (
-            <div
-              key={key}
-              className="flex items-center gap-2 hover:bg-accent/50 rounded px-2 py-1 transition-colors"
-            >
-              <Checkbox
-                checked={isSelected}
-                onCheckedChange={() => handleToggleElement(el)}
-                className="h-3.5 w-3.5 flex-shrink-0"
-              />
-              <label
-                className="text-xs truncate flex-1 cursor-pointer select-none"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleToggleElement(el);
-                }}
-              >
-                {names[key] || `#${el.expressID}`}
-              </label>
-            </div>
-          );
-        })}
-      </div>
+      <FixedSizeList
+        width={220}
+        height={Math.min(SELECTION_LIST_HEIGHT, displayElements.length * SELECTION_ROW_HEIGHT)}
+        itemCount={displayElements.length}
+        itemSize={SELECTION_ROW_HEIGHT}
+        itemKey={(index, { elements }) => `${elements[index].modelID}-${elements[index].expressID}`}
+        itemData={rowData}
+      >
+        {SelectionRow}
+      </FixedSizeList>
     </div>
   );
 }
@@ -454,6 +457,12 @@ const SceneCapture = ({ onSceneCapture }: { onSceneCapture: (scene: THREE.Scene)
     onSceneCapture(scene);
   }, [scene, onSceneCapture]);
 
+  return null;
+};
+
+// The canvas only draws when something changed. A lazily loaded sibling has to ask for it.
+const RenderOnMount = () => {
+  useEffect(() => invalidate(), []);
   return null;
 };
 
@@ -486,6 +495,7 @@ const CameraActionsController = forwardRef<CameraActions, {}>((props, ref) => {
       startTarget: (controls as any).target.clone(),
       endTarget,
     };
+    invalidate();
   };
 
   useFrame(() => {
@@ -508,6 +518,7 @@ const CameraActionsController = forwardRef<CameraActions, {}>((props, ref) => {
     );
     camera.lookAt((controls as any).target); // Keep camera looking at the interpolated target
     (controls as any).update();
+    invalidate(); // Next step of the animation
 
     if (progress >= 1) {
       animationRef.current.active = false;
@@ -864,7 +875,7 @@ function ViewerContent() {
     selectedElements,
     selectElement,
     selectElements,
-    toggleUserHideElement,
+    toggleUserHideElements,
     unhideLastElement,
     unhideAllElements,
     hideElements,
@@ -1081,6 +1092,8 @@ function ViewerContent() {
     if (!scene.current) return;
 
     const visibleElements: SelectedElementInfo[] = [];
+    // add() is false for elements that are hidden or were seen before
+    const known = new ElementSet(userHiddenElements);
 
     // Traverse the scene to find all visible IFC elements
     scene.current.traverse((object) => {
@@ -1095,23 +1108,7 @@ function ViewerContent() {
           expressID: object.userData.expressID
         };
 
-        // Check if this element is not in userHiddenElements
-        const isUserHidden = userHiddenElements.some(
-          hidden => hidden.modelID === elementInfo.modelID &&
-            hidden.expressID === elementInfo.expressID
-        );
-
-        if (!isUserHidden) {
-          // Check if already in the list (avoid duplicates)
-          const alreadyAdded = visibleElements.some(
-            el => el.modelID === elementInfo.modelID &&
-              el.expressID === elementInfo.expressID
-          );
-
-          if (!alreadyAdded) {
-            visibleElements.push(elementInfo);
-          }
-        }
+        if (known.add(elementInfo)) visibleElements.push(elementInfo);
       }
     });
 
@@ -1429,6 +1426,7 @@ function ViewerContent() {
                 }
               }
 
+              invalidate();
               // Use setTimeout to avoid blocking UI
               await new Promise(resolve => setTimeout(resolve, 0));
             }
@@ -1479,12 +1477,7 @@ function ViewerContent() {
         hideElements(toHide);
         searchHiddenRef.current = toHide;
 
-        // Force render update of THREE scene
-        scene.current?.traverse(object => {
-          if (object instanceof THREE.Mesh) {
-            object.matrixWorldNeedsUpdate = true;
-          }
-        });
+        invalidate();
       }
 
       // Set search completed
@@ -1651,7 +1644,7 @@ function ViewerContent() {
 
             // Then hide the elements - they will disappear immediately
             // since they're no longer selected
-            elementsToHide.forEach((el) => toggleUserHideElement(el));
+            toggleUserHideElements(elementsToHide);
           }
           break;
         case "KeyZ":
@@ -1694,7 +1687,7 @@ function ViewerContent() {
     };
   }, [
     selectedElements,
-    toggleUserHideElement,
+    toggleUserHideElements,
     unhideLastElement,
     unhideAllElements,
     userHiddenElements, // Dependency for checks
@@ -1741,6 +1734,7 @@ function ViewerContent() {
         }
       }
     });
+    invalidate();
 
   }, [userHiddenElements, scene]);
 
@@ -1790,6 +1784,7 @@ function ViewerContent() {
       >
         {ifcEngineReady && !webGLContextLost && (
           <Canvas
+            frameloop="demand"
             onCreated={({ gl }) => {
               console.log("R3F Canvas with IFCModel: onCreated called.");
               const context = gl.getContext();
@@ -1849,7 +1844,10 @@ function ViewerContent() {
           >
             <ambientLight intensity={0.5} />
             <directionalLight position={[10, 10, 5]} intensity={1} />
-            <Environment preset="city" />
+            <Suspense fallback={null}>
+              <Environment preset="city" />
+              <RenderOnMount />
+            </Suspense>
             <OrbitControls makeDefault enableDamping={false} enabled={!isResizing} />
             <GlobalInteractionHandler />
             <SceneCapture onSceneCapture={captureScene} />

@@ -12,8 +12,11 @@ import React, {
 } from "react";
 import type { IfcAPI } from "web-ifc"; // Import IfcAPI type
 import { Properties } from "web-ifc"; // Ensure Properties is imported
+import { ElementSet } from "@/lib/element-set";
+import { propertyNames } from "@/services/property-names";
 import { getAllElementProperties, ParsedElementProperties } from "@/services/ifc-properties";
 import { IFCElementExtractor } from "@/services/ifc-element-extractor";
+import { forgetRelations } from "@/services/relations";
 import { PropertyCache } from "@/services/property-cache";
 import { parseRulesFromExcel } from "@/services/rule-import-service";
 import { exportRulesToExcel } from "@/services/rule-export-service";
@@ -177,7 +180,7 @@ interface IFCContextType {
   ) => void;
   unassignElementFromAllClassifications: (element: SelectedElementInfo) => void;
 
-  toggleUserHideElement: (element: SelectedElementInfo) => void; // New function
+  toggleUserHideElements: (elements: SelectedElementInfo[]) => void;
   unhideLastElement: () => void; // New function
   unhideAllElements: () => void; // New function
   hiddenModelIds: string[];
@@ -352,6 +355,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     [naturalIfcClassNames],
   );
 
+  // Property names per loaded model, read once: loadedModels changes several times while a model loads
+  const propertyNamesByModel = useRef(new Map<number, string[]>());
+
   // Effect to collect and set available properties from all loaded models
   useEffect(() => {
     const fetchAllProperties = async () => {
@@ -389,136 +395,20 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           continue;
         }
 
-        if (ifcApiInternal.properties) {
-          // Ensure properties helper is available on the API instance
+        let names = propertyNamesByModel.current.get(model.modelID);
+        if (!names) {
           try {
-            // Get all property set types to find property sets in the model
-            const psetTypeCode = ifcApiInternal.GetTypeCodeFromName("IFCPROPERTYSET");
-            const psetIds = await ifcApiInternal.GetLineIDsWithType(model.modelID, psetTypeCode);
-
-            // Process each property set
-            for (let i = 0; i < psetIds.size(); i++) {
-              const psetId = psetIds.get(i);
-              try {
-                const pset = await ifcApiInternal.GetLine(model.modelID, psetId, true);
-                if (pset && pset.Name?.value && pset.HasProperties) {
-                  const psetName = pset.Name.value;
-                  if (Array.isArray(pset.HasProperties)) {
-                    for (const prop of pset.HasProperties) {
-                      if (prop.Name?.value) {
-                        allProps.add(`${psetName}.${prop.Name.value}`);
-                      }
-                    }
-                  }
-                }
-              } catch (e) {
-                // Skip individual property sets that fail
-                console.debug(`Skipping property set ${psetId}:`, e);
-              }
-            }
-
-            // Also check property sets that are related through IFCRELDEFINESBYPROPERTIES
-            try {
-              const relDefinesByPropsTypeCode = ifcApiInternal.GetTypeCodeFromName("IFCRELDEFINESBYPROPERTIES");
-              const relIds = await ifcApiInternal.GetLineIDsWithType(model.modelID, relDefinesByPropsTypeCode);
-
-              const processedPsets = new Set<number>(); // To avoid processing the same pset multiple times
-
-              for (let i = 0; i < relIds.size(); i++) {
-                const relId = relIds.get(i);
-                try {
-                  const rel = await ifcApiInternal.GetLine(model.modelID, relId, false);
-
-                  if (rel.RelatingPropertyDefinition?.value && !processedPsets.has(rel.RelatingPropertyDefinition.value)) {
-                    processedPsets.add(rel.RelatingPropertyDefinition.value);
-
-                    try {
-                      const pset = await ifcApiInternal.GetLine(model.modelID, rel.RelatingPropertyDefinition.value, true);
-                      if (pset && pset.Name?.value && pset.HasProperties) {
-                        const psetName = pset.Name.value;
-                        if (Array.isArray(pset.HasProperties)) {
-                          for (const prop of pset.HasProperties) {
-                            if (prop.Name?.value) {
-                              allProps.add(`${psetName}.${prop.Name.value}`);
-                            }
-                          }
-                        }
-                      }
-                    } catch (e) {
-                      console.debug(`Skipping related property set:`, e);
-                    }
-                  }
-                } catch (e) {
-                  console.debug(`Skipping relationship ${relId}:`, e);
-                }
-              }
-            } catch (e) {
-              console.debug(`Error processing property relationships:`, e);
-            }
-
-            // Also get properties from element types
-            const elementTypes = [
-              "IFCWALLTYPE", "IFCSLABTYPE", "IFCDOORTYPE", "IFCWINDOWTYPE",
-              "IFCCOLUMNTYPE", "IFCBEAMTYPE", "IFCPLATETYPE", "IFCMEMBERTYPE",
-              "IFCRAILINGTYPE", "IFCSTAIRTYPE", "IFCRAMPTYPE", "IFCROOFTYPE",
-              "IFCCURTAINWALLTYPE", "IFCBUILDINGTYPE", "IFCSPACETYPE"
-            ];
-
-            for (const typeName of elementTypes) {
-              try {
-                const typeCode = ifcApiInternal.GetTypeCodeFromName(typeName);
-                const typeIds = await ifcApiInternal.GetLineIDsWithType(model.modelID, typeCode);
-
-                for (let i = 0; i < typeIds.size(); i++) {
-                  const typeId = typeIds.get(i);
-                  try {
-                    const typeObj = await ifcApiInternal.GetLine(model.modelID, typeId, true);
-
-                    // Add direct type properties
-                    if (typeObj.Name?.value) allProps.add("Name");
-                    if (typeObj.GlobalId?.value) allProps.add("GlobalId");
-                    if (typeObj.Description?.value) allProps.add("Description");
-                    if (typeObj.ObjectType?.value) allProps.add("ObjectType");
-                    if (typeObj.Tag?.value) allProps.add("Tag");
-                    if (typeObj.PredefinedType?.value) allProps.add("PredefinedType");
-
-                    // Process property sets attached to types
-                    if (typeObj.HasPropertySets && Array.isArray(typeObj.HasPropertySets)) {
-                      for (const psetRef of typeObj.HasPropertySets) {
-                        if (psetRef?.value) {
-                          try {
-                            const pset = await ifcApiInternal.GetLine(model.modelID, psetRef.value, true);
-                            if (pset && pset.Name?.value && pset.HasProperties) {
-                              const psetName = pset.Name.value;
-                              if (Array.isArray(pset.HasProperties)) {
-                                for (const prop of pset.HasProperties) {
-                                  if (prop.Name?.value) {
-                                    allProps.add(`${psetName}.${prop.Name.value}`);
-                                  }
-                                }
-                              }
-                            }
-                          } catch (e) {
-                            console.debug(`Skipping type property set:`, e);
-                          }
-                        }
-                      }
-                    }
-                  } catch (e) {
-                    console.debug(`Skipping type ${typeId}:`, e);
-                  }
-                }
-              } catch (e) {
-                console.debug(`Skipping type ${typeName}:`, e);
-              }
-            }
+            names = propertyNames(ifcApiInternal, model.modelID);
+            propertyNamesByModel.current.set(model.modelID, names);
           } catch (error) {
             console.error(
               `Error fetching properties for model ${model.modelID}:`,
               error,
             );
+            continue;
           }
         }
+        names.forEach((name) => allProps.add(name));
       }
       const sortedProps = Array.from(allProps).sort();
       setAvailablePropertiesInternal(sortedProps);
@@ -930,7 +820,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     const processBatchRules = async (
       activeRules: Rule[],
       elementsByType: Map<string, Array<{ expressID: number; type: string; children: any[] }>>,
-      allModelElements: Array<{ expressID: number; type: string; children: any[] }>,
+      modelObjects: Array<{ expressID: number; type: string; children: any[] }>,
       modelID: number,
       ifcApiInternal: IfcAPI,
       newElementsPerClassification: Record<string, SelectedElementInfo[]>,
@@ -940,11 +830,13 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       // Group rules by their IFC Class conditions for batch processing
       const rulesByType = new Map<string, Rule[]>();
       const rulesWithoutTypeFilter: Rule[] = [];
+      const classified: Record<string, ElementSet> = {};
 
       for (const rule of activeRules) {
         if (!newElementsPerClassification[rule.classificationCode]) {
           newElementsPerClassification[rule.classificationCode] = [];
         }
+        classified[rule.classificationCode] ??= new ElementSet();
 
         const ifcClassConditions = rule.conditions.filter(c => c.property === "Ifc Class");
 
@@ -1033,10 +925,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
                   expressID: elementNode.expressID,
                 };
 
-                // Quick duplicate check
-                const existing = newElementsPerClassification[rule.classificationCode];
-                if (!existing.some(el => el.expressID === elementInfo.expressID)) {
-                  existing.push(elementInfo);
+                if (classified[rule.classificationCode].add(elementInfo)) {
+                  newElementsPerClassification[rule.classificationCode].push(elementInfo);
                 }
 
                 // NO LOGGING during processing for maximum performance
@@ -1071,8 +961,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
         await yieldToMainThread();
 
-        let processedElements = 0;
-        for (const elementNode of allModelElements) {
+        let sliceStart = performance.now();
+        for (const elementNode of modelObjects) {
           try {
             const matches = await matchesAllConditionsCallback(
               elementNode,
@@ -1088,19 +978,17 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
                 expressID: elementNode.expressID,
               };
 
-              const existing = newElementsPerClassification[rule.classificationCode];
-              if (!existing.some(el => el.expressID === elementInfo.expressID)) {
-                existing.push(elementInfo);
+              if (classified[rule.classificationCode].add(elementInfo)) {
+                newElementsPerClassification[rule.classificationCode].push(elementInfo);
               }
             }
           } catch (error) {
             // Silent error handling for performance
           }
 
-          processedElements++;
-          // Yield every 25 elements for slower path to keep UI responsive
-          if (processedElements % 25 === 0) {
+          if (performance.now() - sliceStart > 30) {
             await yieldToMainThread();
+            sliceStart = performance.now();
           }
         }
       }
@@ -1144,7 +1032,14 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         children: [] // Not needed for rule matching
       }));
 
-      // NO LOGGING - just process
+      // Rules without a class are checked against every object of the model
+      const modelObjects = activeRules.some(
+        (rule) => !rule.conditions.some((c) => c.property === "Ifc Class"),
+      )
+        ? IFCElementExtractor.getObjects(ifcApiInternal, model.modelID).map(
+            ({ expressID, type }) => ({ expressID, type, children: [] }),
+          )
+        : [];
 
       // Group elements by type for faster rule matching
       const elementsByType = new Map<string, typeof allModelElements>();
@@ -1170,7 +1065,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       await processBatchRules(
         activeRules,
         elementsByType,
-        allModelElements,
+        modelObjects,
         model.modelID,
         ifcApiInternal,
         newElementsPerClassification,
@@ -1447,6 +1342,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
               ifcApiInternal.CloseModel(m.modelID);
               // Clear element cache for this model to prevent stale data
               IFCElementExtractor.clearCache(m.modelID);
+              forgetRelations(ifcApiInternal, m.modelID);
             } catch (e) {
               console.error("Error closing model:", e);
             }
@@ -1825,14 +1721,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
   );
 
   const showElements = useCallback((elements: SelectedElementInfo[]) => {
-    setUserHiddenElements((prev) =>
-      prev.filter(
-        (el) =>
-          !elements.some(
-            (e) => e.modelID === el.modelID && e.expressID === el.expressID,
-          ),
-      ),
-    );
+    const shown = new ElementSet(elements);
+    setUserHiddenElements((prev) => prev.filter((el) => !shown.has(el)));
   }, []);
 
   const toggleShowAllClassificationColors = useCallback(() => {
@@ -2008,7 +1898,11 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
       const classCodes = Object.keys(classifications);
       const newElements: Record<string, SelectedElementInfo[]> = {};
-      classCodes.forEach((c) => (newElements[c] = []));
+      const added: Record<string, ElementSet> = {};
+      classCodes.forEach((c) => {
+        newElements[c] = [];
+        added[c] = new ElementSet();
+      });
 
       for (const model of loadedModels) {
         if (model.modelID == null || !model.spatialTree) continue;
@@ -2059,13 +1953,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           const code = String(val).trim();
           if (classifications[code]) {
             const info = { modelID: model.modelID, expressID: el.expressID };
-            if (
-              !newElements[code].some(
-                (e) => e.modelID === info.modelID && e.expressID === info.expressID
-              )
-            ) {
-              newElements[code].push(info);
-            }
+            if (added[code].add(info)) newElements[code].push(info);
           }
         }
       }
@@ -2218,52 +2106,28 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
 
 
-  const toggleUserHideElement = useCallback(
-    (elementToToggle: SelectedElementInfo) => {
-      console.log(
-        "IFCContext: toggleUserHideElement called for",
-        elementToToggle,
-      );
-      setUserHiddenElements((prevHidden) => {
-        const isAlreadyHidden = prevHidden.some(
-          (el) =>
-            el.modelID === elementToToggle.modelID &&
-            el.expressID === elementToToggle.expressID,
-        );
-        if (isAlreadyHidden) {
-          console.log(
-            "IFCContext: Element was hidden, now showing:",
-            elementToToggle,
-          );
-          return prevHidden.filter(
-            (el) =>
-              !(
-                el.modelID === elementToToggle.modelID &&
-                el.expressID === elementToToggle.expressID
-              ),
-          );
-        } else {
-          console.log(
-            "IFCContext: Element was visible, now hiding:",
-            elementToToggle,
-          );
-          // Check if the element being hidden is the currently selected element
-          if (
-            selectedElement &&
-            selectedElement.modelID === elementToToggle.modelID &&
-            selectedElement.expressID === elementToToggle.expressID
-          ) {
-            console.log(
-              "IFCContext: Deselecting element because it is now hidden.",
-            );
-            setSelectedElement(null); // Deselect
-            setElementPropertiesInternal(null); // Clear its properties
-          }
-          return [...prevHidden, elementToToggle];
-        }
-      });
+  const deselectIfIn = useCallback(
+    (elements: ElementSet) => {
+      if (selectedElement && elements.has(selectedElement)) {
+        setSelectedElement(null);
+        setElementPropertiesInternal(null);
+      }
     },
-    [selectedElement, setSelectedElement, setElementPropertiesInternal],
+    [selectedElement],
+  );
+
+  const toggleUserHideElements = useCallback(
+    (elements: SelectedElementInfo[]) => {
+      const hidden = new ElementSet(userHiddenElements);
+      const toggled = new ElementSet(elements);
+      const toHide = elements.filter((el) => !hidden.has(el));
+      deselectIfIn(new ElementSet(toHide));
+      setUserHiddenElements([
+        ...userHiddenElements.filter((el) => !toggled.has(el)),
+        ...toHide,
+      ]);
+    },
+    [userHiddenElements, deselectIfIn],
   );
 
   const unhideLastElement = useCallback(() => {
@@ -2298,45 +2162,14 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const hideElements = useCallback(
     (elements: SelectedElementInfo[]) => {
-      console.log("IFCContext: hideElements called with", elements.length, "elements");
-
-      // DEBUG: Log sample elements
-      if (elements.length > 0) {
-        console.log("IFCContext: First 3 elements to hide:", elements.slice(0, 3));
-      }
-
+      deselectIfIn(new ElementSet(elements));
       setUserHiddenElements((prev) => {
-        console.log("IFCContext: Previous hidden elements count:", prev.length);
-        const newHidden = [...prev];
-        let addedCount = 0;
-
-        elements.forEach((el) => {
-          if (
-            !newHidden.some(
-              (h) => h.modelID === el.modelID && h.expressID === el.expressID,
-            )
-          ) {
-            if (
-              selectedElement &&
-              selectedElement.modelID === el.modelID &&
-              selectedElement.expressID === el.expressID
-            ) {
-              console.log("IFCContext: Deselecting element that's being hidden:", el);
-              setSelectedElement(null);
-              setElementPropertiesInternal(null);
-            }
-            newHidden.push(el);
-            addedCount++;
-          }
-        });
-
-        console.log(`IFCContext: Added ${addedCount} elements to hidden list. New total:`, newHidden.length);
-        return newHidden;
+        const hidden = new ElementSet(prev);
+        return [...prev, ...elements.filter((el) => hidden.add(el))];
       });
     },
-    [selectedElement, setSelectedElement, setElementPropertiesInternal],
+    [deselectIfIn],
   );
-
 
   const toggleIsolateUnclassified = useCallback(() => {
     setIsolateUnclassified((prev) => {
@@ -2347,17 +2180,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         Object.values(classifications).forEach((cls: any) => {
           if (cls.elements) allClassified.push(...cls.elements);
         });
-        const uniqueMap = new Map<string, SelectedElementInfo>();
-        allClassified.forEach((el) => {
-          const key = `${el.modelID}-${el.expressID}`;
-          if (!uniqueMap.has(key)) uniqueMap.set(key, el);
-        });
-        const toHide = Array.from(uniqueMap.values()).filter(
-          (el) =>
-            !userHiddenElements.some(
-              (h) => h.modelID === el.modelID && h.expressID === el.expressID,
-            ),
-        );
+        // add() is false for elements that are hidden already or were seen before
+        const known = new ElementSet(userHiddenElements);
+        const toHide = allClassified.filter((el) => known.add(el));
         if (toHide.length > 0) hideElements(toHide);
         setIsolationHiddenElements(toHide);
       } else {
@@ -2439,7 +2264,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         importRulesFromExcel,
         removeAllRules,
         applyRulesManually,
-        toggleUserHideElement,
+        toggleUserHideElements,
         hideElements,
         showElements,
         unhideLastElement,
