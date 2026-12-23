@@ -52,6 +52,8 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { ElementSet } from "@/lib/element-set";
+import type { IfcParser } from "@/services/ifc-parser-client";
+import type { ClassIndex, TypeGroup } from "@/services/type-index";
 import { descendantIds, visibleTreeRows, type TreeRow } from "@/lib/tree-rows";
 import { FixedSizeList, type ListChildComponentProps } from "react-window";
 import { useSchemaPreview } from "@/lib/useSchemaPreview";
@@ -61,24 +63,6 @@ import { SchemaReader } from "./schema-reader";
 
 // Types for the types view
 type ViewMode = 'spatial' | 'types';
-
-type TypeGroup = {
-  typeId: number | 'UNDEFINED';
-  typeName: string;
-  typeData?: any;
-  instances: SelectedElementInfo[];
-};
-
-type ClassIndex = Map<string, {
-  totalCount: number;
-  typeGroups: Map<TypeGroup['typeId'], TypeGroup>;
-}>;
-
-type RelDefinesByType = {
-  relId: number;
-  relatingTypeId: number;
-  relatedInstanceIds: number[];
-};
 
 // Helper function to generate a unique key for a node
 const getNodeKey = (
@@ -538,7 +522,7 @@ function SpatialTreeList({
 // TypesTreePanel component for the types view
 interface TypesTreePanelProps {
   loadedModels: LoadedModelData[];
-  ifcApi: any;
+  parser: IfcParser;
   selectElement: (selection: SelectedElementInfo) => void;
   selectedElement: SelectedElementInfo | null;
   getNaturalIfcClassName: (type: string, lang?: "de" | "en") => { name: string; schemaUrl?: string } | null;
@@ -560,7 +544,7 @@ interface TypesTreePanelProps {
 
 function TypesTreePanel({
   loadedModels,
-  ifcApi,
+  parser,
   selectElement,
   selectedElement,
   getNaturalIfcClassName,
@@ -592,171 +576,28 @@ function TypesTreePanel({
     localStorage.setItem('typesViewPowerUser', showClassesWithoutTypes.toString());
   }, [showClassesWithoutTypes]);
 
-  // Cache for RelDefinesByType relationships per model
-  const relDefinesByTypeCache = useRef<Map<number, RelDefinesByType[]>>(new Map());
-
-  // Cache for class to instances mapping per model
-  const classToInstancesCache = useRef<Map<number, Map<string, SelectedElementInfo[]>>>(new Map());
-
-  // Build RelDefinesByType relationships for a model
-  const buildRelDefinesByType = useCallback(async (modelID: number): Promise<RelDefinesByType[]> => {
-    if (relDefinesByTypeCache.current.has(modelID)) {
-      return relDefinesByTypeCache.current.get(modelID)!;
-    }
-
-    if (!ifcApi) return [];
-
-    try {
-      const relDefinesByTypeCode = ifcApi.GetTypeCodeFromName('IFCRELDEFINESBYTYPE');
-      const relIds = await ifcApi.GetLineIDsWithType(modelID, relDefinesByTypeCode);
-      const relationships: RelDefinesByType[] = [];
-
-      for (let i = 0; i < relIds.size(); i++) {
-        const relId = relIds.get(i);
-        try {
-          const rel = await ifcApi.GetLine(modelID, relId, false);
-          const relatingTypeId = rel.RelatingType?.value || rel.RelatingType?.expressID || rel.RelatingType;
-          const relatedObjects = rel.RelatedObjects;
-
-          if (relatingTypeId && relatedObjects && Array.isArray(relatedObjects)) {
-            const relatedInstanceIds = relatedObjects
-              .map((obj: any) => obj?.value || obj?.expressID || obj)
-              .filter((id: any) => typeof id === 'number');
-
-            if (relatedInstanceIds.length > 0) {
-              relationships.push({
-                relId,
-                relatingTypeId,
-                relatedInstanceIds,
-              });
-            }
-          }
-        } catch (error) {
-          console.warn(`Error processing RelDefinesByType ${relId}:`, error);
-        }
-      }
-
-      relDefinesByTypeCache.current.set(modelID, relationships);
-      return relationships;
-    } catch (error) {
-      console.error(`Error building RelDefinesByType for model ${modelID}:`, error);
-      return [];
-    }
-  }, [ifcApi]);
-
-  // Build class index for a model
-  const buildClassIndex = useCallback(async (modelID: number): Promise<ClassIndex> => {
-    if (!ifcApi) return new Map();
-
-    const classIndex: ClassIndex = new Map();
-    const relDefinesByType = await buildRelDefinesByType(modelID);
-
-    // Create a map of instance ID to type ID
-    const instanceToTypeMap = new Map<number, number>();
-    for (const rel of relDefinesByType) {
-      for (const instanceId of rel.relatedInstanceIds) {
-        instanceToTypeMap.set(instanceId, rel.relatingTypeId);
-      }
-    }
-
-    try {
-      // Get all entity types in the model
-      const allTypes = ifcApi.GetIfcEntityList(modelID);
-
-      for (const typeCode of allTypes) {
-        const typeName = ifcApi.GetNameFromTypeCode(typeCode);
-        if (!typeName || typeName.startsWith('IFC_') || typeName === 'IFCROOT') continue;
-
-        try {
-          const instanceIds = await ifcApi.GetLineIDsWithType(modelID, typeCode);
-          if (instanceIds.size() === 0) continue;
-
-          const instances: SelectedElementInfo[] = [];
-          for (let i = 0; i < instanceIds.size(); i++) {
-            instances.push({ modelID, expressID: instanceIds.get(i) });
-          }
-
-          // Group instances by type
-          const typeGroups = new Map<TypeGroup['typeId'], TypeGroup>();
-          const undefinedInstances: SelectedElementInfo[] = [];
-
-          for (const instance of instances) {
-            const typeId = instanceToTypeMap.get(instance.expressID);
-            if (typeId) {
-              if (!typeGroups.has(typeId)) {
-                // Fetch type data
-                try {
-                  const typeData = await ifcApi.GetLine(modelID, typeId, false);
-                  const typeName = typeData.Name?.value || typeData.ObjectType?.value || `Type ${typeId}`;
-                  typeGroups.set(typeId, {
-                    typeId,
-                    typeName,
-                    typeData,
-                    instances: [],
-                  });
-                } catch (error) {
-                  console.warn(`Error fetching type data for ${typeId}:`, error);
-                  typeGroups.set(typeId, {
-                    typeId,
-                    typeName: `Type ${typeId}`,
-                    instances: [],
-                  });
-                }
-              }
-              typeGroups.get(typeId)!.instances.push(instance);
-            } else {
-              undefinedInstances.push(instance);
-            }
-          }
-
-          // Add undefined group if there are instances without types
-          if (undefinedInstances.length > 0) {
-            typeGroups.set('UNDEFINED', {
-              typeId: 'UNDEFINED',
-              typeName: t('modelViewer.types.noTypeGroup', { defaultValue: '(No Type)' }),
-              instances: undefinedInstances,
-            });
-          }
-
-          if (typeGroups.size > 0) {
-            classIndex.set(typeName, {
-              totalCount: instances.length,
-              typeGroups,
-            });
-          }
-        } catch (error) {
-          console.warn(`Error processing class ${typeName}:`, error);
-        }
-      }
-    } catch (error) {
-      console.error(`Error building class index for model ${modelID}:`, error);
-    }
-
-    return classIndex;
-  }, [ifcApi, buildRelDefinesByType, t]);
-
-  // Memoized class indexes per model
+  // Class indexes per model
   const [classIndexes, setClassIndexes] = useState<Map<number, ClassIndex>>(new Map());
 
-  // Build class indexes when models change
   useEffect(() => {
-    const buildIndexes = async () => {
-      const newIndexes = new Map<number, ClassIndex>();
-
-      for (const model of loadedModels) {
-        if (model.modelID !== null) {
-          const index = await buildClassIndex(model.modelID);
-          newIndexes.set(model.modelID, index);
+    let cancelled = false;
+    const readIndexes = async () => {
+      const indexes = new Map<number, ClassIndex>();
+      for (const { modelID } of loadedModels) {
+        if (modelID === null) continue;
+        try {
+          indexes.set(modelID, await parser.classIndex(modelID));
+        } catch (error) {
+          console.error(`Error reading the types of model ${modelID}:`, error);
         }
       }
-
-      setClassIndexes(newIndexes);
+      if (!cancelled) setClassIndexes(indexes);
     };
-
-    if (loadedModels.length > 0 && ifcApi) {
-      buildIndexes();
-    }
-  }, [loadedModels, ifcApi, buildClassIndex]);
+    readIndexes();
+    return () => {
+      cancelled = true;
+    };
+  }, [loadedModels, parser]);
 
   // Helper function to check if a class has actual types (not just UNDEFINED)
   const hasActualTypes = useCallback((classData: { totalCount: number; typeGroups: Map<TypeGroup['typeId'], TypeGroup> }) => {
@@ -825,9 +666,7 @@ function TypesTreePanel({
     // Search through all classes and type groups to find the target instance
     for (const [className, classData] of Array.from(classIndex.entries())) {
       for (const [typeId, typeGroup] of Array.from(classData.typeGroups.entries())) {
-        const foundInstance = typeGroup.instances.find(
-          (instance: SelectedElementInfo) => instance.modelID === targetModelID && instance.expressID === targetExpressID
-        );
+        const foundInstance = typeGroup.instances.includes(targetExpressID);
 
         if (foundInstance) {
           // Return the instance key for scrolling
@@ -847,9 +686,7 @@ function TypesTreePanel({
     // Search through all classes and type groups to find the target instance
     for (const [className, classData] of Array.from(classIndex.entries())) {
       for (const [typeId, typeGroup] of Array.from(classData.typeGroups.entries())) {
-        const foundInstance = typeGroup.instances.find(
-          (instance: SelectedElementInfo) => instance.modelID === targetModelID && instance.expressID === targetExpressID
-        );
+        const foundInstance = typeGroup.instances.includes(targetExpressID);
 
         if (foundInstance) {
           // Expand the class and type nodes to show the instance
@@ -976,7 +813,7 @@ function TypesTreePanel({
             )}
           </Button>
           <LayersIcon className="w-4 h-4 mr-2 text-green-500" />
-          <span className="truncate flex-grow">{typeGroup.typeName}</span>
+          <span className="truncate flex-grow">{typeGroup.typeName || t('modelViewer.types.noTypeGroup', { defaultValue: '(No Type)' })}</span>
           <Badge variant="secondary" className="ml-2">
             {typeGroup.instances.length}
           </Badge>
@@ -984,8 +821,8 @@ function TypesTreePanel({
 
         {isExpanded && (
           <div>
-            {typeGroup.instances.map(instance =>
-              renderInstanceNode(model, instance)
+            {Array.from(typeGroup.instances, (expressID) =>
+              renderInstanceNode(model, { modelID: model.modelID!, expressID })
             )}
           </div>
         )}
@@ -1019,14 +856,6 @@ function TypesTreePanel({
       </div>
     );
   };
-
-  if (!ifcApi) {
-    return (
-      <div className="p-4 text-sm text-muted-foreground h-full flex items-center justify-center">
-        {t('apiNotReady')}
-      </div>
-    );
-  }
 
   if (loadedModels.length === 0) {
     return (
@@ -1127,7 +956,7 @@ export function SpatialTreePanel() {
     loadedModels,
     selectElement,
     selectedElement,
-    ifcApi,
+    parser,
     removeIFCModel,
     getNaturalIfcClassName,
     hideElements,
@@ -1466,7 +1295,7 @@ export function SpatialTreePanel() {
     setModelToRemove(null);
   };
 
-  if (!ifcApi) {
+  if (!parser) {
     return (
       <div className="p-4 text-sm text-muted-foreground h-full flex items-center justify-center">
         {t('apiNotReady')}
@@ -1548,7 +1377,7 @@ export function SpatialTreePanel() {
       ) : (
         <TypesTreePanel
           loadedModels={loadedModels}
-          ifcApi={ifcApi}
+          parser={parser}
           selectElement={selectElement}
           selectedElement={selectedElement}
           getNaturalIfcClassName={getNaturalIfcClassName}

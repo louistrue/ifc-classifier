@@ -1,7 +1,8 @@
 "use client";
 
 import { useIFCContext } from "@/context/ifc-context";
-import type { IfcAPI } from "web-ifc";
+import { mapInGroups } from "@/lib/map-in-groups";
+import type { IfcParser } from "@/services/ifc-parser-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -67,7 +68,7 @@ function intersectRecords(records: Record<string, any>[]): Record<string, any> {
 const renderPropertyValue = (
   value: any,
   keyHint?: string,
-  ifcApi?: IfcAPI | null,
+  parser?: IfcParser | null,
   t?: TFunction,
 ): React.ReactNode => {
   const lowerKeyHint = keyHint?.toLowerCase();
@@ -76,7 +77,7 @@ const renderPropertyValue = (
   if (value && typeof value === "object") {
     if (value.value !== undefined && value.unit !== undefined) {
       // Handles { value: X, unit: Y }
-      const displayValue = renderPropertyValue(value.value, keyHint, ifcApi, t); // Recursively render the actual value part
+      const displayValue = renderPropertyValue(value.value, keyHint, parser, t); // Recursively render the actual value part
       return (
         <>
           {displayValue}{" "}
@@ -87,7 +88,7 @@ const renderPropertyValue = (
     if (Array.isArray(value.values) && value.unit !== undefined) {
       // Handles { values: [...], unit: Y }
       const displayValues = value.values
-        .map((v: any) => renderPropertyValue(v, keyHint, ifcApi, t)) // Recursively render each value in the array
+        .map((v: any) => renderPropertyValue(v, keyHint, parser, t)) // Recursively render each value in the array
         .join(", ");
       return (
         <>
@@ -98,7 +99,7 @@ const renderPropertyValue = (
     }
     // For IFC's typical { type: X, value: Y } structure (already existing)
     if (value.value !== undefined && value.type !== undefined) {
-      return renderPropertyValue(value.value, keyHint, ifcApi, t);
+      return renderPropertyValue(value.value, keyHint, parser, t);
     }
   }
 
@@ -118,13 +119,9 @@ const renderPropertyValue = (
         lowerKeyHint === "type" ||
         lowerKeyHint.includes("guid"))
     ) {
-      if (lowerKeyHint === "type" && ifcApi) {
-        try {
-          const typeName = ifcApi.GetNameFromTypeCode(value);
-          if (typeName) return `${typeName} (${value})`;
-        } catch {
-          /* ignore */
-        }
+      if (lowerKeyHint === "type") {
+        const typeName = parser?.typeName(value);
+        if (typeName) return `${typeName} (${value})`;
       }
       return String(value);
     }
@@ -183,7 +180,7 @@ const renderPropertyValue = (
           typeof v === "boolean",
       )
     ) {
-      return value.map((v) => renderPropertyValue(v, keyHint, ifcApi, t)).join(", "); // Render each item
+      return value.map((v) => renderPropertyValue(v, keyHint, parser, t)).join(", "); // Render each item
     }
     return (
       <span className="text-muted-foreground italic">{t?.('listCount', { count: value.length }) || `${value.length} items`}</span>
@@ -213,7 +210,7 @@ const PropertyRow: React.FC<PropertyRowProps> = ({
   copyValue,
   t,
 }) => {
-  const { ifcApi } = useIFCContext();
+  const { parser } = useIFCContext();
   const handleCopy = () => {
     if (copyValue !== undefined) navigator.clipboard.writeText(copyValue);
   };
@@ -233,7 +230,7 @@ const PropertyRow: React.FC<PropertyRowProps> = ({
             : undefined
         }
       >
-        {renderPropertyValue(propValue, propKey, ifcApi, t)}
+        {renderPropertyValue(propValue, propKey, parser, t)}
         {copyValue !== undefined && (
           <button onClick={handleCopy} className="opacity-60 hover:opacity-100">
             <Copy className="w-3 h-3" />
@@ -378,23 +375,15 @@ export function ModelInfo() {
       setSelectedProps([]);
       return;
     }
-    // Reads a few milliseconds at a time, so that a large selection does not
-    // block the page, and stops when the selection changes.
+    // Large selections are read in parts, and no further when the selection changes.
     let cancelled = false;
     const readAll = async () => {
-      const props: any[] = [];
-      let sliceEnd = performance.now() + 10;
-      for (const el of selectedElements) {
-        const elementProps = await getElementPropertiesCached(el.modelID, el.expressID);
-        if (elementProps) props.push(elementProps);
-        if (performance.now() > sliceEnd) {
-          await new Promise((resolve) => setTimeout(resolve));
-          if (cancelled) return;
-          setSelectedProps([]); // not those of the previous selection meanwhile
-          sliceEnd = performance.now() + 10;
-        }
-      }
-      if (!cancelled) setSelectedProps(props);
+      const props = await mapInGroups(
+        selectedElements,
+        async (el) => (cancelled ? null : getElementPropertiesCached(el.modelID, el.expressID)),
+        () => !cancelled && setSelectedProps([]), // not those of the previous selection meanwhile
+      );
+      if (!cancelled) setSelectedProps(props.filter(Boolean));
     };
     readAll();
     return () => {

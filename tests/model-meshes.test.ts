@@ -6,6 +6,7 @@ import { IfcAPI, IFCWALL, IFCWINDOW, Properties } from "web-ifc";
 import { ModelMeshes } from "../lib/model-meshes";
 import { IFCElementExtractor } from "../services/ifc-element-extractor";
 import { getAllElementProperties } from "../services/ifc-properties";
+import { readGeometry } from "../services/model-geometry";
 import { propertyNames } from "../services/property-names";
 
 const api = new IfcAPI();
@@ -13,6 +14,8 @@ let model: number;
 let windows: number[];
 
 const idsOf = (type: number) => Array.from(api.GetLineIDsWithType(model, type));
+const meshesFor = (transform: THREE.Matrix4) =>
+  new ModelMeshes(readGeometry(api, model).geometry, model, transform);
 const meshesOf = (meshes: ModelMeshes, id: number) =>
   meshes.parts.children.filter((mesh) => mesh.userData.expressID === id) as THREE.Mesh[];
 const looks = (meshes: THREE.Mesh[]) =>
@@ -28,7 +31,7 @@ before(async () => {
 });
 
 test("instances of one type share geometry and materials", () => {
-  const meshes = new ModelMeshes(api, model, new THREE.Matrix4());
+  const meshes = meshesFor(new THREE.Matrix4());
   const [first, second] = windows.map((id) => meshesOf(meshes, id));
   assert.equal(first.length, 4);
   first.forEach((mesh, i) => {
@@ -39,7 +42,7 @@ test("instances of one type share geometry and materials", () => {
 });
 
 test("every part of an element gets its own material back", () => {
-  const meshes = new ModelMeshes(api, model, new THREE.Matrix4());
+  const meshes = meshesFor(new THREE.Matrix4());
   const selected = new THREE.MeshStandardMaterial();
   const parts = meshesOf(meshes, windows[0]);
   const before = parts.map((mesh) => mesh.material);
@@ -56,7 +59,7 @@ test("every part of an element gets its own material back", () => {
 });
 
 test("meshes can be picked where the model says they are, in a moved group too", () => {
-  const meshes = new ModelMeshes(api, model, new THREE.Matrix4().makeTranslation(100, 0, 0));
+  const meshes = meshesFor(new THREE.Matrix4().makeTranslation(100, 0, 0));
   new THREE.Scene().add(meshes.group);
   meshes.sync();
   const wall = idsOf(IFCWALL)[0];
@@ -76,7 +79,7 @@ const visibleIn = (batch: THREE.BatchedMesh) =>
   Array.from({ length: batch.instanceCount }, (_, id) => id).filter((id) => batch.getVisibleAt(id));
 
 test("everything is drawn once, in one batch per opacity", () => {
-  const meshes = new ModelMeshes(api, model, new THREE.Matrix4());
+  const meshes = meshesFor(new THREE.Matrix4());
   const drawn = () => batchesOf(meshes).reduce((sum, batch) => sum + visibleIn(batch).length, 0);
   const selected = new THREE.MeshStandardMaterial({ opacity: 0.85, transparent: true });
   const total = meshes.parts.children.length;
@@ -113,7 +116,7 @@ test("everything is drawn once, in one batch per opacity", () => {
 
 test("batches place their parts where the meshes are, far from the origin and mirrored too", () => {
   const far = new THREE.Matrix4().makeTranslation(2_600_000, 0, 1_200_000).scale(new THREE.Vector3(-1, 1, 1));
-  const meshes = new ModelMeshes(api, model, far);
+  const meshes = meshesFor(far);
   meshes.sync();
   const expected = new THREE.Box3().setFromObject(meshes.parts);
   const actual = new THREE.Box3();

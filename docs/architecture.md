@@ -23,30 +23,17 @@ UI components are placed in the `components/` folder. Key files include `ifc-vie
 
 ## IFC Parsing with web-ifc
 
-Browser-side parsing is handled by the `web-ifc` engine. The viewer initializes an `IfcAPI` instance and loads the WebAssembly module from `public/wasm/web-ifc`. `scripts/copy-wasm.mjs` copies it there from the installed package before `npm run dev` and `npm run build`, so it always matches the JavaScript version.
+Parsing is handled by the `web-ifc` engine, which runs in a web worker so that the page stays usable while it reads a file. The page never holds an `IfcAPI` of its own, a second one would need the memory of every model twice.
 
-```ts
-const ifcAPIInstance = new IfcAPI();
-ifcAPIInstance.SetWasmPath("/wasm/web-ifc/", true);
-await ifcAPIInstance.Init();
-```
+- `services/ifc-parser.worker.ts` creates the `IfcAPI` and answers requests.
+- `services/ifc-parser.ts` has the requests it understands (`createParser`): opening a model, its geometry, spatial tree, classes and properties.
+- `services/ifc-parser-client.ts` is the page's side, available as `parser` from the IFC context. Properties asked for at the same time are combined into one request, so work over many elements goes through `lib/map-in-groups.ts`.
 
-Once initialised, `web-ifc` provides low-level functions such as `GetLine` and `GetLineIDsWithType` to read element data from the loaded model. Geometry is rendered with Three.js via React Three Fiber.
+Results are copied between the threads, large buffers are handed over instead. `web-ifc` keeps numbers in objects whose `value` is a getter, and getters are lost on the way, so results with lines of the file pass through `plain()` first. Lists should be reduced in the worker: a large file has millions of lines.
 
-### Memory Management and Lifecycle
+Every answer can come after the model was removed or the selection changed, so check for that before using one. `parser.close(modelID)` frees a model and can be called more than once.
 
-The IFC Classifier uses proper memory management patterns to avoid leaks and ensure optimal performance:
-
-```ts
-// ✅ Proper model cleanup - closes individual models
-ifcApi.CloseModel(modelID);
-
-// ⚠️ Complete shutdown - only use when fully done with the API
-ifcApi.Dispose(); // Shuts down entire WASM module
-await ifcApi.Init(); // Required before further use
-```
-
-**Important**: `Dispose()` completely shuts down the WASM module and renders the IfcAPI instance unusable until `Init()` is called again. Use `CloseModel(modelID)` for closing individual models without affecting the API instance. This pattern is used throughout the application to ensure efficient memory usage when switching between models or cleaning up resources.
+The WebAssembly module is loaded from `public/wasm/web-ifc`. `scripts/copy-wasm.mjs` copies it there from the installed package before `npm run dev` and `npm run build`, so it always matches the JavaScript version. Geometry is rendered with Three.js via React Three Fiber.
 
 ## IFC Export with IfcOpenShell
 
@@ -62,7 +49,7 @@ Failures throw an `IfcExportError`. Its `code` selects the translated message (`
 
 ## Data Flow
 
-1. Users load an IFC file in the browser. `web-ifc` parses the file and the viewer displays it.
+1. Users load an IFC file in the browser. `web-ifc` parses it in the worker and the viewer displays it.
 2. Classifications and rules are managed in React state. Users can assign codes to elements through the UI.
 3. When exporting, the current classification data and raw IFC file are sent to the Pyodide runtime. IfcOpenShell writes the new classification relationships and returns the resulting IFC text.
 4. The user can download the modified file locally. No IFC data leaves the browser.

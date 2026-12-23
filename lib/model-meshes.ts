@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import type { IfcAPI, IfcGeometry } from "web-ifc";
 import { BatchedLayers } from "./batched-layers";
 import type { Appearance } from "./element-appearance";
+import type { ModelGeometry, Shape } from "@/services/model-geometry";
 
 /**
  * The meshes of one model. Elements placed from the same IFC geometry share
@@ -18,32 +18,25 @@ export class ModelMeshes {
     THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>,
     THREE.MeshStandardMaterial
   >();
-  private geometries = new Map<number, THREE.BufferGeometry>();
+  private geometries: THREE.BufferGeometry[];
   private materials = new Map<string, THREE.MeshStandardMaterial>();
 
   constructor(
-    private ifcApi: IfcAPI,
-    private modelID: number,
+    { shapes, expressIDs, shapeOf, colors, matrices }: ModelGeometry,
+    modelID: number,
     transform: THREE.Matrix4,
   ) {
     const matrix = new THREE.Matrix4();
     const color = new THREE.Color();
-    const elements = ifcApi.LoadAllGeometry(modelID);
-    for (let i = 0; i < elements.size(); i++) {
-      const element = elements.get(i);
-      const parts = element.geometries;
-      for (let j = 0; j < parts.size(); j++) {
-        const part = parts.get(j);
-        const { x, y, z, w } = part.color;
-        const material = this.material(color.setRGB(x, y, z), w, w < 1);
-        const geometry = this.geometry(part.geometryExpressID);
-        if (!geometry.index?.count) continue;
-        const mesh = new THREE.Mesh(geometry, material);
-        mesh.applyMatrix4(matrix.fromArray(part.flatTransformation));
-        mesh.userData = { expressID: element.expressID, modelID };
-        this.originals.set(mesh, material);
-        this.parts.add(mesh);
-      }
+    this.geometries = shapes.map(toBufferGeometry);
+    for (let i = 0; i < expressIDs.length; i++) {
+      const [x, y, z, w] = colors.subarray(i * 4, i * 4 + 4);
+      const material = this.material(color.setRGB(x, y, z), w, w < 1);
+      const mesh = new THREE.Mesh(this.geometries[shapeOf[i]], material);
+      mesh.applyMatrix4(matrix.fromArray(matrices, i * 16));
+      mesh.userData = { expressID: expressIDs[i], modelID };
+      this.originals.set(mesh, material);
+      this.parts.add(mesh);
     }
     this.parts.visible = false;
     this.group.add(this.parts);
@@ -95,37 +88,12 @@ export class ModelMeshes {
     }
     return material;
   }
-
-  private geometry(id: number) {
-    let geometry = this.geometries.get(id);
-    if (!geometry) {
-      const data = this.ifcApi.GetGeometry(this.modelID, id);
-      geometry = toBufferGeometry(this.ifcApi, data);
-      data.delete();
-      this.geometries.set(id, geometry);
-    }
-    return geometry;
-  }
 }
 
-/** web-ifc interleaves position and normal, three floats each. */
-function toBufferGeometry(ifcApi: IfcAPI, data: IfcGeometry) {
-  const vertices = ifcApi.GetVertexArray(data.GetVertexData(), data.GetVertexDataSize());
-  const indices = ifcApi.GetIndexArray(data.GetIndexData(), data.GetIndexDataSize());
-  const count = vertices.length / 6;
-  const positions = new Float32Array(count * 3);
-  const normals = new Float32Array(count * 3);
-  for (let from = 0, to = 0; from < vertices.length; from += 6, to += 3) {
-    for (let axis = 0; axis < 3; axis++) {
-      positions[to + axis] = vertices[from + axis];
-      normals[to + axis] = vertices[from + 3 + axis];
-    }
-  }
+function toBufferGeometry({ positions, normals, indices }: Shape) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
-  geometry.setIndex(
-    new THREE.BufferAttribute(count > 0xffff ? indices : Uint16Array.from(indices), 1),
-  );
+  geometry.setIndex(new THREE.BufferAttribute(indices, 1));
   return geometry;
 }
