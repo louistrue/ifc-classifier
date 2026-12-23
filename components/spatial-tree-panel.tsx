@@ -1587,7 +1587,7 @@ export function SpatialTreePanel() {
                 t={t}
                 i18nKey="models.confirmRemoveModel"
                 values={{ name: modelToRemove.name }}
-                components={{ name: <span className="font-semibold text-foreground" /> }}
+                components={{ code: <span className="font-semibold text-foreground" /> }}
               />
             </DialogDescription>
             <DialogFooter className="mt-6 sm:justify-end gap-2">
@@ -1603,7 +1603,7 @@ export function SpatialTreePanel() {
                 onClick={confirmRemove}
                 className="sm:w-auto w-full"
               >
-                {t("buttons.removeModel", { name: modelToRemove.name })}
+                {t("modelViewer.removeModel", { name: modelToRemove.name })}
               </Button>
             </DialogFooter>
           </DialogContent>
