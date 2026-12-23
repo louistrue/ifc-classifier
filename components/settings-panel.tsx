@@ -20,11 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Trash2, Check, Plus, Library } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
-interface ModelSource {
-  name: string;
-  url: string;
-}
+import { updateSavedModels, type ModelSource } from "@/lib/demo-models";
 
 interface AppSettings {
   defaultClassification: string;
@@ -51,7 +47,7 @@ const getInitialSettings = (): AppSettings => {
         return {
           defaultClassification: parsed.defaultClassification || "",
           alwaysLoad: parsed.alwaysLoad || false,
-          modelUrls: parsed.modelUrls || [],
+          modelUrls: updateSavedModels(parsed.modelUrls),
         };
       } catch (err) {
         console.error(
