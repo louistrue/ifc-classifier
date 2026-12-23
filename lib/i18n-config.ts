@@ -29,6 +29,11 @@ i18n
     defaultNS: "common",
     // "properties" is empty on purpose; without this its key is shown
     returnEmptyString: true,
+    detection: {
+      // Browsers in Switzerland report "de-CH" or "fr-CH". Without the region
+      // stripped, the exact match on <html lang="en"> wins over them.
+      convertDetectedLanguage: (lng) => lng.split("-")[0],
+    },
     backend: {
       loadPath: "/locales/{{lng}}/{{ns}}.json",
     },
