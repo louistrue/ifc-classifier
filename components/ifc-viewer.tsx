@@ -61,7 +61,7 @@ import {
   type RuleProgress,
 } from "@/context/ifc-context";
 import { IFCContextProvider } from "@/context/ifc-context";
-import { IfcAPI, Properties } from "web-ifc";
+import { IfcParser } from "@/services/ifc-parser-client";
 import { SpatialTreePanel } from "@/components/spatial-tree-panel";
 import { cn } from "@/lib/utils";
 import { ElementSet } from "@/lib/element-set";
@@ -869,8 +869,8 @@ const ResizeHandleVertical = ({ className }: { className?: string }) => (
 function ViewerContent() {
   const {
     loadedModels,
-    setIfcApi,
-    ifcApi,
+    setParser,
+    parser,
     selectedElement,
     selectedElements,
     selectElement,
@@ -1174,7 +1174,7 @@ function ViewerContent() {
 
   // Apply search filtering on 3D elements - now depends on isSearchRunning instead of confirmedSearch
   useEffect(() => {
-    if (!ifcApi || !isSearchRunning) return;
+    if (!parser || !isSearchRunning) return;
 
     let cancelled = false;
 
@@ -1504,7 +1504,7 @@ function ViewerContent() {
     return () => {
       cancelled = true;
     };
-  }, [confirmedSearch, loadedModels, ifcApi, hideElements, showElements, gatherAllElements, scene, isSearchRunning, getElementPropertiesCached]);
+  }, [confirmedSearch, loadedModels, parser, hideElements, showElements, gatherAllElements, scene, isSearchRunning, getElementPropertiesCached]);
 
   // Update collapse state when panels change
   useEffect(() => {
@@ -1558,35 +1558,29 @@ function ViewerContent() {
     if (SKIP_IFC_INITIALIZATION_FOR_TEST) {
       return;
     }
-    if (ifcApi) {
+    if (parser) {
       setIfcEngineReady(true);
       return;
     }
     let didCancel = false;
-    const initializeWebIFC = async () => {
-      try {
-        const ifcAPIInstance = new IfcAPI();
-        ifcAPIInstance.SetWasmPath("/wasm/web-ifc/", true);
-        await ifcAPIInstance.Init();
-        if (!didCancel) {
-          if (!ifcAPIInstance.properties) {
-            ifcAPIInstance.properties = new Properties(ifcAPIInstance);
-          }
-          if (setIfcApi) setIfcApi(ifcAPIInstance);
-          setIfcEngineReady(true);
+    IfcParser.start()
+      .then(({ parser, stop }) => {
+        if (didCancel) {
+          stop();
+          return;
         }
-      } catch (error) {
-        if (!didCancel) {
-          console.error("ViewerContent: Error initializing WebIFC:", error);
-          setIfcEngineReady(false);
-        }
-      }
-    };
-    initializeWebIFC();
+        setParser(parser);
+        setIfcEngineReady(true);
+      })
+      .catch((error) => {
+        if (didCancel) return;
+        console.error("ViewerContent: Error initializing WebIFC:", error);
+        setIfcEngineReady(false);
+      });
     return () => {
       didCancel = true;
     };
-  }, [ifcApi, setIfcApi, SKIP_IFC_INITIALIZATION_FOR_TEST]);
+  }, [parser, setParser, SKIP_IFC_INITIALIZATION_FOR_TEST]);
 
   const [hasAutoLoadedModels, setHasAutoLoadedModels] = useState(false);
 

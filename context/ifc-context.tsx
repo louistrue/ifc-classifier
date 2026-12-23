@@ -10,13 +10,11 @@ import React, {
   useMemo,
   useRef,
 } from "react";
-import type { IfcAPI } from "web-ifc"; // Import IfcAPI type
-import { Properties } from "web-ifc"; // Ensure Properties is imported
 import { ElementSet } from "@/lib/element-set";
-import { propertyNames } from "@/services/property-names";
-import { getAllElementProperties, ParsedElementProperties } from "@/services/ifc-properties";
-import { IFCElementExtractor } from "@/services/ifc-element-extractor";
-import { forgetRelations } from "@/services/relations";
+import { mapInGroups } from "@/lib/map-in-groups";
+import type { ModelElement } from "@/services/ifc-parser";
+import type { IfcParser } from "@/services/ifc-parser-client";
+import type { ParsedElementProperties } from "@/services/ifc-properties";
 import { PropertyCache } from "@/services/property-cache";
 import { parseRulesFromExcel } from "@/services/rule-import-service";
 import { exportRulesToExcel } from "@/services/rule-export-service";
@@ -96,7 +94,7 @@ interface IFCContextType {
   availableCategories: Record<number, string[]>; // Categories per modelID
   classifications: Record<string, any>; // Global classifications for now
   rules: Rule[]; // Global rules for now
-  ifcApi: IfcAPI | null;
+  parser: IfcParser | null;
   highlightedClassificationCode: string | null;
   showAllClassificationColors: boolean; // Added for global classification colors visibility
   previewingRuleId: string | null; // Added to track active rule preview
@@ -143,7 +141,7 @@ interface IFCContextType {
     modelID: number,
     categories: string[],
   ) => void;
-  setIfcApi: (api: IfcAPI | null) => void;
+  setParser: (parser: IfcParser | null) => void;
   getElementPropertiesCached: (
     modelID: number,
     expressID: number,
@@ -225,6 +223,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
   const [showAllClassificationColors, setShowAllClassificationColors] =
     useState<boolean>(false);
   const [previewingRuleId, setPreviewingRuleId] = useState<string | null>(null); // Added state
+  // Counts up when a preview starts or is cleared, so that a pending one is dropped
+  const latestPreview = useRef(0);
   const [isolateUnclassified, setIsolateUnclassified] = useState<boolean>(false);
   const [isolationHiddenElements, setIsolationHiddenElements] = useState<
     SelectedElementInfo[]
@@ -288,7 +288,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     // },
   });
   const [rules, setRules] = useState<Rule[]>([]);
-  const [ifcApiInternal, setIfcApiInternal] = useState<IfcAPI | null>(null);
+  const [parser, setParser] = useState<IfcParser | null>(null);
   const elementPropsCache = useRef<Map<number, Map<number, ParsedElementProperties>>>(new Map());
   // Rules and mappings run in slices, so a model can be removed before their
   // result is stored. Web-ifc does not reuse model IDs.
@@ -364,26 +364,11 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     [naturalIfcClassNames],
   );
 
-  // Property names per loaded model, read once: loadedModels changes several times while a model loads
-  const propertyNamesByModel = useRef(new Map<number, string[]>());
-
   // Effect to collect and set available properties from all loaded models
   useEffect(() => {
+    if (!parser) return;
+    let cancelled = false;
     const fetchAllProperties = async () => {
-      if (!ifcApiInternal) return;
-
-      if (!ifcApiInternal.properties) {
-        try {
-          ifcApiInternal.properties = new Properties(ifcApiInternal);
-        } catch (e) {
-          console.error(
-            "IFCContext: Failed to initialize ifcApi.properties",
-            e,
-          );
-          return;
-        }
-      }
-
       const allProps = new Set<string>();
       // Add common/direct properties (instance or type)
       allProps.add("Ifc Class"); // Renamed from ifcType, refers to entity type like IFCWALL
@@ -395,30 +380,14 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       allProps.add("PredefinedType"); // Common for many IfcElementType entities
 
       for (const model of loadedModels) {
-        // Ensure modelID is present and the model is actually open with the current API instance
-        if (
-          model.modelID === null ||
-          !ifcApiInternal ||
-          !ifcApiInternal.IsModelOpen(model.modelID)
-        ) {
-          continue;
+        if (model.modelID === null) continue;
+        try {
+          (await parser.propertyNames(model.modelID)).forEach((name) => allProps.add(name));
+        } catch (error) {
+          console.error(`Error fetching properties for model ${model.modelID}:`, error);
         }
-
-        let names = propertyNamesByModel.current.get(model.modelID);
-        if (!names) {
-          try {
-            names = propertyNames(ifcApiInternal, model.modelID);
-            propertyNamesByModel.current.set(model.modelID, names);
-          } catch (error) {
-            console.error(
-              `Error fetching properties for model ${model.modelID}:`,
-              error,
-            );
-            continue;
-          }
-        }
-        names.forEach((name) => allProps.add(name));
       }
+      if (cancelled) return;
       const sortedProps = Array.from(allProps).sort();
       setAvailablePropertiesInternal(sortedProps);
       if (sortedProps.length > 0) {
@@ -430,7 +399,10 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     };
 
     fetchAllProperties();
-  }, [loadedModels, ifcApiInternal]); // Re-run when models or API instance changes
+    return () => {
+      cancelled = true;
+    };
+  }, [loadedModels, parser]);
 
   // Helper to get all elements from a spatial tree structure
   const getAllElementsFromSpatialTreeNodesRecursive = useCallback(
@@ -451,19 +423,12 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const matchesAllConditionsCallback = useCallback(
     async (
-      elementNode: SpatialStructureNode,
+      elementNode: ModelElement & Partial<SpatialStructureNode>,
       conditions: RuleCondition[],
       matchType: "all" | "any",
       modelID: number,
-      api: IfcAPI, // Passed explicitly, not from context state directly in this func
+      parser: IfcParser,
     ): Promise<boolean> => {
-      if (!api.properties) {
-        console.warn(
-          "API properties not initialized in matchesAllConditionsCallback",
-        );
-        return false;
-      }
-
       let itemProps: ParsedElementProperties | null = null; // To store properties fetched for the element
 
       for (const condition of conditions) {
@@ -477,7 +442,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           if (itemProps === null && elementNode.expressID) {
             try {
               itemProps = await PropertyCache.getProperties(
-                api,
+                parser,
                 modelID,
                 elementNode.expressID
               );
@@ -491,7 +456,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           }
 
           if (!itemProps) {
-            // Should not happen if expressID is valid and getAllElementProperties was called
+            // Should not happen if expressID is valid
             console.warn(
               `No properties available for ${elementNode.expressID} to check ${condition.property}`,
             );
@@ -714,8 +679,12 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     return new Promise(resolve => setTimeout(resolve, 0));
   };
 
+  const latestRuleRun = useRef(0);
+
   const applyAllActiveRules = useCallback(async () => {
-    if (!ifcApiInternal) {
+    // A later run replaces this one, also when this one takes longer
+    const run = ++latestRuleRun.current;
+    if (!parser) {
       console.log(
         "IFC API not available, skipping rule application that might need it.",
       );
@@ -743,19 +712,6 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         });
       }
       return;
-    }
-
-    // Ensure properties are initialized if API is available
-    if (ifcApiInternal && !ifcApiInternal.properties) {
-      try {
-        ifcApiInternal.properties = new Properties(ifcApiInternal);
-      } catch (e) {
-        console.error(
-          "IFCContext: Failed to initialize ifcApi.properties in applyAllActiveRules",
-          e,
-        );
-        return; // Cannot proceed without properties
-      }
     }
 
     console.log("IFCContext: Applying all active rules...");
@@ -828,10 +784,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     // Responsive batch rule processing function with progress updates
     const processBatchRules = async (
       activeRules: Rule[],
-      elementsByType: Map<string, Array<{ expressID: number; type: string; children: any[] }>>,
-      modelObjects: Array<{ expressID: number; type: string; children: any[] }>,
+      elementsByType: Map<string, ModelElement[]>,
+      modelObjects: ModelElement[],
       modelID: number,
-      ifcApiInternal: IfcAPI,
       newElementsPerClassification: Record<string, SelectedElementInfo[]>,
       processedModels: number,
       totalModels: number
@@ -861,6 +816,25 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           }
         }
       }
+
+      const matchesRule = (rule: Rule, element: ModelElement) =>
+        matchesAllConditionsCallback(element, rule.conditions, rule.matchType ?? "all", modelID, parser);
+
+      const addMatches = async (
+        rule: Rule,
+        elements: ModelElement[],
+        matches: (element: ModelElement) => Promise<boolean>,
+        onProgress?: (done: number) => void,
+      ) => {
+        const code = rule.classificationCode;
+        const results = await mapInGroups(elements, (element) => matches(element).catch(() => false), onProgress);
+        elements.forEach(({ expressID }, index) => {
+          const element: SelectedElementInfo = { modelID, expressID };
+          if (results[index] && classified[code].add(element)) {
+            newElementsPerClassification[code].push(element);
+          }
+        });
+      };
 
       // Process rules with type filters (FAST PATH)
       let processedRuleTypes = 0;
@@ -893,113 +867,34 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         await yieldToMainThread();
 
         for (const rule of rules) {
-          let processedElements = 0;
-          for (const elementNode of candidateElements) {
-            try {
-              // NO LOGGING during processing for maximum performance
-
-              // For simple IFC Class only rules, skip expensive property fetching
-              const hasOnlyIfcClassConditions = rule.conditions.every((c: RuleCondition) => c.property === "Ifc Class");
-
-              let matches = false;
-              if (hasOnlyIfcClassConditions) {
-                // SUPER FAST: Direct type matching without property fetching
-                matches = rule.conditions.every((condition: RuleCondition) => {
-                  if (condition.property === "Ifc Class") {
-                    const elementType = elementNode.type.toUpperCase();
-                    const ruleType = String(condition.value).toUpperCase();
-
-                    if (condition.operator === "equals") {
-                      return elementType === ruleType;
-                    } else if (condition.operator === "contains") {
-                      return elementType.includes(ruleType);
-                    }
-                  }
-                  return false;
-                });
-              } else {
-                // SLOWER PATH: Need to fetch properties
-                matches = await matchesAllConditionsCallback(
-                  elementNode,
-                  rule.conditions,
-                  rule.matchType ?? "all",
-                  modelID,
-                  ifcApiInternal,
-                );
-              }
-
-              if (matches) {
-                const elementInfo: SelectedElementInfo = {
-                  modelID: modelID,
-                  expressID: elementNode.expressID,
-                };
-
-                if (classified[rule.classificationCode].add(elementInfo)) {
-                  newElementsPerClassification[rule.classificationCode].push(elementInfo);
-                }
-
-                // NO LOGGING during processing for maximum performance
-              }
-            } catch (error) {
-              // Silent error handling for performance
-            }
-
-            processedElements++;
-            totalProcessed++;
-
-            // Update progress and yield more frequently for large sets
-            if (processedElements % 1000 === 0 || (candidateElements.length > 10000 && processedElements % 500 === 0)) {
-              const baseProgress = (processedModels / totalModels) * 90;
-              const modelProgressRange = (1 / totalModels) * 90;
-              const rulePhaseStart = baseProgress + (modelProgressRange * 0.8);
-              const rulePhaseRange = modelProgressRange * 0.2;
-
+          // The class alone does not need the properties of the element
+          const hasOnlyIfcClassConditions = rule.conditions.every((c) => c.property === "Ifc Class");
+          await addMatches(
+            rule,
+            candidateElements,
+            hasOnlyIfcClassConditions
+              ? async ({ type }) =>
+                rule.conditions.every(({ operator, value }) => {
+                  const elementType = type.toUpperCase();
+                  const ruleType = String(value).toUpperCase();
+                  if (operator === "equals") return elementType === ruleType;
+                  return operator === "contains" && elementType.includes(ruleType);
+                })
+              : (element) => matchesRule(rule, element),
+            (processedElements) =>
               bufferedConsole.current.updateProgress(
                 `Processing ${targetType.replace('IFC', 'Ifc')} (${processedElements}/${candidateElements.length})...`,
-                Math.round(rulePhaseStart + (rulePhaseRange * (totalProcessed / Math.max(1, totalToProcess))))
-              );
-              await yieldToMainThread();
-            }
-          }
+                Math.round(rulePhaseStart + (rulePhaseRange * ((totalProcessed + processedElements) / Math.max(1, totalToProcess))))
+              ),
+          );
+          totalProcessed += candidateElements.length;
         }
       }
 
       // Process rules without type filters (slower path)
       for (const rule of rulesWithoutTypeFilter) {
-        // Minimal progress update
-
         await yieldToMainThread();
-
-        let sliceStart = performance.now();
-        for (const elementNode of modelObjects) {
-          try {
-            const matches = await matchesAllConditionsCallback(
-              elementNode,
-              rule.conditions,
-              rule.matchType ?? "all",
-              modelID,
-              ifcApiInternal,
-            );
-
-            if (matches) {
-              const elementInfo: SelectedElementInfo = {
-                modelID: modelID,
-                expressID: elementNode.expressID,
-              };
-
-              if (classified[rule.classificationCode].add(elementInfo)) {
-                newElementsPerClassification[rule.classificationCode].push(elementInfo);
-              }
-            }
-          } catch (error) {
-            // Silent error handling for performance
-          }
-
-          if (performance.now() - sliceStart > 30) {
-            await yieldToMainThread();
-            sliceStart = performance.now();
-          }
-        }
+        await addMatches(rule, modelObjects, (element) => matchesRule(rule, element));
       }
     };
 
@@ -1018,47 +913,31 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
       await yieldToMainThread();
 
-      // OPTIMIZED: Get ALL elements with progress reporting
-      const allIfcElements = IFCElementExtractor.getAllElements(
-        ifcApiInternal,
-        model.modelID,
-        (percent: number, message: string) => {
-          // IFCElementExtractor already reports 0-80% so no further scaling is applied
-          const baseProgress = (processedModels / totalModels) * 90;
-          const modelProgressRange = (1 / totalModels) * 90;
-          const currentProgress = baseProgress + (modelProgressRange * percent / 100);
-          bufferedConsole.current.updateProgress(
-            `Loading: ${message}`,
-            Math.round(currentProgress)
-          );
-        }
+      const classes = new Set(
+        activeRules.flatMap((rule) =>
+          rule.conditions
+            .filter((c) => c.property === "Ifc Class")
+            .map((c) => String(c.value).toUpperCase()),
+        ),
       );
-
-      // Convert to the expected format (optimized)
-      const allModelElements = allIfcElements.map(element => ({
-        expressID: element.expressID,
-        type: element.type,
-        children: [] // Not needed for rule matching
-      }));
-
-      // Rules without a class are checked against every object of the model
-      const modelObjects = activeRules.some(
-        (rule) => !rule.conditions.some((c) => c.property === "Ifc Class"),
-      )
-        ? IFCElementExtractor.getObjects(ifcApiInternal, model.modelID).map(
-            ({ expressID, type }) => ({ expressID, type, children: [] }),
-          )
-        : [];
-
-      // Group elements by type for faster rule matching
-      const elementsByType = new Map<string, typeof allModelElements>();
-      for (const element of allModelElements) {
-        const typeUpper = element.type.toUpperCase();
-        if (!elementsByType.has(typeUpper)) {
-          elementsByType.set(typeUpper, []);
+      const elementsByType = new Map<string, ModelElement[]>();
+      let modelObjects: ModelElement[] = [];
+      try {
+        for (const element of await parser.elementsOfClasses(model.modelID, Array.from(classes))) {
+          const type = element.type.toUpperCase();
+          const elements = elementsByType.get(type);
+          if (elements) elements.push(element);
+          else elementsByType.set(type, [element]);
         }
-        elementsByType.get(typeUpper)!.push(element);
+        // Rules without a class are checked against every object of the model
+        if (activeRules.some((rule) => !rule.conditions.some((c) => c.property === "Ifc Class"))) {
+          modelObjects = await parser.objects(model.modelID);
+        }
+      } catch (error) {
+        // Removed meanwhile, or not readable. The other models are still classified.
+        console.warn(`IFCContext: Cannot apply rules to model ${model.modelID}:`, error);
       }
+      if (run !== latestRuleRun.current) return;
 
       // Update progress for rule processing phase (80-100% of this model)
       const baseProgress = (processedModels / totalModels) * 90;
@@ -1076,7 +955,6 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         elementsByType,
         modelObjects,
         model.modelID,
-        ifcApiInternal,
         newElementsPerClassification,
         processedModels,
         totalModels
@@ -1092,6 +970,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       // Yield after each model
       await yieldToMainThread();
     }
+
+    if (run !== latestRuleRun.current) return;
 
     // Final progress update
     bufferedConsole.current.updateProgress("Finalizing...", 95);
@@ -1150,7 +1030,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       return updatedClassifications;
     });
   }, [
-    ifcApiInternal,
+    parser,
     loadedModels,
     rules,
     getAllElementsFromSpatialTreeNodesRecursive,
@@ -1197,7 +1077,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const previewRuleHighlight = useCallback(
     async (ruleId: string) => {
-      if (!ifcApiInternal) return;
+      if (!parser) return;
+      const preview = ++latestPreview.current;
 
       if (previewingRuleId === ruleId) {
         // Clicking active preview again: toggle off
@@ -1209,14 +1090,6 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       }
 
       // Activating a new preview or switching
-      if (ifcApiInternal && !ifcApiInternal.properties) {
-        try {
-          ifcApiInternal.properties = new Properties(ifcApiInternal);
-        } catch (e) {
-          console.error("Failed to init properties in preview", e);
-          return;
-        }
-      }
       const rule = rules.find((r) => r.id === ruleId);
       if (!rule) {
         console.warn("Rule not found for preview:", ruleId);
@@ -1231,34 +1104,20 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         const allModelElements = getAllElementsFromSpatialTreeNodesRecursive(
           model.spatialTree ? [model.spatialTree] : [],
         );
-        for (const elementNode of allModelElements) {
-          if (elementNode.expressID === undefined) continue;
-          try {
-            const matches = await matchesAllConditionsCallback(
-              elementNode,
-              rule.conditions,
-              rule.matchType ?? "all",
-              model.modelID,
-              ifcApiInternal,
-            );
-            if (matches) {
-              matchingElements.push({
-                modelID: model.modelID,
-                expressID: elementNode.expressID,
-              });
-            }
-          } catch (error) {
-            console.error(
-              "Error previewing element " +
-              elementNode.expressID +
-              " for rule " +
-              rule.name +
-              ":",
-              error,
-            );
-          }
-        }
+        const modelID = model.modelID;
+        const matches = await mapInGroups(allModelElements, (element) =>
+          matchesAllConditionsCallback(element, rule.conditions, rule.matchType ?? "all", modelID, parser).catch(
+            (error) => {
+              console.error(`Error previewing element ${element.expressID} for rule ${rule.name}:`, error);
+              return false;
+            },
+          ),
+        );
+        allModelElements.forEach(({ expressID }, index) => {
+          if (matches[index]) matchingElements.push({ modelID, expressID });
+        });
       }
+      if (preview !== latestPreview.current) return;
       setPreviewingRuleId(ruleId); // Set this rule as actively previewing
       setHighlightedClassificationCode(rule.classificationCode);
       setHighlightedElements(ofLoadedModels(matchingElements));
@@ -1272,7 +1131,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       );
     },
     [
-      ifcApiInternal,
+      parser,
       loadedModels,
       rules,
       getAllElementsFromSpatialTreeNodesRecursive,
@@ -1331,7 +1190,6 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       fileId?: string,
     ): Promise<number | null> => {
       // Clear all element caches when replacing models
-      IFCElementExtractor.clearCache();
       PropertyCache.clearCache();
       elementPropsCache.current.clear();
       setLoadedModels([commonLoadLogic(url, name, fileId)]);
@@ -1356,15 +1214,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       }
       setLoadedModels((prev) => {
         const filtered = prev.filter((m) => {
-          if (m.id === id && m.modelID !== null && ifcApiInternal) {
-            try {
-              ifcApiInternal.CloseModel(m.modelID);
-              // Clear element cache for this model to prevent stale data
-              IFCElementExtractor.clearCache(m.modelID);
-              forgetRelations(ifcApiInternal, m.modelID);
-            } catch (e) {
-              console.error("Error closing model:", e);
-            }
+          if (m.id === id && m.modelID !== null && parser) {
+            parser.close(m.modelID);
+            PropertyCache.clearCache(m.modelID);
             setAvailableCategoriesInternal((prevCats) => {
               const newCats = { ...prevCats };
               if (m.modelID !== null) delete newCats[m.modelID];
@@ -1388,7 +1240,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       }
     },
     [
-      ifcApiInternal,
+      parser,
       selectedElement,
       loadedModels,
       setLoadedModels,
@@ -1442,6 +1294,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       setHighlightedElements([]);
       setHighlightedClassificationCode(null);
       setShowAllClassificationColors(false);
+      latestPreview.current++;
       setPreviewingRuleId(null); // Clear active rule preview
       if (!selection) {
         setElementPropertiesInternal(null);
@@ -1467,6 +1320,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       setHighlightedElements([]);
       setHighlightedClassificationCode(null);
       setShowAllClassificationColors(false);
+      latestPreview.current++;
       setPreviewingRuleId(null);
       setElementPropertiesInternal(null);
     },
@@ -1483,7 +1337,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const selectElementsByProperty = useCallback(
     async (propertyKey: string, propertyValue: any) => {
-      if (!ifcApiInternal) {
+      if (!parser) {
         console.warn("IFC API not available for property selection");
         return;
       }
@@ -1505,8 +1359,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         };
 
         const allElements = getAllElementsRecursive(model.spatialTree);
+        const modelID = model.modelID;
 
-        for (const element of allElements) {
+        const matches = await mapInGroups(allElements, async (element) => {
           try {
             let elementValue: any;
 
@@ -1515,12 +1370,10 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
             } else {
               // Get element properties
               const itemProps = await PropertyCache.getProperties(
-                ifcApiInternal,
-                model.modelID,
+                parser,
+                modelID,
                 element.expressID
               );
-
-              if (!itemProps) continue;
 
               if (propertyKey.includes(".")) {
                 // Handle PSet properties
@@ -1565,22 +1418,21 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
               return val;
             };
 
-            if (normalizeValue(elementValue) === normalizeValue(propertyValue)) {
-              matchingElements.push({
-                modelID: model.modelID,
-                expressID: element.expressID,
-              });
-            }
+            return normalizeValue(elementValue) === normalizeValue(propertyValue);
           } catch (error) {
             console.debug(`Error checking element ${element.expressID}:`, error);
+            return false;
           }
-        }
+        });
+        allElements.forEach(({ expressID }, index) => {
+          if (matches[index]) matchingElements.push({ modelID, expressID });
+        });
       }
 
       console.log(`Found ${matchingElements.length} elements matching ${propertyKey} = ${propertyValue}`);
       selectElements(matchingElements);
     },
-    [ifcApiInternal, loadedModels, selectElements]
+    [parser, loadedModels, selectElements]
   );
 
   const clearSelection = useCallback(() => {
@@ -1589,6 +1441,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     setHighlightedElements([]);
     setHighlightedClassificationCode(null);
     setShowAllClassificationColors(false);
+    latestPreview.current++;
     setPreviewingRuleId(null);
     setElementPropertiesInternal(null);
   }, [
@@ -1627,6 +1480,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         setHighlightedElements([]);
         setHighlightedClassificationCode(null);
         setShowAllClassificationColors(false);
+        latestPreview.current++;
         setPreviewingRuleId(null);
         setElementPropertiesInternal(null);
         return newSelection;
@@ -1659,6 +1513,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           setHighlightedClassificationCode(classificationCode);
           setHighlightedElements(classification.elements);
           setShowAllClassificationColors(false);
+          latestPreview.current++;
           setPreviewingRuleId(null); // Clear rule preview if activating classification highlight
         } else {
           setHighlightedClassificationCode(null);
@@ -1710,22 +1565,15 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     [setAvailableCategoriesInternal],
   );
 
-  const setIfcApi = useCallback(
-    (api: IfcAPI | null) => {
-      setIfcApiInternal(api);
-    },
-    [setIfcApiInternal],
-  );
-
   const getElementPropertiesCached = useCallback(
     async (modelID: number, expressID: number) => {
-      if (!ifcApiInternal) return null;
+      if (!parser) return null;
       let modelMap = elementPropsCache.current.get(modelID);
       if (modelMap && modelMap.has(expressID)) {
         return modelMap.get(expressID)!;
       }
       try {
-        const props = await PropertyCache.getProperties(ifcApiInternal, modelID, expressID);
+        const props = await PropertyCache.getProperties(parser, modelID, expressID);
         if (!modelMap) {
           modelMap = new Map();
           elementPropsCache.current.set(modelID, modelMap);
@@ -1737,7 +1585,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         return null;
       }
     },
-    [ifcApiInternal],
+    [parser],
   );
 
   const showElements = useCallback((elements: SelectedElementInfo[]) => {
@@ -1751,6 +1599,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       if (newShowAllState) {
         setHighlightedClassificationCode(null);
         setHighlightedElements([]);
+        latestPreview.current++;
         setPreviewingRuleId(null); // Clear rule preview if showing all colors
         if (isolateUnclassified) {
           setIsolateUnclassified(false);
@@ -1906,15 +1755,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const mapClassificationsFromModel = useCallback(
     async (psetName: string, propertyName: string) => {
-      if (!ifcApiInternal) return;
-      if (!ifcApiInternal.properties) {
-        try {
-          ifcApiInternal.properties = new Properties(ifcApiInternal);
-        } catch (e) {
-          console.error('Failed to init properties', e);
-          return;
-        }
-      }
+      if (!parser) return;
 
       const classCodes = Object.keys(classifications);
       const newElements: Record<string, SelectedElementInfo[]> = {};
@@ -1929,13 +1770,10 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         const elements = getAllElementsFromSpatialTreeNodesRecursive(
           model.spatialTree ? [model.spatialTree] : []
         );
-        for (const el of elements) {
-          if (el.expressID === undefined) continue;
-          const props = await getElementPropertiesCached(
-            model.modelID,
-            el.expressID
-          );
-          if (!props) continue;
+        const modelID = model.modelID;
+        const codes = await mapInGroups(elements, async (el) => {
+          const props = await getElementPropertiesCached(modelID, el.expressID);
+          if (!props) return null;
           let val: any = undefined;
           if (psetName) {
             if (psetName.includes('*')) {
@@ -1969,13 +1807,14 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
             const direct = (el as any)[propertyName];
             val = direct?.value !== undefined ? direct.value : direct;
           }
-          if (val === undefined || val === null) continue;
-          const code = String(val).trim();
-          if (classifications[code]) {
-            const info = { modelID: model.modelID, expressID: el.expressID };
-            if (added[code].add(info)) newElements[code].push(info);
-          }
-        }
+          return val === undefined || val === null ? null : String(val).trim();
+        });
+        elements.forEach(({ expressID }, index) => {
+          const code = codes[index];
+          if (code === null || !classifications[code]) return;
+          const info = { modelID, expressID };
+          if (added[code].add(info)) newElements[code].push(info);
+        });
       }
 
       setClassifications((prev) => {
@@ -1996,7 +1835,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     },
     [
       ofLoadedModels,
-      ifcApiInternal,
+      parser,
       classifications,
       loadedModels,
       getElementPropertiesCached,
@@ -2234,7 +2073,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         availableCategories,
         classifications,
         rules,
-        ifcApi: ifcApiInternal,
+        parser,
         highlightedClassificationCode,
         showAllClassificationColors,
         isolateUnclassified,
@@ -2257,7 +2096,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         setElementProperties,
         setAvailableCategoriesForModel,
         setAvailableProperties,
-        setIfcApi,
+        setParser,
         getElementPropertiesCached,
         toggleShowAllClassificationColors,
         toggleIsolateUnclassified,

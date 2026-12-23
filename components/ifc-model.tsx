@@ -6,778 +6,21 @@ import { elementAppearance } from "@/lib/element-appearance";
 import { ModelMeshes } from "@/lib/model-meshes";
 import {
   useIFCContext,
-  SpatialStructureNode,
   LoadedModelData,
-  SelectedElementInfo,
 } from "@/context/ifc-context";
 import * as THREE from "three";
-import {
-  IfcAPI,
-  IFCPROJECT,
-  IFCSITE,
-  IFCBUILDING,
-  IFCBUILDINGSTOREY,
-  IFCSPACE,
-  IFCRELAGGREGATES,
-  IFCRELCONTAINEDINSPATIALSTRUCTURE,
-  IFCRELDEFINESBYPROPERTIES,
-  IFCRELASSOCIATESMATERIAL,
-  IFCWALL,
-  IFCWALLSTANDARDCASE,
-  IFCDOOR,
-  IFCWINDOW,
-  IFCSLAB,
-  IFCCOLUMN,
-  IFCBEAM,
-  IFCSTAIR,
-  IFCROOF,
-  IFCCOVERING,
-  IFCRAILING,
-  IFCPLATE,
-  IFCMEMBER,
-  IFCCURTAINWALL,
-  Properties,
-} from "web-ifc"; // Import IfcAPI type and constants
 
 interface IFCModelProps {
   modelData: LoadedModelData;
   outlineLayer: number; // New prop for the outline layer number
 }
 
-// Helper function to get properties from an IFC element
-async function getElementData(
-  ifcApi: IfcAPI,
-  modelID: number,
-  expressID: number
-): Promise<Partial<SpatialStructureNode>> {
-  // Not flattened: that would also read the placement and geometry of every element
-  const props = await ifcApi.GetLine(modelID, expressID, false);
-  const nodeData: Partial<SpatialStructureNode> = {
-    expressID: props.expressID,
-    type: ifcApi.GetNameFromTypeCode(props.type) || `TYPE_${props.type}`,
-    Name: props.Name?.value,
-    GlobalId: props.GlobalId?.value,
-    // You can extract more specific properties here if needed
-  };
-  // Add all properties from the line for debugging or more detailed use if desired
-  // for (const key in props) {
-  //   if (Object.prototype.hasOwnProperty.call(props, key)) {
-  //     // @ts-ignore
-  //     nodeData[key] = props[key];
-  //   }
-  // }
-  return nodeData;
-}
-
-// Helper function to validate if an element is contained in a specific storey (optimized)
-async function isElementContainedInStorey(ifcApi: IfcAPI, modelID: number, storeyID: number, elemID: number): Promise<boolean> {
-  // Reuse the optimized Set-based containment function for O(1) lookup
-  const containedElements = await getContainedElementsInSpatialStructure(ifcApi, modelID, storeyID);
-  return containedElements.has(elemID);
-}
-
-// Helper function to get all element IDs contained in a specific storey (optimized)
-async function getContainedElementsInSpatialStructure(ifcApi: IfcAPI, modelID: number, spatialElementID: number): Promise<Set<number>> {
-  const containedElements = new Set<number>();
-  const relType = ifcApi.GetTypeCodeFromName("IFCRELCONTAINEDINSPATIALSTRUCTURE");
-  const relIds = await ifcApi.GetLineIDsWithType(modelID, relType);
-
-  if (process.env.NODE_ENV !== "production") {
-  }
-
-  for (let i = 0; i < relIds.size(); i++) {
-    const rid = relIds.get(i);
-    try {
-      const rel = await ifcApi.GetLine(modelID, rid, false);
-      const relating =
-        rel.RelatingStructure?.value ??
-        rel.RelatingStructure?.expressID ??
-        rel.RelatingStructure;
-
-      if (relating === spatialElementID && Array.isArray(rel.RelatedElements)) {
-        if (process.env.NODE_ENV !== "production") {
-        }
-
-        for (const re of rel.RelatedElements) {
-          const elemID = re?.value ?? re;
-          if (typeof elemID === 'number') {
-            containedElements.add(elemID);
-          }
-        }
-      }
-    } catch (e) {
-      if (process.env.NODE_ENV !== "production") {
-      }
-    }
-  }
-
-  if (process.env.NODE_ENV !== "production") {
-  }
-
-  return containedElements;
-}
-
-// Cache for relationship data at model level
-const modelRelationshipCache = new Map<number, {
-  aggregates: Map<number, number[]>,
-  contained: Map<number, number[]>,
-}>();
-
-// Cache to track if the emergency fallback has executed per storey (not just per model)
-const modelFallbackExecutionCache = new Map<string, boolean>();
-
-// Global element tracker to prevent duplication across storeys
-const modelUsedElements = new Map<number, Set<number>>();
-
-// Function to build relationship cache for the entire model (FAST!)
-async function buildModelRelationshipCache(ifcApi: IfcAPI, modelID: number) {
-  if (modelRelationshipCache.has(modelID)) {
-    return modelRelationshipCache.get(modelID)!;
-  }
-
-  const aggregates = new Map<number, number[]>();
-  const contained = new Map<number, number[]>();
-
-  // Build aggregates cache
-  try {
-    const relAggregatesIDs = await ifcApi.GetLineIDsWithType(modelID, IFCRELAGGREGATES);
-    for (let i = 0; i < relAggregatesIDs.size(); i++) {
-      const relAggID = relAggregatesIDs.get(i);
-      try {
-        const relAgg = await ifcApi.GetLine(modelID, relAggID, false);
-        const relatingObj = relAgg.RelatingObject;
-        const relatingId =
-          (typeof relatingObj?.value === "number" && relatingObj.value) ||
-          (typeof relatingObj?.expressID === "number" && relatingObj.expressID) ||
-          (typeof relatingObj === "number" && relatingObj) ||
-          null;
-
-        if (relatingId && relAgg.RelatedObjects && Array.isArray(relAgg.RelatedObjects)) {
-          const children = relAgg.RelatedObjects
-            .map((obj: any) =>
-              (typeof obj?.value === "number" && obj.value) ||
-              (typeof obj?.expressID === "number" && obj.expressID) ||
-              (typeof obj === "number" && obj) ||
-              null
-            )
-            .filter((id: any) => typeof id === 'number');
-
-          if (children.length > 0) {
-            aggregates.set(relatingId, children);
-          }
-        }
-      } catch (error) {
-        console.warn(`Error processing aggregate relationship ${relAggID}:`, error);
-      }
-    }
-  } catch (error) {
-    console.warn(`Error loading aggregates for model ${modelID}:`, error);
-  }
-
-  // Build contained cache
-  try {
-    const relContainedIDs = await ifcApi.GetLineIDsWithType(modelID, IFCRELCONTAINEDINSPATIALSTRUCTURE);
-    for (let i = 0; i < relContainedIDs.size(); i++) {
-      const relContID = relContainedIDs.get(i);
-      try {
-        const relCont = await ifcApi.GetLine(modelID, relContID, false);
-        const relatingStruct = relCont.RelatingStructure;
-        const relatingId =
-          (typeof relatingStruct?.value === "number" && relatingStruct.value) ||
-          (typeof relatingStruct?.expressID === "number" && relatingStruct.expressID) ||
-          (typeof relatingStruct === "number" && relatingStruct) ||
-          null;
-
-        if (relatingId && relCont.RelatedElements && Array.isArray(relCont.RelatedElements)) {
-          const children = relCont.RelatedElements
-            .map((obj: any) =>
-              (typeof obj?.value === "number" && obj.value) ||
-              (typeof obj?.expressID === "number" && obj.expressID) ||
-              (typeof obj === "number" && obj) ||
-              null
-            )
-            .filter((id: any) => typeof id === 'number');
-
-          if (children.length > 0) {
-            contained.set(relatingId, children);
-          }
-        }
-      } catch (error) {
-        console.warn(`Error processing contained relationship ${relContID}:`, error);
-      }
-    }
-  } catch (error) {
-    console.warn(`Error loading contained relationships for model ${modelID}:`, error);
-  }
-
-  const cache = { aggregates, contained };
-  modelRelationshipCache.set(modelID, cache);
-  return cache;
-}
-
-// Function to clear relationship cache for a model
-function clearModelRelationshipCache(modelID: number) {
-  modelRelationshipCache.delete(modelID);
-  modelUsedElements.delete(modelID);
-  // Clear fallback execution cache for this model (using new per-storey keys)
-  const keysToDelete = Array.from(modelFallbackExecutionCache.keys()).filter(key => key.startsWith(`${modelID}-`));
-  keysToDelete.forEach(key => modelFallbackExecutionCache.delete(key));
-}
-
-// Function to recursively build the spatial structure tree (OPTIMIZED!)
-async function buildSpatialTree(
-  ifcApi: IfcAPI,
-  modelID: number,
-  elementID: number,
-  parentType?: string,
-  cache?: { aggregates: Map<number, number[]>, contained: Map<number, number[]> }
-): Promise<SpatialStructureNode | null> {
-  const element = await getElementData(ifcApi, modelID, elementID);
-  if (!element.type) return null;
-
-
-  const node: SpatialStructureNode = {
-    expressID: elementID,
-    type: element.type,
-    Name: element.Name,
-    GlobalId: element.GlobalId,
-    children: [],
-    // Include other properties from element if needed
-    ...element,
-  };
-
-  // Get or build cache
-  if (!cache) {
-    cache = await buildModelRelationshipCache(ifcApi, modelID);
-  }
-
-  // Initialize element tracker for this model
-  if (!modelUsedElements.has(modelID)) {
-    modelUsedElements.set(modelID, new Set());
-  }
-  const usedElements = modelUsedElements.get(modelID)!;
-
-  // 1. Decomposed elements (IfcRelAggregates) - CACHED VERSION
-  const aggregatedChildren = cache.aggregates.get(elementID);
-  if (aggregatedChildren) {
-    for (const childId of aggregatedChildren) {
-      // Prevent duplicate elements in aggregation as well
-      if (usedElements.has(childId)) {
-        continue;
-      }
-
-      // Mark as used before processing to prevent duplication in contained elements
-      usedElements.add(childId);
-
-      const childNode = await buildSpatialTree(
-        ifcApi,
-        modelID,
-        childId,
-        element.type,
-        cache
-      );
-      if (childNode) {
-        node.children.push(childNode);
-      }
-    }
-  }
-
-  // 2. Contained elements (IfcRelContainedInSpatialStructure) - CACHED & OPTIMIZED
-  if (process.env.NODE_ENV !== "production") {
-  }
-
-  // OPTIMIZATION: Only process contained elements for main spatial structure, not spaces
-  const shouldProcessContained =
-    element.type === "IFCBUILDINGSTOREY" || element.type === "IfcBuildingStorey" ||
-    element.type === "IFCBUILDING" || element.type === "IfcBuilding" ||
-    element.type === "IFCSITE" || element.type === "IfcSite" ||
-    element.type === "IFCPROJECT" || element.type === "IfcProject";
-
-  if (shouldProcessContained) {
-    const containedChildren = cache.contained.get(elementID);
-    if (containedChildren) {
-      if (process.env.NODE_ENV !== "production") {
-      }
-
-      for (const childExpressID of containedChildren) {
-        // Prevent duplicate elements across different storeys
-        if (usedElements.has(childExpressID)) {
-          continue;
-        }
-
-        try {
-          // Get the full element data
-          const childData = await getElementData(ifcApi, modelID, childExpressID);
-
-          if (process.env.NODE_ENV !== "production") {
-          }
-
-          if (childData.type) {
-            // Mark element as used to prevent duplication
-            usedElements.add(childExpressID);
-
-            // Always add the element to the tree, regardless of type
-            const childNode: SpatialStructureNode = {
-              expressID: childExpressID,
-              type: childData.type,
-              Name: childData.Name,
-              GlobalId: childData.GlobalId,
-              children: [],
-              ...childData,
-            };
-
-            // OPTIMIZATION: Don't recurse into spaces - they're leaf nodes for performance
-            // Spaces will be shown as leaf nodes without their contained elements
-            if (
-              (childData.type === "IFCSPACE" || childData.type === "IfcSpace") &&
-              element.type !== "IFCSPACE" && element.type !== "IfcSpace"
-            ) {
-              // Spaces are leaf nodes - don't recurse
-              node.children.push(childNode);
-            } else if (
-              childData.type !== "IFCSPACE" && childData.type !== "IfcSpace"
-            ) {
-              // For non-space elements, add them directly (no recursion needed)
-              node.children.push(childNode);
-            }
-
-            // Debug log to see what we're adding
-            if (process.env.NODE_ENV !== "production" &&
-              (childData.type.includes("WALL") || childData.type.includes("DOOR") ||
-                childData.type.includes("WINDOW") || childData.type.includes("SLAB"))) {
-            }
-          }
-        } catch (error) {
-          console.warn(`Error processing contained element ${childExpressID}:`, error);
-        }
-      }
-    }
-  }
-
-
-  // IMPROVED EMERGENCY FALLBACK: Only add unassigned elements to empty storeys
-  if ((element.type === "IFCBUILDINGSTOREY" || element.type === "IfcBuildingStorey") && node.children.length === 0) {
-    const fallbackKey = `${modelID}-${elementID}`;
-    if (!modelFallbackExecutionCache.get(fallbackKey)) {
-      modelFallbackExecutionCache.set(fallbackKey, true);
-
-      try {
-        const allElementIds = await ifcApi.GetAllLines(modelID);
-        let addedCount = 0;
-
-        // Simple type check - only add elements that haven't been used elsewhere
-        for (let i = 0; i < allElementIds.size() && addedCount < 50; i++) {
-          const elemID = allElementIds.get(i);
-
-          // Skip if element is already used in the spatial tree
-          if (usedElements.has(elemID)) {
-            continue;
-          }
-
-          try {
-            const elemData = await getElementData(ifcApi, modelID, elemID);
-
-            // Simple check for building elements (exclude type definitions)
-            if (elemData.type &&
-              (elemData.type.includes("Wall") ||
-                elemData.type.includes("Door") ||
-                elemData.type.includes("Window") ||
-                elemData.type.includes("Slab") ||
-                elemData.type.includes("Column") ||
-                elemData.type.includes("Beam")) &&
-              // Exclude type definitions - only include actual instances
-              !elemData.type.includes("Type")) {
-
-              // Mark as used to prevent future duplication
-              usedElements.add(elemID);
-
-              node.children.push({
-                expressID: elemID,
-                type: elemData.type,
-                Name: elemData.Name,
-                GlobalId: elemData.GlobalId,
-                children: [],
-                ...elemData,
-              });
-
-              addedCount++;
-            }
-          } catch (e) {
-            // Skip failed elements
-          }
-        }
-
-      } catch (e) {
-        // Fail silently
-      }
-    }
-  }
-
-  return node;
-}
-
-async function fetchFullSpatialStructure(
-  ifcApi: IfcAPI,
-  modelID: number
-): Promise<SpatialStructureNode | null> {
-  // Reset used elements cache for this model to ensure clean start
-  if (modelUsedElements.has(modelID)) {
-    modelUsedElements.delete(modelID);
-  }
-
-  const projectIDs = await ifcApi.GetLineIDsWithType(modelID, IFCPROJECT);
-  if (projectIDs.size() === 0) {
-    console.error("IFCModel: No IFCPROJECT found in the model.");
-    return null;
-  }
-
-  // Build relationship cache ONCE for the entire model - HUGE PERFORMANCE BOOST!
-  const cache = await buildModelRelationshipCache(ifcApi, modelID);
-
-  const projectID = projectIDs.get(0); // Assume single project
-
-  try {
-    const tree = await buildSpatialTree(ifcApi, modelID, projectID, undefined, cache);
-
-    if (!tree) {
-      return null;
-    }
-
-
-    // FALLBACK: Ensure all building storeys are discovered even if not properly linked
-    await ensureAllStoreysIncluded(ifcApi, modelID, tree);
-
-    return tree;
-  } catch (error) {
-    console.error(`Error building spatial structure for model ${modelID}:`, error);
-    return null;
-  }
-}
-
-// Helper function to ensure all building storeys are included in the tree
-async function ensureAllStoreysIncluded(
-  ifcApi: IfcAPI,
-  modelID: number,
-  tree: SpatialStructureNode
-): Promise<void> {
-  try {
-    // Get all building storeys in the model
-    const storeyIDs = await ifcApi.GetLineIDsWithType(modelID, IFCBUILDINGSTOREY);
-
-    // Find all storeys already in the tree
-    const existingStoreyIds = new Set<number>();
-    const collectStoreyIds = (node: SpatialStructureNode) => {
-      if (node.type === "IFCBUILDINGSTOREY" || node.type === "IfcBuildingStorey") {
-        existingStoreyIds.add(node.expressID);
-      }
-      node.children?.forEach(child => collectStoreyIds(child));
-    };
-    collectStoreyIds(tree);
-
-    // Find missing storeys
-    const missingStoreyIds: number[] = [];
-    for (let i = 0; i < storeyIDs.size(); i++) {
-      const storeyId = storeyIDs.get(i);
-      if (!existingStoreyIds.has(storeyId)) {
-        missingStoreyIds.push(storeyId);
-      }
-    }
-
-    if (missingStoreyIds.length > 0) {
-
-      // Find the first building in the tree to attach missing storeys
-      const findFirstBuilding = (node: SpatialStructureNode): SpatialStructureNode | null => {
-        if (process.env.NODE_ENV !== "production") {
-        }
-        if (node.type === "IFCBUILDING" || node.type === "IfcBuilding") return node;
-        for (const child of node.children || []) {
-          const result = findFirstBuilding(child);
-          if (result) return result;
-        }
-        return null;
-      };
-
-      const firstBuilding = findFirstBuilding(tree);
-      if (firstBuilding) {
-        // Add missing storeys to the first building
-        const cache = await buildModelRelationshipCache(ifcApi, modelID);
-        for (const storeyId of missingStoreyIds) {
-          const storeyNode = await buildSpatialTree(ifcApi, modelID, storeyId, undefined, cache);
-          if (storeyNode) {
-            firstBuilding.children.push(storeyNode);
-          }
-        }
-      } else {
-        console.warn("[ensureAllStoreysIncluded] No building found to attach missing storeys");
-      }
-    }
-  } catch (error) {
-    console.error("[ensureAllStoreysIncluded] Error ensuring storeys included:", error);
-  }
-}
-
-// New helper function to recursively extract property values, handling complex properties (Restored)
-async function extractPropertyValueRecursive(
-  ifcApi: IfcAPI,
-  modelID: number,
-  propertyEntity: any, // This is an IfcProperty (Simple, Complex, etc.)
-  targetObject: Record<string, any>,
-  namePrefix: string = "",
-  logContext: string, // For detailed logging, pass psetName or similar
-  processedCache: Map<number, any>,
-  recursionPath: Set<number>
-) {
-  if (!propertyEntity || !propertyEntity.Name?.value) {
-    // console.warn(
-    //   `[${logContext}] Skipping property in extractPropertyValueRecursive: No entity or Name.value. Entity:`,
-    //   propertyEntity ? JSON.parse(JSON.stringify(propertyEntity)) : null
-    // );
-    return;
-  }
-
-  const propExpressID = propertyEntity.expressID;
-
-  if (propExpressID !== undefined) {
-    if (recursionPath.has(propExpressID)) {
-      console.warn(
-        `[${logContext}] Cycle detected for property expressID: ${propExpressID}. Prefix: ${namePrefix}, Name: ${propertyEntity.Name.value}`
-      );
-      targetObject[
-        namePrefix
-          ? `${namePrefix}.${propertyEntity.Name.value}`
-          : propertyEntity.Name.value
-      ] = "[Cycle Detected]";
-      return;
-    }
-    if (processedCache.has(propExpressID)) {
-      // If a property structure was already processed, reuse it.
-      // This is more relevant if properties can be shared across different PSets or complex props.
-      // For now, we'll assume if it's in cache, its specific value within the current parent was handled.
-      // A more sophisticated cache might store the *resolved value* for a given parent context.
-      // For simplicity, if seen, we assume it's been handled at its first encounter for this recursive path.
-      // This primarily prevents re-processing of the same IfcProperty object if it appears multiple times
-      // *within the same higher-level PSet processing operation*.
-      // The value might need to be added to targetObject based on the cache,
-      // but the current structure adds directly to targetObject upon resolution.
-      // Let's add a log to see if this cache hit is useful or needs refinement.
-      console.log(
-        `[${logContext}] Cache hit for property expressID: ${propExpressID}. Prefix: ${namePrefix}, Name: ${propertyEntity.Name.value}. Value was:`,
-        processedCache.get(propExpressID)
-      );
-      // If we cache the final resolved value, we could assign it here:
-      // targetObject[namePrefix ? `${namePrefix}.${propertyEntity.Name.value}` : propertyEntity.Name.value] = processedCache.get(propExpressID);
-      // However, the current logic adds to targetObject at the end of processing.
-      // The main benefit here is avoiding re-parsing the *structure* of the cached property.
-      // For now, let's return to avoid re-processing, assuming the first processing populated targetObject correctly.
-      return;
-    }
-    recursionPath.add(propExpressID);
-  }
-
-  const propName = propertyEntity.Name.value;
-  const fullPropName = namePrefix ? `${namePrefix}.${propName}` : propName;
-  const propIfcType =
-    typeof propertyEntity.type === "number"
-      ? ifcApi.GetNameFromTypeCode(propertyEntity.type)
-      : String(propertyEntity.type);
-
-  if (propIfcType === "IFCCOMPLEXPROPERTY") {
-    if (
-      propertyEntity.HasProperties &&
-      Array.isArray(propertyEntity.HasProperties)
-    ) {
-      for (const subPropRefOrObject of propertyEntity.HasProperties) {
-        let subPropertyEntity = null;
-        let subPropIdForLog = "N/A (embedded)";
-        if (
-          subPropRefOrObject?.value !== undefined &&
-          typeof subPropRefOrObject.value === "number"
-        ) {
-          subPropIdForLog = String(subPropRefOrObject.value);
-          try {
-            subPropertyEntity = await ifcApi.GetLine(
-              modelID,
-              subPropRefOrObject.value,
-              true
-            );
-          } catch (e) {
-            console.warn(
-              `      [${logContext}] Error fetching sub-property (ID: ${subPropIdForLog}) for complex property '${fullPropName}':`,
-              e
-            );
-            continue;
-          }
-        } else if (
-          subPropRefOrObject?.expressID !== undefined &&
-          subPropRefOrObject.Name?.value
-        ) {
-          subPropertyEntity = subPropRefOrObject;
-          subPropIdForLog =
-            subPropRefOrObject.expressID !== undefined
-              ? String(subPropRefOrObject.expressID)
-              : "N/A (embedded no expressID)";
-        } else {
-          console.warn(
-            `      [${logContext}] Skipping item in HasProperties of '${fullPropName}' - not valid ref or embedded prop:`,
-            subPropRefOrObject
-          );
-          continue;
-        }
-        if (subPropertyEntity) {
-          await extractPropertyValueRecursive(
-            ifcApi,
-            modelID,
-            subPropertyEntity,
-            targetObject,
-            fullPropName,
-            logContext,
-            processedCache,
-            recursionPath
-          );
-        } else {
-          console.warn(
-            `      [${logContext}] Sub-property (ID: ${subPropIdForLog}) for '${fullPropName}' resolved to null.`
-          );
-        }
-      }
-    }
-  } else {
-    let extractedValue: any = `(Unhandled ${propIfcType})`;
-    const unit = propertyEntity.Unit?.value;
-
-    if (propertyEntity.NominalValue?.value !== undefined) {
-      extractedValue = propertyEntity.NominalValue.value;
-      if (unit) {
-        extractedValue = { value: extractedValue, unit: unit };
-      }
-    } else if (propertyEntity.Value?.value !== undefined) {
-      extractedValue = propertyEntity.Value.value;
-      if (unit) {
-        extractedValue = { value: extractedValue, unit: unit };
-      }
-    } else if (
-      propertyEntity.ListValues?.value !== undefined &&
-      Array.isArray(propertyEntity.ListValues.value)
-    ) {
-      const listVals = propertyEntity.ListValues.value.map((item: any) =>
-        item.value !== undefined ? item.value : item
-      );
-      if (unit) {
-        extractedValue = { values: listVals, unit: unit };
-      } else {
-        extractedValue = listVals;
-      }
-    } else if (
-      propertyEntity.EnumerationValues?.value !== undefined &&
-      Array.isArray(propertyEntity.EnumerationValues.value)
-    ) {
-      const enumVals = propertyEntity.EnumerationValues.value.map((item: any) =>
-        item.value !== undefined ? item.value : item
-      );
-      if (unit) {
-        extractedValue = { values: enumVals, unit: unit };
-      } else {
-        extractedValue = enumVals;
-      }
-    } else if (
-      propertyEntity.LowerBoundValue?.value !== undefined ||
-      propertyEntity.UpperBoundValue?.value !== undefined
-    ) {
-      extractedValue = {};
-      if (propertyEntity.LowerBoundValue?.value !== undefined)
-        extractedValue.LowerBound = propertyEntity.LowerBoundValue.value;
-      if (propertyEntity.UpperBoundValue?.value !== undefined)
-        extractedValue.UpperBound = propertyEntity.UpperBoundValue.value;
-      // Unit is already handled here if present with Lower/Upper bounds.
-      if (unit) extractedValue.Unit = unit;
-    } else if (propertyEntity.NominalValue === null) {
-      // NominalValue is explicitly null, not just undefined
-      extractedValue = `(${ifcApi.GetNameFromTypeCode(
-        propertyEntity.type as number
-      )})`;
-      // It's unlikely to have a unit if the value itself is null, but to be safe:
-      // if (unit) {
-      //   extractedValue = { value: extractedValue, unit: unit };
-      // }
-      // Decided against adding unit here as it's less common for a null value to have a unit.
-    }
-    targetObject[fullPropName] = extractedValue;
-  }
-
-  if (propExpressID !== undefined) {
-    // Cache the fact that this property entity was processed.
-    // We could cache the `extractedValue` if it makes sense, or just a marker.
-    // For complex properties, `extractedValue` isn't a single thing.
-    // Caching `true` marks it as "visited and processed its structure".
-    processedCache.set(propExpressID, true); // Mark as processed
-    recursionPath.delete(propExpressID);
-  }
-}
-
-// Helper function to extract direct, simple attributes from an IFC entity object
-function extractDirectAttributes(
-  entity: any,
-  targetObject: Record<string, any>,
-  // Pre-defined list of common IFC entity attributes that are usually not displayed as simple properties
-  // or are handled elsewhere (like Name, Description for the main entity group title).
-  excludedKeys: string[] = [
-    "expressID",
-    "type",
-    "GlobalId",
-    "OwnerHistory",
-    // "Name", "Description", // Keep Name/Description if they aren't used for the group title itself
-    "HasPropertySets",
-    "HasProperties",
-    "HasAssociations",
-    "DefiningValues",
-    "RepresentationMaps",
-    "IsRelatedWith",
-    "RelatesProperties",
-    "MaterialLayers",
-    "Materials",
-    "ApplicableOccurrence",
-    "ObjectPlacement",
-    "Representation", // Often complex and handled by geometry system
-  ]
-) {
-  for (const key in entity) {
-    if (Object.prototype.hasOwnProperty.call(entity, key)) {
-      if (key.startsWith("_") || excludedKeys.includes(key)) {
-        continue;
-      }
-      const attributeValue = entity[key];
-      if (attributeValue === null) {
-        targetObject[key] = null;
-      } else if (
-        attributeValue?.value !== undefined &&
-        typeof attributeValue.type === "number"
-      ) {
-        // Handles IFC's wrapped values like { value: X, type: Y (number) }
-        targetObject[key] = attributeValue.value;
-      } else if (typeof attributeValue !== "object") {
-        // Handles primitive values directly on the entity
-        targetObject[key] = attributeValue;
-      } else if (
-        attributeValue?.value !== undefined &&
-        attributeValue.type === undefined
-      ) {
-        // Handles cases where .value is present but .type might be missing (e.g. from complex prop resolutions)
-        targetObject[key] = attributeValue.value;
-      }
-      // Not attempting to stringify complex objects here to avoid overly verbose/unreadable output.
-      // Specific handlers for known complex attribute structures would be needed if they should be displayed.
-    }
-  }
-}
-
 export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
   const { scene, camera, controls } = useThree(); // Get controls directly
-  const ownModelID = useRef<number | null>(null);
   const meshesRef = useRef<ModelMeshes | null>(null);
-  const modelTransformRef = useRef<THREE.Matrix4>(new THREE.Matrix4());
 
   const {
-    ifcApi,
+    parser,
     setSpatialTreeForModel,
     setElementProperties,
     selectedElement,
@@ -795,7 +38,6 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
     getElementPropertiesCached,
   } = useIFCContext();
 
-  const [isLoading, setIsLoading] = useState(true);
   const [internalApiIdForEffects, setInternalApiIdForEffects] = useState<
     number | null
   >(null);
@@ -816,57 +58,16 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
     });
   }, []);
 
-  // Clean up effect for the model (remains largely the same)
-  useEffect(() => {
-    return () => {
-      if (ownModelID.current !== null && ifcApi) {
-        try {
-          console.log(
-            `IFCModel (${modelData.id}): Closing model ID:`,
-            ownModelID.current
-          );
-          clearModelRelationshipCache(ownModelID.current);
-          ifcApi.CloseModel(ownModelID.current);
-        } catch (error) {
-          console.error(
-            `IFCModel (${modelData.id}): Error closing model:`,
-            error
-          );
-        }
-      }
-      meshesRef.current?.dispose();
-      meshesRef.current = null;
-      invalidate();
-      selectionMaterial.dispose();
-    };
-  }, [ifcApi, modelData.id, selectionMaterial]);
-
-  const createMeshes = useCallback(() => {
-    if (!ifcApi || ownModelID.current === null) return;
-    meshesRef.current?.dispose();
-    meshesRef.current = null;
-    try {
-      const meshes = new ModelMeshes(ifcApi, ownModelID.current, modelTransformRef.current);
-      meshes.group.name = `IFCModelGroup_${modelData.id}_${ownModelID.current}`;
-      meshesRef.current = meshes;
-      scene.add(meshes.group);
-      invalidate();
-    } catch (error) {
-      console.error(
-        `IFCModel (${modelData.id}): Error creating meshes:`,
-        error
-      );
-    }
-  }, [ifcApi, scene, modelData.id]);
+  useEffect(() => () => selectionMaterial.dispose(), [selectionMaterial]);
 
   // Load this specific IFC model
   useEffect(() => {
-    if (!modelData.url || !ifcApi) {
-      if (!ifcApi)
-        return;
-    }
-    setIsLoading(true);
+    if (!modelData.url || !parser) return;
     setModelMeshesProcessedForInitialView(false); // <<< RESET FLAG FOR NEW MODEL LOAD
+
+    // The model can be removed at any point while the worker reads it
+    let cancelled = false;
+    let openModelID: number | null = null;
 
     const loadThisModel = async () => {
       try {
@@ -874,99 +75,64 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
           `IFCModel (${modelData.id}): Loading from URL:`,
           modelData.url
         );
-        const response = await fetch(modelData.url);
-        if (!response.ok)
-          throw new Error(`Failed to fetch: ${response.statusText}`);
-        const data = await response.arrayBuffer();
-        // Store the raw buffer in the context
-        if (modelData.id && data) {
-          setRawBufferForModel(modelData.id, data);
-        }
-
-        meshesRef.current?.dispose();
-        meshesRef.current = null;
-
-        if (ownModelID.current !== null && ifcApi) {
-          console.log(
-            `IFCModel (${modelData.id}): Closing previous internal model ID in IfcAPI: ${ownModelID.current}`
-          );
-          clearModelRelationshipCache(ownModelID.current);
-          ifcApi.CloseModel(ownModelID.current);
-          ownModelID.current = null;
-        }
-
-        const uint8Array = new Uint8Array(data);
-        // Keep original global coordinates so multiple models align correctly
-        const settings = { COORDINATE_TO_ORIGIN: false, USE_FAST_BOOLS: true };
-
-        if (!ifcApi) {
-          console.error(
-            `IFCModel (${modelData.id}): ifcApi not available at OpenModel call.`
-          );
-          setIsLoading(false);
+        const { modelID, file, types, coordination } = await parser.open(modelData.url);
+        if (cancelled) {
+          parser.close(modelID);
           return;
         }
-
-        // @ts-ignore
-        const newIfcModelID = ifcApi.OpenModel(uint8Array, settings);
+        openModelID = modelID;
         console.log(
           `IFCModel (${modelData.id}): Opened. Internal IFC Model ID:`,
-          newIfcModelID
+          modelID
         );
-        ownModelID.current = newIfcModelID;
-        setModelIDForLoadedModel(modelData.id, newIfcModelID);
-        setInternalApiIdForEffects(newIfcModelID);
+        setRawBufferForModel(modelData.id, file);
+        setModelIDForLoadedModel(modelData.id, modelID);
+        setAvailableCategoriesForModel(modelID, types.map(([code]) => String(code)));
 
-        const modelCoordMatrix = ifcApi.GetCoordinationMatrix(newIfcModelID);
-        let relativeMatrix = new THREE.Matrix4();
-        if (!baseCoordinationMatrix) {
-          setBaseCoordinationMatrix(modelCoordMatrix);
-          relativeMatrix.identity();
+        const transform = new THREE.Matrix4();
+        if (baseCoordinationMatrix) {
+          const base = new THREE.Matrix4().fromArray(baseCoordinationMatrix);
+          transform.multiplyMatrices(base.invert(), new THREE.Matrix4().fromArray(coordination));
         } else {
-          const baseMat = new THREE.Matrix4().fromArray(baseCoordinationMatrix);
-          const currentMat = new THREE.Matrix4().fromArray(modelCoordMatrix);
-          const baseInv = baseMat.clone().invert();
-          relativeMatrix.multiplyMatrices(baseInv, currentMat);
+          setBaseCoordinationMatrix(coordination);
         }
-        modelTransformRef.current.copy(relativeMatrix);
-        ifcApi.SetGeometryTransformation(newIfcModelID, Array.from(relativeMatrix.elements));
 
-        createMeshes(); // This populates meshesRef.current
-        // Note: setModelMeshesProcessedForInitialView is NOT set here directly,
-        // it will be handled by the new useEffect that depends on meshesRef.current becoming available.
+        // Both are requested now, so that they come before what other panels ask for
+        const geometryRequest = parser.geometry(modelID, transform.toArray());
+        const treeRequest = parser.spatialTree(modelID);
+        treeRequest.catch(() => {}); // handled below, unless the geometry fails first
 
+        const geometry = await geometryRequest;
+        if (cancelled) return;
+        const meshes = new ModelMeshes(geometry, modelID, transform);
+        meshes.group.name = `IFCModelGroup_${modelData.id}_${modelID}`;
+        meshesRef.current = meshes;
+        scene.add(meshes.group);
+        setInternalApiIdForEffects(modelID);
+        invalidate();
+
+        const tree = await treeRequest;
+        if (cancelled) return;
+        setSpatialTreeForModel(modelID, tree);
         console.log(
-          `IFCModel (${modelData.id}): Extracting data for modelID ${newIfcModelID}...`
+          `IFCModel (${modelData.id}): Spatial structure ${tree ? "extracted" : "extraction failed or empty"}.`
         );
-        const tree = await fetchFullSpatialStructure(ifcApi, newIfcModelID);
-        setSpatialTreeForModel(newIfcModelID, tree);
-        if (tree)
-          console.log(
-            `IFCModel (${modelData.id}): Spatial structure extracted.`
-          );
-        else
-          console.log(
-            `IFCModel (${modelData.id}): Spatial structure extraction failed or empty.`
-          );
-
-        const allTypesResult = ifcApi.GetIfcEntityList(newIfcModelID);
-        const allTypesArray: number[] = Array.isArray(allTypesResult)
-          ? allTypesResult
-          : [];
-        setAvailableCategoriesForModel(
-          newIfcModelID,
-          allTypesArray.map(String)
-        );
-        setIsLoading(false);
       } catch (error) {
-        console.error(`IFCModel (${modelData.id}): Error loading:`, error);
-        setIsLoading(false);
+        if (!cancelled) console.error(`IFCModel (${modelData.id}): Error loading:`, error);
       }
     };
     loadThisModel();
+
+    return () => {
+      cancelled = true;
+      if (openModelID !== null) parser.close(openModelID);
+      meshesRef.current?.dispose();
+      meshesRef.current = null;
+      invalidate();
+    };
   }, [
     modelData.url,
-    ifcApi,
+    parser,
     scene,
     modelData.id,
     setModelIDForLoadedModel,
@@ -974,7 +140,6 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
     setAvailableCategoriesForModel,
     setInternalApiIdForEffects,
     setRawBufferForModel,
-    createMeshes,
   ]);
 
   // New useEffect for initial camera positioning
@@ -1049,73 +214,20 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
     modelData.id,
   ]);
 
-  // Memoized function for fetching properties
-  const fetchPropertiesForSelectedElement = useCallback(async () => {
-    if (!ifcApi || !selectedElement || internalApiIdForEffects === null || selectedElement.modelID !== internalApiIdForEffects) {
-      if (!selectedElement) setElementProperties(null);
+  // Properties of the selected element
+  useEffect(() => {
+    if (!selectedElement || internalApiIdForEffects === null || selectedElement.modelID !== internalApiIdForEffects) {
+      setElementProperties(null);
       return;
     }
+    let cancelled = false; // an answer for a former selection comes too late
+    getElementPropertiesCached(internalApiIdForEffects, selectedElement.expressID).then((props) => {
+      if (!cancelled) setElementProperties(props ?? { error: "Failed to fetch properties" });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedElement, internalApiIdForEffects, setElementProperties, getElementPropertiesCached]);
 
-    const props = await getElementPropertiesCached(internalApiIdForEffects, selectedElement.expressID);
-    if (props) {
-      setElementProperties(props);
-    } else {
-      setElementProperties({ error: "Failed to fetch properties" });
-    }
-  }, [ifcApi, selectedElement, internalApiIdForEffects, setElementProperties, getElementPropertiesCached]);
-
-
-  // Fetch properties effect - This is the useEffect that calls the memoized callback
-  useEffect(() => {
-    if (
-      selectedElement &&
-      internalApiIdForEffects !== null &&
-      selectedElement.modelID === internalApiIdForEffects
-    ) {
-      fetchPropertiesForSelectedElement();
-    } else {
-      setElementProperties(null);
-    }
-  }, [
-    selectedElement,
-    internalApiIdForEffects,
-    fetchPropertiesForSelectedElement,
-    modelData.id, // Added modelData.id here
-    setElementProperties, // Added setElementProperties here
-  ]);
-
-  useEffect(() => {
-    if (!ifcApi || internalApiIdForEffects === null) return; // baseCoordinationMatrix and setBaseCoordinationMatrix are checked by linter for this effect
-
-    try {
-      const modelCoordMatrix = ifcApi.GetCoordinationMatrix(internalApiIdForEffects);
-      const relativeMatrix = new THREE.Matrix4();
-      if (!baseCoordinationMatrix) {
-        setBaseCoordinationMatrix(modelCoordMatrix);
-        relativeMatrix.identity();
-      } else {
-        const baseMat = new THREE.Matrix4().fromArray(baseCoordinationMatrix);
-        const currentMat = new THREE.Matrix4().fromArray(modelCoordMatrix);
-        const baseInv = baseMat.clone().invert();
-        relativeMatrix.multiplyMatrices(baseInv, currentMat);
-      }
-      modelTransformRef.current.copy(relativeMatrix);
-      ifcApi.SetGeometryTransformation(internalApiIdForEffects, Array.from(relativeMatrix.elements));
-    } catch (error) {
-      console.error('Error setting geometry transformation:', error);
-    }
-  }, [baseCoordinationMatrix, setBaseCoordinationMatrix, ifcApi, internalApiIdForEffects]);
-
-  useEffect(() => {
-    // This useEffect seems to be a leftover or for a future feature.
-    // If it's intended to react to modelData.id changes for a specific purpose,
-    // that logic should be implemented here.
-    // For now, to satisfy exhaustive-deps if it were to have more logic,
-    // and assuming it is tied to modelData, we keep modelData.id.
-    // If it has no specific logic tied to modelData.id and does nothing, it might be removable.
-  }, [modelData.id]);
-
-  return isLoading ? (
-    <>{/* Optionally return a per-model loader here */}</>
-  ) : null;
+  return null;
 }
