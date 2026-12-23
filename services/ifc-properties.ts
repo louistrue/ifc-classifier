@@ -9,6 +9,7 @@
  */
 
 import type { IfcAPI } from "web-ifc";
+import { relatedIds } from "./relations";
 
 export interface ParsedElementProperties {
     modelID: number;
@@ -358,6 +359,15 @@ async function processPropertySet(
     return properties;
 }
 
+const GEOMETRY_ATTRIBUTES = ["ObjectPlacement", "Representation", "RepresentationMaps"];
+
+/** Resolves the references of a line, but not its geometry, which can be many thousand lines. */
+function resolveWithoutGeometry(ifcApi: IfcAPI, modelID: number, line: any) {
+    for (const key of GEOMETRY_ATTRIBUTES) delete line[key];
+    ifcApi.FlattenLine(modelID, line);
+    return line;
+}
+
 /**
  * Get all properties for an element
  */
@@ -367,7 +377,7 @@ export async function getAllElementProperties(
     expressID: number
 ): Promise<ParsedElementProperties> {
     // Get the element data
-    const element = await ifcApi.GetLine(modelID, expressID, true);
+    const element = resolveWithoutGeometry(ifcApi, modelID, ifcApi.GetLine(modelID, expressID));
     const elementType = ifcApi.GetNameFromTypeCode(element.type);
 
     // Initialize property sets
@@ -389,7 +399,9 @@ export async function getAllElementProperties(
 
     // Get instance property sets
     try {
-        const instancePsets = await ifcApi.properties.getPropertySets(modelID, expressID, true, false);
+        const instancePsets = relatedIds(ifcApi, modelID, "propertySets", expressID).map((id) =>
+            ifcApi.GetLine(modelID, id, true),
+        );
 
 
         if (instancePsets && Array.isArray(instancePsets)) {
@@ -416,12 +428,15 @@ export async function getAllElementProperties(
 
     // Get type property sets
     try {
-        const typeObjects = await ifcApi.properties.getTypeProperties(modelID, expressID, true);
+        const typeObjects = relatedIds(ifcApi, modelID, "types", expressID).map((id) =>
+            ifcApi.GetLine(modelID, id),
+        );
 
 
         if (typeObjects && Array.isArray(typeObjects)) {
             for (const typeObject of typeObjects) {
                 if (typeObject) {
+                    resolveWithoutGeometry(ifcApi, modelID, typeObject);
                     const typeName = typeObject.Name?.value || `Type_${typeObject.expressID}`;
 
                     // Add type attributes
@@ -480,7 +495,9 @@ export async function getAllElementProperties(
 
     // Get material properties
     try {
-        const materials = await ifcApi.properties.getMaterialsProperties(modelID, expressID, true, true);
+        const materials = relatedIds(ifcApi, modelID, "types", expressID)
+            .flatMap((type) => relatedIds(ifcApi, modelID, "materials", type))
+            .map((id) => ifcApi.GetLine(modelID, id, true));
 
 
         if (materials && Array.isArray(materials)) {

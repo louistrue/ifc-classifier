@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
-import { useThree } from "@react-three/fiber";
+import { invalidate, useFrame, useThree } from "@react-three/fiber";
+import { elementAppearance } from "@/lib/element-appearance";
+import { ModelMeshes } from "@/lib/model-meshes";
 import {
   useIFCContext,
   SpatialStructureNode,
@@ -48,7 +50,8 @@ async function getElementData(
   modelID: number,
   expressID: number
 ): Promise<Partial<SpatialStructureNode>> {
-  const props = await ifcApi.GetLine(modelID, expressID, true); // Get all properties
+  // Not flattened: that would also read the placement and geometry of every element
+  const props = await ifcApi.GetLine(modelID, expressID, false);
   const nodeData: Partial<SpatialStructureNode> = {
     expressID: props.expressID,
     type: ifcApi.GetNameFromTypeCode(props.type) || `TYPE_${props.type}`,
@@ -770,7 +773,7 @@ function extractDirectAttributes(
 export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
   const { scene, camera, controls } = useThree(); // Get controls directly
   const ownModelID = useRef<number | null>(null);
-  const meshesRef = useRef<THREE.Group | null>(null);
+  const meshesRef = useRef<ModelMeshes | null>(null);
   const modelTransformRef = useRef<THREE.Matrix4>(new THREE.Matrix4());
 
   const {
@@ -779,7 +782,6 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
     setElementProperties,
     selectedElement,
     selectedElements,
-    highlightedElements,
     highlightedClassificationCode,
     setModelIDForLoadedModel,
     setAvailableCategoriesForModel,
@@ -802,16 +804,6 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
     setModelMeshesProcessedForInitialView,
   ] = useState(false);
 
-  // Updated highlightMaterial color
-  const highlightMaterial = useMemo(() => {
-    return new THREE.MeshBasicMaterial({
-      transparent: true,
-      opacity: 0.5, // Slightly more subtle opacity
-      color: 0x00bcd4, // A nice cyan/teal
-      depthTest: false,
-    });
-  }, []);
-
   // New material for selected elements (simple color change)
   const selectionMaterial = useMemo(() => {
     return new THREE.MeshStandardMaterial({
@@ -823,12 +815,6 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
       depthTest: true, // Standard depth testing
     });
   }, []);
-
-  // This will be for the outline effect, selection material itself might not be directly applied for color change
-  // const selectionMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.8, color: 0xffD700, depthTest: false });
-  const originalMaterials = useRef<
-    Map<number, THREE.Material | THREE.Material[]>
-  >(new Map());
 
   // Clean up effect for the model (remains largely the same)
   useEffect(() => {
@@ -848,122 +834,30 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
           );
         }
       }
-      if (meshesRef.current) {
-        scene.remove(meshesRef.current);
-        meshesRef.current.traverse((child) => {
-          if (child instanceof THREE.Mesh) {
-            child.geometry.dispose();
-            if (Array.isArray(child.material))
-              child.material.forEach((m) => m.dispose());
-            else child.material.dispose();
-          }
-        });
-        meshesRef.current = null;
-      }
-      highlightMaterial.dispose();
+      meshesRef.current?.dispose();
+      meshesRef.current = null;
+      invalidate();
       selectionMaterial.dispose();
     };
-  }, [scene, ifcApi, modelData.id, highlightMaterial, selectionMaterial]);
-
-  const createThreeJSGeometry = useCallback(
-    (ifcGeomData: any) => {
-      if (!ifcApi || ownModelID.current === null)
-        throw new Error(
-          "ifcApi or modelID not available in createThreeJSGeometry"
-        );
-      const verts = ifcApi.GetVertexArray(
-        ifcGeomData.GetVertexData(),
-        ifcGeomData.GetVertexDataSize()
-      );
-      const indices = ifcApi.GetIndexArray(
-        ifcGeomData.GetIndexData(),
-        ifcGeomData.GetIndexDataSize()
-      );
-      const bufferGeometry = new THREE.BufferGeometry();
-      const numVertices = verts.length / 6;
-      const positions = new Float32Array(numVertices * 3);
-      const normals = new Float32Array(numVertices * 3);
-      for (let i = 0; i < numVertices; i++) {
-        const vertexOffset = i * 6;
-        const positionOffset = i * 3;
-        positions[positionOffset] = verts[vertexOffset];
-        positions[positionOffset + 1] = verts[vertexOffset + 1];
-        positions[positionOffset + 2] = verts[vertexOffset + 2];
-        normals[positionOffset] = verts[vertexOffset + 3];
-        normals[positionOffset + 1] = verts[vertexOffset + 4];
-        normals[positionOffset + 2] = verts[vertexOffset + 5];
-      }
-      bufferGeometry.setAttribute(
-        "position",
-        new THREE.Float32BufferAttribute(positions, 3)
-      );
-      bufferGeometry.setAttribute(
-        "normal",
-        new THREE.Float32BufferAttribute(normals, 3)
-      );
-      bufferGeometry.setIndex(Array.from(indices));
-      return bufferGeometry;
-    },
-    [ifcApi]
-  );
+  }, [ifcApi, modelData.id, selectionMaterial]);
 
   const createMeshes = useCallback(() => {
     if (!ifcApi || ownModelID.current === null) return;
-    if (meshesRef.current) {
-      scene.remove(meshesRef.current);
-      meshesRef.current.traverse((child) => {
-        if (child instanceof THREE.Mesh) {
-          child.geometry.dispose();
-          if (Array.isArray(child.material))
-            child.material.forEach((m) => m.dispose());
-          else child.material.dispose();
-        }
-      });
-    }
-    const group = new THREE.Group();
-    group.name = `IFCModelGroup_${modelData.id}_${ownModelID.current}`;
-    meshesRef.current = group;
+    meshesRef.current?.dispose();
+    meshesRef.current = null;
     try {
-      const flatMeshes = ifcApi.LoadAllGeometry(ownModelID.current!);
-      for (let i = 0; i < flatMeshes.size(); i++) {
-        const flatMesh = flatMeshes.get(i);
-        const elementExpressID = flatMesh.expressID;
-        const placedGeometries = flatMesh.geometries;
-        for (let j = 0; j < placedGeometries.size(); j++) {
-          const placedGeometry = placedGeometries.get(j);
-          const ifcGeometryData = ifcApi.GetGeometry(
-            ownModelID.current!,
-            placedGeometry.geometryExpressID
-          );
-          const threeJsGeometry = createThreeJSGeometry(ifcGeometryData);
-          const color = placedGeometry.color;
-          const material = new THREE.MeshStandardMaterial({
-            color: new THREE.Color(color.x, color.y, color.z),
-            side: THREE.DoubleSide,
-            transparent: color.w < 1,
-            opacity: color.w,
-          });
-          const mesh = new THREE.Mesh(threeJsGeometry, material);
-          const matrix = placedGeometry.flatTransformation;
-          const mat = new THREE.Matrix4();
-          mat.fromArray(matrix);
-          mesh.applyMatrix4(mat);
-          mesh.userData = {
-            expressID: elementExpressID,
-            modelID: ownModelID.current,
-          };
-          group.add(mesh);
-        }
-      }
-      group.applyMatrix4(modelTransformRef.current);
-      scene.add(group); // Add this model's group to the main scene
+      const meshes = new ModelMeshes(ifcApi, ownModelID.current, modelTransformRef.current);
+      meshes.group.name = `IFCModelGroup_${modelData.id}_${ownModelID.current}`;
+      meshesRef.current = meshes;
+      scene.add(meshes.group);
+      invalidate();
     } catch (error) {
       console.error(
         `IFCModel (${modelData.id}): Error creating meshes:`,
         error
       );
     }
-  }, [ifcApi, scene, modelData.id, createThreeJSGeometry]);
+  }, [ifcApi, scene, modelData.id]);
 
   // Load this specific IFC model
   useEffect(() => {
@@ -986,27 +880,11 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
         const data = await response.arrayBuffer();
         // Store the raw buffer in the context
         if (modelData.id && data) {
-          setRawBufferForModel(modelData.id, data.slice(0)); // Use slice(0) to store a copy
+          setRawBufferForModel(modelData.id, data);
         }
 
-        if (meshesRef.current) {
-          console.log(
-            `IFCModel (${modelData.id}): Disposing old Three.js meshes.`
-          );
-          scene.remove(meshesRef.current);
-          meshesRef.current.traverse((child) => {
-            if (child instanceof THREE.Mesh) {
-              child.geometry.dispose();
-              if (Array.isArray(child.material)) {
-                child.material.forEach((m) => m.dispose());
-              } else {
-                child.material.dispose();
-              }
-            }
-          });
-          meshesRef.current = null;
-        }
-        originalMaterials.current.clear();
+        meshesRef.current?.dispose();
+        meshesRef.current = null;
 
         if (ownModelID.current !== null && ifcApi) {
           console.log(
@@ -1106,7 +984,7 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
         `IFCModel (${modelData.id}): Setting initial camera view for model ID ${internalApiIdForEffects}`
       );
 
-      const bbox = new THREE.Box3().setFromObject(meshesRef.current);
+      const bbox = new THREE.Box3().setFromObject(meshesRef.current.group);
       const center = bbox.getCenter(new THREE.Vector3());
       const size = bbox.getSize(new THREE.Vector3());
 
@@ -1136,288 +1014,40 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
     }
   }, [internalApiIdForEffects, modelMeshesProcessedForInitialView, camera, controls, modelData.id]);
 
-  // Highlighting and Classification Effects
-  useEffect(() => {
+  // Also picks up what search hides directly on the meshes
+  useFrame(() => meshesRef.current?.sync());
 
-    if (!meshesRef.current || internalApiIdForEffects === null || !ifcApi) {
-      if (process.env.NODE_ENV !== "production") {
-        console.log(
-          `IFCModel (${modelData.id}) - Highlighting Effect: Aborting due to missing refs/id/api.`,
-          {
-            meshesRefAvailable: !!meshesRef.current,
-            internalApiIdForEffects,
-            ifcApiAvailable: !!ifcApi,
-          }
-        );
-      }
-      return;
-    }
+  // Colours and visibility of the elements
+  useEffect(() => {
+    const meshes = meshesRef.current;
+    if (!meshes || internalApiIdForEffects === null) return;
 
     const modelHidden = hiddenModelIds.includes(modelData.id);
-    meshesRef.current.visible = !modelHidden;
-    if (modelHidden) {
-      return;
-    }
-
-    const currentModelID = internalApiIdForEffects;
-    if (process.env.NODE_ENV !== "production") {
-      console.log(
-        `IFCModel (${modelData.id}) - Highlighting Effect: currentModelID = ${currentModelID}`
+    meshes.group.visible = !modelHidden;
+    if (!modelHidden) {
+      meshes.apply(
+        elementAppearance(internalApiIdForEffects, {
+          classifications,
+          highlightedClassificationCode,
+          showAllClassificationColors,
+          userHiddenElements,
+          selectedElements,
+        }),
+        selectionMaterial
       );
     }
-
-    const selectedExpressIDsInThisModel = selectedElements
-      .filter((el) => el.modelID === currentModelID)
-      .map((el) => el.expressID);
-
-    if (process.env.NODE_ENV !== "production") {
-      console.log(
-        `IFCModel (${modelData.id}) - Highlighting Effect: Selected IDs in this model = ${selectedExpressIDsInThisModel.join(',')}`,
-        `Selected Elements from context:`,
-        selectedElements
-      );
-    }
-
-    const highlightedExpressIDsInThisModel = highlightedElements
-      .filter((h) => h.modelID === currentModelID)
-      .map((h) => h.expressID);
-
-    meshesRef.current.traverse((child) => {
-      if (
-        child instanceof THREE.Mesh &&
-        child.userData.expressID !== undefined &&
-        child.userData.modelID === currentModelID
-      ) {
-        const mesh = child as THREE.Mesh;
-        const expressID = mesh.userData.expressID;
-
-        if (!originalMaterials.current.has(expressID)) {
-          originalMaterials.current.set(expressID, mesh.material);
-        }
-        const trueOriginalMaterial = originalMaterials.current.get(expressID)!;
-        let targetMaterial: THREE.Material | THREE.Material[] =
-          trueOriginalMaterial;
-        let isCurrentlyVisible = true;
-
-        // Step 1: Apply "Show All Classification Colors" if active
-        if (showAllClassificationColors) {
-          let elementClassificationColor: string | null = null;
-          for (const classification of Object.values(
-            classifications as Record<string, any>
-          )) {
-            const isInClassification = classification.elements?.some(
-              (el: SelectedElementInfo) =>
-                el &&
-                el.modelID === currentModelID &&
-                el.expressID === expressID
-            );
-            if (isInClassification) {
-              elementClassificationColor = classification.color || "#808080";
-              break;
-            }
-          }
-          if (elementClassificationColor) {
-            let isCorrectMaterial = false;
-            if (mesh.material instanceof THREE.MeshStandardMaterial) {
-              if (
-                mesh.material.color.getHexString().toLowerCase() ===
-                elementClassificationColor.substring(1).toLowerCase() &&
-                mesh.material.opacity === 0.9 &&
-                mesh.material.transparent
-              ) {
-                isCorrectMaterial = true;
-                targetMaterial = mesh.material; // Use existing material instance
-              }
-            }
-            if (!isCorrectMaterial) {
-              targetMaterial = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(elementClassificationColor),
-                transparent: true,
-                opacity: 0.9,
-                side: THREE.DoubleSide,
-              });
-            }
-          } else {
-            let isCorrectMaterial = false;
-            if (mesh.material instanceof THREE.MeshStandardMaterial) {
-              if (
-                mesh.material.color.getHexString().toLowerCase() === "cccccc" &&
-                mesh.material.opacity === 0.1 &&
-                mesh.material.transparent
-              ) {
-                isCorrectMaterial = true;
-                targetMaterial = mesh.material;
-              }
-            }
-            if (!isCorrectMaterial) {
-              targetMaterial = new THREE.MeshStandardMaterial({
-                color: new THREE.Color("#cccccc"),
-                transparent: true,
-                opacity: 0.1,
-                side: THREE.DoubleSide,
-              });
-            }
-          }
-        }
-
-        // Step 2: Apply single highlighted classification effects
-        if (highlightedClassificationCode) {
-          const activeClassification =
-            classifications[highlightedClassificationCode];
-          const isElementInActiveClassification =
-            activeClassification?.elements?.some(
-              (el: SelectedElementInfo) =>
-                el &&
-                el.modelID === currentModelID &&
-                el.expressID === expressID
-            );
-
-          if (isElementInActiveClassification) {
-            isCurrentlyVisible = true;
-            if (activeClassification && activeClassification.color) {
-              let isCorrectMaterial = false;
-              if (mesh.material instanceof THREE.MeshStandardMaterial) {
-                if (
-                  mesh.material.color.getHexString().toLowerCase() ===
-                  activeClassification.color.substring(1).toLowerCase() &&
-                  mesh.material.opacity === 0.7 &&
-                  mesh.material.transparent
-                ) {
-                  isCorrectMaterial = true;
-                  targetMaterial = mesh.material;
-                }
-              }
-              if (!isCorrectMaterial) {
-                targetMaterial = new THREE.MeshStandardMaterial({
-                  color: new THREE.Color(activeClassification.color),
-                  transparent: true,
-                  opacity: 0.7,
-                  side: THREE.DoubleSide,
-                });
-              }
-            }
-          } else {
-            if (
-              activeClassification &&
-              activeClassification.elements &&
-              activeClassification.elements.length > 0
-            ) {
-              isCurrentlyVisible = false;
-              targetMaterial = trueOriginalMaterial;
-            } else {
-              isCurrentlyVisible = true;
-            }
-          }
-        }
-
-        // Step 3: Apply User Hidden State (high precedence, but selected can override)
-        const isUserExplicitlyHidden = userHiddenElements.some(
-          (hiddenEl) =>
-            hiddenEl.modelID === currentModelID &&
-            hiddenEl.expressID === expressID
-        );
-
-        if (isUserExplicitlyHidden) {
-          isCurrentlyVisible = false;
-          if (process.env.NODE_ENV !== "production") {
-            // Throttle logging heavily to prevent console spam
-            if (expressID % 1000 === 0) {
-              console.log(`HIDE: Element ${currentModelID}-${expressID} hidden by user filters (showing every 1000th)`);
-            }
-          }
-        }
-
-        // Step 4: Selected Element (highest priority for visibility and material)
-        if (selectedExpressIDsInThisModel.includes(expressID)) {
-          targetMaterial = selectionMaterial;
-          isCurrentlyVisible = true;
-          if (process.env.NODE_ENV !== "production") {
-            console.log(`SELECT OVERRIDE: Element ${currentModelID}-${expressID} visible despite filtering because it's selected`);
-          }
-        }
-
-        // Debug log for hidden elements (throttled) - removed to reduce console spam
-        // Individual element visibility logging disabled for performance
-
-        mesh.visible = isCurrentlyVisible;
-
-        // Apply the determined targetMaterial, with disposal check
-        if (mesh.material !== targetMaterial && isCurrentlyVisible) {
-          const oldMaterial = mesh.material as THREE.Material;
-          if (
-            oldMaterial !== trueOriginalMaterial &&
-            !(
-              Array.isArray(trueOriginalMaterial) &&
-              trueOriginalMaterial.includes(oldMaterial)
-            ) &&
-            !Array.isArray(oldMaterial)
-          ) {
-            if (typeof oldMaterial.dispose === "function")
-              oldMaterial.dispose();
-          }
-          mesh.material = targetMaterial;
-        } else if (
-          !isCurrentlyVisible &&
-          mesh.material !== trueOriginalMaterial
-        ) {
-          if (mesh.material !== trueOriginalMaterial) {
-            const oldMaterial = mesh.material as THREE.Material;
-            if (
-              oldMaterial !== trueOriginalMaterial &&
-              !(
-                Array.isArray(trueOriginalMaterial) &&
-                trueOriginalMaterial.includes(oldMaterial)
-              ) &&
-              !Array.isArray(oldMaterial)
-            ) {
-              if (typeof oldMaterial.dispose === "function")
-                oldMaterial.dispose();
-            }
-            mesh.material = trueOriginalMaterial;
-          }
-        }
-      }
-    });
-
-    // Summary logging (development only)
-    if (process.env.NODE_ENV !== "production") {
-      const visibleMeshes = Array.from(meshesRef.current.children).filter((child) =>
-        child instanceof THREE.Mesh && child.visible
-      ).length;
-      const totalMeshes = Array.from(meshesRef.current.children).filter((child) =>
-        child instanceof THREE.Mesh
-      ).length;
-    }
+    invalidate();
   }, [
     selectedElements,
-    highlightedElements,
     highlightedClassificationCode,
     classifications,
     showAllClassificationColors,
     internalApiIdForEffects,
-    ifcApi,
-    highlightMaterial,
     selectionMaterial,
     userHiddenElements,
     hiddenModelIds,
+    modelData.id,
   ]);
-
-  // Renamed to avoid conflict if a global findMeshByExpressID is ever introduced
-  const findMeshByExpressIDLocal = (expressID: number): THREE.Mesh | null => {
-    if (!meshesRef.current || ownModelID.current === null) return null;
-    let foundMesh = null;
-    meshesRef.current.traverse((child) => {
-      // Ensure mesh belongs to this specific model instance
-      if (
-        child instanceof THREE.Mesh &&
-        child.userData.expressID === expressID &&
-        child.userData.modelID === ownModelID.current
-      ) {
-        foundMesh = child;
-      }
-    });
-    return foundMesh;
-  };
 
   // Memoized function for fetching properties
   const fetchPropertiesForSelectedElement = useCallback(async () => {

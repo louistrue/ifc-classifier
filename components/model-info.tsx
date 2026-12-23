@@ -378,11 +378,28 @@ export function ModelInfo() {
       setSelectedProps([]);
       return;
     }
-    Promise.all(
-      selectedElements.map((el) =>
-        getElementPropertiesCached(el.modelID, el.expressID),
-      ),
-    ).then((res) => setSelectedProps(res.filter(Boolean)));
+    // Reads a few milliseconds at a time, so that a large selection does not
+    // block the page, and stops when the selection changes.
+    let cancelled = false;
+    const readAll = async () => {
+      const props: any[] = [];
+      let sliceEnd = performance.now() + 10;
+      for (const el of selectedElements) {
+        const elementProps = await getElementPropertiesCached(el.modelID, el.expressID);
+        if (elementProps) props.push(elementProps);
+        if (performance.now() > sliceEnd) {
+          await new Promise((resolve) => setTimeout(resolve));
+          if (cancelled) return;
+          setSelectedProps([]); // not those of the previous selection meanwhile
+          sliceEnd = performance.now() + 10;
+        }
+      }
+      if (!cancelled) setSelectedProps(props);
+    };
+    readAll();
+    return () => {
+      cancelled = true;
+    };
   }, [selectedElements, getElementPropertiesCached]);
 
   const activeProps = selectedProps[0] || null;
