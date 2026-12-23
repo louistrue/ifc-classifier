@@ -1,5 +1,5 @@
 "use client";
-import React, { createContext, useContext, useEffect } from "react";
+import React, { createContext, useCallback, useContext, useEffect } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Language } from "@/lib/i18n";
@@ -26,9 +26,12 @@ export const I18nProvider = ({ children }: { children: React.ReactNode }) => {
       : "en"
   ) as Language;
 
-  const setLang = (newLang: Language) => {
-    i18n.changeLanguage(newLang);
-  };
+  const setLang = useCallback(
+    (newLang: Language) => {
+      i18n.changeLanguage(newLang);
+    },
+    [i18n],
+  );
 
   // Listen for language changes from i18next
   useEffect(() => {
@@ -51,7 +54,7 @@ export const I18nProvider = ({ children }: { children: React.ReactNode }) => {
     if (savedLang && (savedLang === "en" || savedLang === "de" || savedLang === "fr" || savedLang === "it")) {
       setLang(savedLang);
     }
-  }, []);
+  }, [setLang]);
 
   return (
     <I18nContext.Provider value={{ lang, setLang, t }}>

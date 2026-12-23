@@ -53,17 +53,9 @@ export function CreatableCombobox({
   const [open, setOpen] = React.useState(false);
   const [inputValue, setInputValue] = React.useState("");
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const [selectedOption, setSelectedOption] =
-    React.useState<ComboboxOption | null>(() => {
-      const initialOption = options.find((option) => option.value === value);
-      if (initialOption) {
-        return initialOption;
-      }
-      if (value) {
-        return { value: value, label: value };
-      }
-      return null;
-    });
+  const selectedOption: ComboboxOption | null = value
+    ? options.find((option) => option.value === value) ?? { value, label: value }
+    : null;
 
   // Focus input when dropdown opens
   React.useEffect(() => {
@@ -75,30 +67,12 @@ export function CreatableCombobox({
     }
   }, [open]);
 
-  React.useEffect(() => {
-    const foundOption = options.find((option) => option.value === value);
-    if (foundOption) {
-      setSelectedOption(foundOption);
-    } else if (value) {
-      setSelectedOption({ value: value, label: value });
-    } else {
-      setSelectedOption(null);
-    }
-  }, [value, options]);
-
   const handleSelectOption = (currentValue: string) => {
     const option = options.find(
       (opt) => opt.value.toLowerCase() === currentValue.toLowerCase()
     );
-    if (option) {
-      onChange(option.value);
-      setSelectedOption(option);
-      setInputValue("");
-    } else {
-      onChange(currentValue);
-      setSelectedOption({ value: currentValue, label: currentValue });
-      setInputValue("");
-    }
+    onChange(option ? option.value : currentValue);
+    setInputValue("");
     setOpen(false);
   };
 
