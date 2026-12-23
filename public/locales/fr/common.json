@@ -74,6 +74,16 @@
         "noClassifiedElementsToExport": "Il n'y a aucune classification avec des éléments assignés à exporter.",
         "noClassifiedElements": "Aucune classification n'a d'éléments assignés. Rien à exporter."
     },
+    "exportErrors": {
+        "RUNTIME_LOAD_FAILED": "Le module d'export n'a pas pu être chargé. Vérifiez votre connexion internet et réessayez. ({{detail}})",
+        "RUNTIME_CRASHED": "Le module d'export a planté, peut-être parce que le modèle est trop volumineux pour la mémoire du navigateur. ({{detail}})",
+        "INVALID_FILE": "Ce fichier IFC n'est pas lisible. ({{detail}})",
+        "UNSUPPORTED_SCHEMA": "Le schéma {{detail}} n'est pas pris en charge. Les fichiers IFC2X3, IFC4 et IFC4X3 peuvent être exportés.",
+        "SCHEMA_MISMATCH": "Le fichier contient des données que son schéma IFC ne définit pas et qui seraient perdues à l'export : {{detail}}",
+        "INVALID_EDITION_DATE": "La date d'édition « {{detail}} » n'est pas valide. Utilisez le format AAAA-MM-JJ.",
+        "NO_ELEMENTS": "Aucun des éléments classifiés n'a été trouvé dans le fichier IFC.",
+        "PROCESSING_FAILED": "Les classifications n'ont pas pu être écrites dans le fichier IFC. ({{detail}})"
+    },
     "header": {
         "home": "Accueil",
         "files": "Fichiers",
@@ -219,6 +229,8 @@
         "selectModelToExport": "Sélectionnez le modèle à exporter :",
         "exportingModel": "Exportation du modèle :",
         "exportIFC": "Exporter IFC",
+        "exportFileName": "Nom du fichier",
+        "editionDate": "Date d'édition",
         "exporting": "Exportation...",
         "classificationSystem": "Métadonnées du système de classification",
         "showMetadataFields": "Afficher les champs de métadonnées…",

@@ -5,7 +5,6 @@ import { ThemeProvider } from "@/app/theme-provider";
 import { IFCContextProvider } from "@/context/ifc-context";
 import { I18nProvider } from "@/context/i18n-context";
 import I18nClientProvider from "./i18n-client-provider";
-import Script from "next/script";
 import Menubar from "@/components/layout/Menubar";
 import Footer from "@/components/layout/Footer";
 import { Analytics } from "@vercel/analytics/next";
@@ -59,10 +58,6 @@ export default function RootLayout({
           </IFCContextProvider>
         </PostHogProvider>
         <Analytics />
-        <Script
-          src="https://cdn.jsdelivr.net/pyodide/v0.26.0/full/pyodide.js"
-          strategy="beforeInteractive"
-        />
       </body>
     </html>
   );

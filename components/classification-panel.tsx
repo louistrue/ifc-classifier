@@ -83,9 +83,14 @@ import { BsddDialog } from "@/components/bsdd-dialog";
 import {
   exportIfcWithClassificationsService,
   downloadFile,
+  IfcExportError,
   type ExportClassificationData,
   type ClassificationSystemMeta,
 } from "@/services/ifc-export-service";
+import {
+  defaultExportFileName,
+  normalizeExportFileName,
+} from "@/lib/export-file-name";
 import {
   Select,
   SelectContent,
@@ -272,6 +277,8 @@ export function ClassificationPanel() {
   >(undefined);
   const [exportPopoverOpen, setExportPopoverOpen] = useState(false);
   const [showAdvancedMeta, setShowAdvancedMeta] = useState(false);
+  const [exportFileName, setExportFileName] = useState("");
+  const [exportError, setExportError] = useState<string | null>(null);
 
   // Detect which presets are relevant based on loaded classifications
   const hasEBKPPreset = useMemo(() => {
@@ -911,90 +918,71 @@ export function ClassificationPanel() {
     return <ChevronDown className="w-3 h-3 ml-1 text-primary" />;
   };
 
-  const handleExportIFC = async () => {
-    if (isExporting || !selectedModelIdForExport) {
-      alert(t("alerts.pleaseSelectModel"));
-      return;
+  const selectedModelForExport = exportableModels.find(
+    (m) => m.id === selectedModelIdForExport
+  );
+
+  // Returns true when the file was written, so the caller can close the form.
+  const handleExportIFC = async (): Promise<boolean> => {
+    if (isExporting) return false;
+    setExportError(null);
+
+    if (!selectedModelForExport?.rawBuffer) {
+      setExportError(
+        t(
+          selectedModelIdForExport
+            ? "alerts.selectedModelNotAvailable"
+            : "alerts.pleaseSelectModel"
+        )
+      );
+      return false;
     }
 
-    const modelToExport = loadedModels.find(
-      (model) => model.id === selectedModelIdForExport
-    );
-
-    if (!modelToExport || !modelToExport.rawBuffer) {
-      alert(t("alerts.selectedModelNotAvailable"));
-      return;
+    const exportData: ExportClassificationData = {};
+    for (const [code, item] of Object.entries(classifications)) {
+      const classification = item as ClassificationItem;
+      const elements = (classification.elements ?? [])
+        .filter((el: SelectedElementInfo) => el.modelID === selectedModelForExport.modelID)
+        .map(({ modelID, expressID }: SelectedElementInfo) => ({ modelID, expressID }));
+      if (elements.length > 0) {
+        exportData[code] = {
+          name: classification.name || code,
+          code: classification.code || code,
+          color: classification.color,
+          elements,
+        };
+      }
     }
 
-    if (!hasClassifiedElements || Object.keys(classifications).length === 0) {
-      alert(t("alerts.noClassifiedElementsToExport"));
-      return;
+    if (Object.keys(exportData).length === 0) {
+      setExportError(t("alerts.noClassifiedElements"));
+      return false;
     }
 
     setIsExporting(true);
-    console.log(
-      `Exporting IFC model '${modelToExport.name}' with classifications...`
-    );
-
     try {
-      const exportData: ExportClassificationData = {};
-      for (const code in classifications) {
-        const currentClass = classifications[code] as ClassificationItem; // Cast to ClassificationItem
-        if (
-          currentClass &&
-          currentClass.elements &&
-          currentClass.elements.length > 0
-        ) {
-          // Only include classifications with elements
-          exportData[code] = {
-            name: currentClass.name || code,
-            code: currentClass.code || code,
-            color: currentClass.color,
-            elements: currentClass.elements
-              .filter((el: SelectedElementInfo) => el.modelID === modelToExport.modelID)
-              .map((el: SelectedElementInfo) => ({
-                modelID: el.modelID,
-                expressID: el.expressID,
-              })),
-          };
-        }
-      }
-
-      if (Object.keys(exportData).length === 0) {
-        alert("No classifications have elements assigned. Nothing to export.");
-        setIsExporting(false);
-        return;
-      }
-
-      // Determine metadata to send based on preset
-      let meta: ClassificationSystemMeta;
-      if (classificationPreset === "custom") {
-        meta = customMeta;
-      } else {
-        meta = presetMeta[classificationPreset];
-      }
-
-      const modifiedIfcData = await exportIfcWithClassificationsService(
-        modelToExport.rawBuffer,
+      const ifcData = await exportIfcWithClassificationsService(
+        selectedModelForExport.rawBuffer,
         exportData,
-        meta
+        classificationPreset === "custom" ? customMeta : presetMeta[classificationPreset]
       );
-
-      if (modifiedIfcData) {
-        const originalFileName = modelToExport.name || "model.ifc";
-        const baseName = originalFileName.endsWith(".ifc")
-          ? originalFileName.slice(0, -4)
-          : originalFileName;
-        const newFileName = `${baseName}_classified.ifc`;
-        downloadFile(modifiedIfcData, newFileName, "application/octet-stream");
-      } else {
-        alert("IFC export failed. Please check the console for more details.");
-      }
+      downloadFile(
+        ifcData,
+        normalizeExportFileName(
+          exportFileName,
+          defaultExportFileName(selectedModelForExport.name)
+        ),
+        "application/octet-stream"
+      );
+      return true;
     } catch (error) {
-      console.error("An error occurred during the IFC export process:", error);
-      alert(
-        "An error occurred during export. Please check the console for details."
-      );
+      console.error("IFC export failed:", error);
+      const { code, detail } =
+        error instanceof IfcExportError
+          ? error
+          : { code: "PROCESSING_FAILED", detail: String(error) };
+      setExportError(t(`exportErrors.${code}`, { detail }));
+      return false;
     } finally {
       setIsExporting(false);
     }
@@ -1972,6 +1960,10 @@ export function ClassificationPanel() {
                   defaultPreset as "ebkp" | "cfc" | "eccc_bat" | "uniclass" | "custom"
                 );
                 setShowAdvancedMeta(false);
+                setExportFileName(
+                  defaultExportFileName(selectedModelForExport?.name ?? "")
+                );
+                setExportError(null);
               }
               setExportPopoverOpen(open);
             }}
@@ -1994,6 +1986,22 @@ export function ClassificationPanel() {
             </PopoverTrigger>
             <PopoverContent side="top" align="end" className="w-80">
               <div className="space-y-3">
+                <div>
+                  <Label
+                    htmlFor="export-file-name"
+                    className="text-sm font-normal text-muted-foreground"
+                  >
+                    {t("classifications.exportFileName")}
+                  </Label>
+                  <Input
+                    id="export-file-name"
+                    value={exportFileName}
+                    onChange={(e) => setExportFileName(e.target.value)}
+                    disabled={isExporting}
+                    spellCheck={false}
+                    className="mt-1 h-8"
+                  />
+                </div>
                 <div>
                   <Label className="text-sm font-normal text-muted-foreground">
                     {t("classifications.classificationSystem")}
@@ -2100,7 +2108,9 @@ export function ClassificationPanel() {
                           className="h-8"
                         />
                         <Input
-                          placeholder="Edition Date"
+                          type="date"
+                          title={t("classifications.editionDate")}
+                          aria-label={t("classifications.editionDate")}
                           value={customMeta.editionDate ?? ""}
                           onChange={(e) =>
                             setCustomMeta({ ...customMeta, editionDate: e.target.value })
@@ -2112,13 +2122,18 @@ export function ClassificationPanel() {
                   </div>
                 )}
 
+                {exportError && (
+                  <p role="alert" className="text-sm text-destructive break-words">
+                    {exportError}
+                  </p>
+                )}
+
                 <Button
                   size="sm"
                   disabled={isExporting}
                   className="w-full mt-2"
                   onClick={async () => {
-                    await handleExportIFC();
-                    setExportPopoverOpen(false);
+                    if (await handleExportIFC()) setExportPopoverOpen(false);
                   }}
                 >
                   {isExporting ? t("classifications.exporting") : t("classifications.export")}

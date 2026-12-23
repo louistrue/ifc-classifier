@@ -50,16 +50,15 @@ await ifcApi.Init(); // Required before further use
 
 ## IFC Export with IfcOpenShell
 
-To write IFC files with classification data, the app uses IfcOpenShell compiled to WebAssembly via Pyodide. The export service fetches the IfcOpenShell wheel and installs it inside a Pyodide runtime:
+To write IFC files with classification data, the app uses IfcOpenShell compiled to WebAssembly, running in Pyodide. Nothing of this is loaded until the first export:
 
-```ts
-const IFC_OPEN_SHELL_WHEEL_URL = "https://raw.githubusercontent.com/IfcOpenShell/wasm-wheels/main/ifcopenshell-0.8.2+d50e806-cp312-cp312-emscripten_3_1_58_wasm32.whl";
-const pyodide = await window.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.0/full/" });
-await pyodide.loadPackage("micropip");
-await micropip.install(IFC_OPEN_SHELL_WHEEL_URL);
-```
+1. `services/ifc-export-service.ts` reads the schema from the file header and rejects unsupported ones (supported: IFC2X3, IFC4, IFC4X3).
+2. Pyodide and numpy come from the CDN, the modular IfcOpenShell wheels from `public/wasm/ifcopenshell/`. Only the schema wheel the file needs is fetched. See the README there for versions and how to update them.
+3. The Python script in `services/ifc-export-script.ts` opens the model, attaches `IfcClassificationReference` entities and writes the result.
 
-A Python script running inside Pyodide uses IfcOpenShell to open the model, attach `IfcClassificationReference` entities, and return the modified IFC string for download.
+Failures throw an `IfcExportError`. Its `code` selects the translated message (`exportErrors` in `public/locales`), `detail` carries the technical reason. If Pyodide itself crashes, the instance is discarded and the next export starts a new one.
+
+`npm test` runs the same service in Node against IFC2X3, IFC4 and IFC4X3 files.
 
 ## Data Flow
 
