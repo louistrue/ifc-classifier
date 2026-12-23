@@ -62,6 +62,7 @@ import { IFCContextProvider } from "@/context/ifc-context";
 import { IfcAPI, Properties } from "web-ifc";
 import { SpatialTreePanel } from "@/components/spatial-tree-panel";
 import { cn } from "@/lib/utils";
+import { updateSavedModels, type ModelSource } from "@/lib/demo-models";
 import * as THREE from "three";
 import {
   Panel,
@@ -340,7 +341,7 @@ function ViewToolbar({
 }
 
 function SelectionListOverlay() {
-  const { selectedElements, getElementPropertiesCached, toggleElementSelection } = useIFCContext();
+  const { selectedElements, loadedModels, getElementPropertiesCached, toggleElementSelection } = useIFCContext();
   const [names, setNames] = useState<Record<string, string>>({});
   const [displayElements, setDisplayElements] = useState<SelectedElementInfo[]>([]);
 
@@ -353,7 +354,10 @@ function SelectionListOverlay() {
     } else if (selectedElements.length > 1) {
       // Add new elements to display list if they're not already there
       setDisplayElements(prev => {
-        const newElements = [...prev];
+        // Deselected rows stay so they can be ticked again, unless their model is gone
+        const newElements = prev.filter(el =>
+          loadedModels.some(model => model.modelID === el.modelID)
+        );
         selectedElements.forEach(el => {
           const exists = newElements.some(
             existing => existing.modelID === el.modelID && existing.expressID === el.expressID
@@ -365,7 +369,7 @@ function SelectionListOverlay() {
         return newElements;
       });
     }
-  }, [selectedElements]);
+  }, [selectedElements, loadedModels]);
 
   // Fetch names for display elements
   useEffect(() => {
@@ -1601,7 +1605,7 @@ function ViewerContent() {
       if (!stored) return;
       const { modelUrls, alwaysLoad } = JSON.parse(stored);
       if (!alwaysLoad || !Array.isArray(modelUrls)) return;
-      modelUrls.forEach((m: any) => addIFCModel(m.url, m.name));
+      updateSavedModels(modelUrls).forEach((m) => addIFCModel(m.url, m.name));
       setHasAutoLoadedModels(true);
     } catch (err) {
       console.error("Failed to autoload models", err);
@@ -2180,10 +2184,6 @@ function ViewerContent() {
 }
 
 // Re-enable full FileUpload
-interface ModelSource {
-  name: string;
-  url: string;
-}
 interface FileUploadProps {
   isAdding?: boolean;
 }
@@ -2208,7 +2208,7 @@ function FileUpload({ isAdding = false }: FileUploadProps) {
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        setSavedModels(parsed.modelUrls || []);
+        setSavedModels(updateSavedModels(parsed.modelUrls));
       } catch (e) {
         console.error("Failed to parse stored model urls", e);
       }
