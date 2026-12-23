@@ -122,6 +122,27 @@ interface AppSettings {
 }
 const SETTINGS_KEY = "appSettings";
 
+const SortIndicator = ({
+  columnKey,
+  currentSortConfig,
+}: {
+  columnKey: SortableKey;
+  currentSortConfig: {
+    key: SortableKey;
+    direction: "ascending" | "descending";
+  } | null;
+}) => {
+  if (!currentSortConfig || currentSortConfig.key !== columnKey) {
+    // Return a subtle, less prominent icon or even an empty span if no default indicator is desired for non-active columns.
+    // Using ChevronDown with opacity to suggest clickability without implying active sort.
+    return <ChevronDown className="w-3 h-3 ml-1 text-muted-foreground/30" />;
+  }
+  if (currentSortConfig.direction === "ascending") {
+    return <ChevronUp className="w-3 h-3 ml-1 text-primary" />;
+  }
+  return <ChevronDown className="w-3 h-3 ml-1 text-primary" />;
+};
+
 export function ClassificationPanel() {
   const {
     classifications,
@@ -895,27 +916,6 @@ export function ClassificationPanel() {
         </div>
       </div>
     );
-  };
-
-  const SortIndicator = ({
-    columnKey,
-    currentSortConfig,
-  }: {
-    columnKey: SortableKey;
-    currentSortConfig: {
-      key: SortableKey;
-      direction: "ascending" | "descending";
-    } | null;
-  }) => {
-    if (!currentSortConfig || currentSortConfig.key !== columnKey) {
-      // Return a subtle, less prominent icon or even an empty span if no default indicator is desired for non-active columns.
-      // Using ChevronDown with opacity to suggest clickability without implying active sort.
-      return <ChevronDown className="w-3 h-3 ml-1 text-muted-foreground/30" />;
-    }
-    if (currentSortConfig.direction === "ascending") {
-      return <ChevronUp className="w-3 h-3 ml-1 text-primary" />;
-    }
-    return <ChevronDown className="w-3 h-3 ml-1 text-primary" />;
   };
 
   const selectedModelForExport = exportableModels.find(

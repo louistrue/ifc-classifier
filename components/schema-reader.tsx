@@ -760,7 +760,7 @@ export function SchemaReader({
 
         console.log(`Extracted ${extractedSections.length} sections`);
         return extractedSections;
-    }, [extractRawImageSources, getSectionType, extractEnhancedSectionContent, isHeading]);
+    }, [extractRawImageSources, getSectionType, extractEnhancedSectionContent]);
 
     // Throttled request function
     const throttledRequest = useCallback(async (url: string, options: RequestInit): Promise<Response> => {
