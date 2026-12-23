@@ -381,13 +381,16 @@ export function ModelInfo() {
       const props = await mapInGroups(
         selectedElements,
         async (el) => (cancelled ? null : getElementPropertiesCached(el.modelID, el.expressID)),
-        () => !cancelled && setSelectedProps([]), // not those of the previous selection meanwhile
       );
+      clearTimeout(waiting);
       if (!cancelled) setSelectedProps(props.filter(Boolean));
     };
+    // Those of the previous selection do not stay meanwhile. A quick answer replaces them without flicker.
+    const waiting = setTimeout(() => setSelectedProps([]), 100);
     readAll();
     return () => {
       cancelled = true;
+      clearTimeout(waiting);
     };
   }, [selectedElements, getElementPropertiesCached]);
 

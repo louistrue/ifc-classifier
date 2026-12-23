@@ -223,6 +223,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
   const [showAllClassificationColors, setShowAllClassificationColors] =
     useState<boolean>(false);
   const [previewingRuleId, setPreviewingRuleId] = useState<string | null>(null); // Added state
+  // Counts up when a preview starts or is cleared, so that a pending one is dropped
+  const latestPreview = useRef(0);
   const [isolateUnclassified, setIsolateUnclassified] = useState<boolean>(false);
   const [isolationHiddenElements, setIsolationHiddenElements] = useState<
     SelectedElementInfo[]
@@ -1073,12 +1075,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     }
   }, [modelsReadyKey, rulesKey, applyAllActiveRules, rules]);
 
-  const latestPreview = useRef(0);
-
   const previewRuleHighlight = useCallback(
     async (ruleId: string) => {
       if (!parser) return;
-      // Of several previews started in quick succession the last one counts
       const preview = ++latestPreview.current;
 
       if (previewingRuleId === ruleId) {
@@ -1295,6 +1294,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       setHighlightedElements([]);
       setHighlightedClassificationCode(null);
       setShowAllClassificationColors(false);
+      latestPreview.current++;
       setPreviewingRuleId(null); // Clear active rule preview
       if (!selection) {
         setElementPropertiesInternal(null);
@@ -1320,6 +1320,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       setHighlightedElements([]);
       setHighlightedClassificationCode(null);
       setShowAllClassificationColors(false);
+      latestPreview.current++;
       setPreviewingRuleId(null);
       setElementPropertiesInternal(null);
     },
@@ -1440,6 +1441,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     setHighlightedElements([]);
     setHighlightedClassificationCode(null);
     setShowAllClassificationColors(false);
+    latestPreview.current++;
     setPreviewingRuleId(null);
     setElementPropertiesInternal(null);
   }, [
@@ -1478,6 +1480,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         setHighlightedElements([]);
         setHighlightedClassificationCode(null);
         setShowAllClassificationColors(false);
+        latestPreview.current++;
         setPreviewingRuleId(null);
         setElementPropertiesInternal(null);
         return newSelection;
@@ -1510,6 +1513,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           setHighlightedClassificationCode(classificationCode);
           setHighlightedElements(classification.elements);
           setShowAllClassificationColors(false);
+          latestPreview.current++;
           setPreviewingRuleId(null); // Clear rule preview if activating classification highlight
         } else {
           setHighlightedClassificationCode(null);
@@ -1595,6 +1599,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       if (newShowAllState) {
         setHighlightedClassificationCode(null);
         setHighlightedElements([]);
+        latestPreview.current++;
         setPreviewingRuleId(null); // Clear rule preview if showing all colors
         if (isolateUnclassified) {
           setIsolateUnclassified(false);

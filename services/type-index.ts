@@ -4,7 +4,7 @@ export interface TypeGroup {
   typeId: number | "UNDEFINED";
   /** Empty for the instances without a type. */
   typeName: string;
-  instances: Int32Array<ArrayBuffer>;
+  instances: Uint32Array<ArrayBuffer>;
 }
 
 /** The instances of every IFC class in a model, grouped by their type object. */
@@ -67,7 +67,7 @@ export function buildClassIndex(api: IfcAPI, modelID: number) {
 
     const typeGroups = new Map<TypeGroup["typeId"], TypeGroup>();
     const add = (typeId: TypeGroup["typeId"], typeName: string, members: number[]) => {
-      const instances = Int32Array.from(members);
+      const instances = Uint32Array.from(members);
       buffers.push(instances.buffer);
       typeGroups.set(typeId, { typeId, typeName, instances });
     };
