@@ -74,6 +74,16 @@
         "noClassifiedElementsToExport": "Non ci sono classificazioni con elementi assegnati da esportare.",
         "noClassifiedElements": "Nessuna classificazione ha elementi assegnati. Niente da esportare."
     },
+    "exportErrors": {
+        "RUNTIME_LOAD_FAILED": "Impossibile caricare il modulo di esportazione. Verifica la connessione a internet e riprova. ({{detail}})",
+        "RUNTIME_CRASHED": "Il modulo di esportazione si è arrestato, forse perché il modello è troppo grande per la memoria del browser. ({{detail}})",
+        "INVALID_FILE": "Questo file IFC non è leggibile. ({{detail}})",
+        "UNSUPPORTED_SCHEMA": "Lo schema {{detail}} non è supportato. È possibile esportare file IFC2X3, IFC4 e IFC4X3.",
+        "SCHEMA_MISMATCH": "Il file contiene dati non definiti dal suo schema IFC che andrebbero persi con l'esportazione: {{detail}}",
+        "INVALID_EDITION_DATE": "La data di edizione \"{{detail}}\" non è valida. Usa il formato AAAA-MM-GG.",
+        "NO_ELEMENTS": "Nessuno degli elementi classificati è stato trovato nel file IFC.",
+        "PROCESSING_FAILED": "Impossibile scrivere le classificazioni nel file IFC. ({{detail}})"
+    },
     "header": {
         "home": "Home",
         "files": "File",
@@ -219,6 +229,8 @@
         "selectModelToExport": "Seleziona modello da esportare:",
         "exportingModel": "Esportazione modello:",
         "exportIFC": "Esporta IFC",
+        "exportFileName": "Nome del file",
+        "editionDate": "Data di edizione",
         "exporting": "Esportazione...",
         "classificationSystem": "Metadati del sistema di classificazione",
         "showMetadataFields": "Mostra campi metadati…",

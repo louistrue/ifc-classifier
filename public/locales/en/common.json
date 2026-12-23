@@ -74,6 +74,16 @@
     "noClassifiedElementsToExport": "There are no classifications with assigned elements to export.",
     "noClassifiedElements": "No classifications have elements assigned. Nothing to export."
   },
+  "exportErrors": {
+    "RUNTIME_LOAD_FAILED": "The export module could not be loaded. Check your internet connection and try again. ({{detail}})",
+    "RUNTIME_CRASHED": "The export module crashed, possibly because the model is too large for the browser's memory. ({{detail}})",
+    "INVALID_FILE": "This is not a readable IFC file. ({{detail}})",
+    "UNSUPPORTED_SCHEMA": "The schema {{detail}} is not supported. IFC2X3, IFC4 and IFC4X3 files can be exported.",
+    "SCHEMA_MISMATCH": "The file contains data that its IFC schema does not define and that would be lost on export: {{detail}}",
+    "INVALID_EDITION_DATE": "The edition date \"{{detail}}\" is not valid. Use the format YYYY-MM-DD.",
+    "NO_ELEMENTS": "None of the classified elements were found in the IFC file.",
+    "PROCESSING_FAILED": "The classifications could not be written to the IFC file. ({{detail}})"
+  },
   "header": {
     "home": "Home",
     "files": "Files",
@@ -219,6 +229,8 @@
     "selectModelToExport": "Select model to export:",
     "exportingModel": "Exporting model:",
     "exportIFC": "Export IFC",
+    "exportFileName": "File name",
+    "editionDate": "Edition date",
     "exporting": "Exporting...",
     "createFromRule": "Create New Classification",
     "codePlaceholder": "Enter a code (e.g., A1.1)",
