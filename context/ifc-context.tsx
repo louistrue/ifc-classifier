@@ -20,6 +20,7 @@ import { exportRulesToExcel } from "@/services/rule-export-service";
 import { exportClassificationsToExcel } from "@/services/classification-export-service";
 import { parseClassificationsFromExcel } from "@/services/classification-import-service";
 import { getBufferedConsole, type ConsoleUpdate } from "@/services/buffered-console-service";
+import { withoutModel } from "@/lib/without-model";
 
 // Define interfaces for progress tracking
 export interface RuleProgress {
@@ -286,6 +287,14 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
   const [rules, setRules] = useState<Rule[]>([]);
   const [ifcApiInternal, setIfcApiInternal] = useState<IfcAPI | null>(null);
   const elementPropsCache = useRef<Map<number, Map<number, ParsedElementProperties>>>(new Map());
+  // Rules and mappings run in slices, so a model can be removed before their
+  // result is stored. Web-ifc does not reuse model IDs.
+  const removedModelIDs = useRef(new Set<number>());
+  const ofLoadedModels = useCallback(
+    (elements: SelectedElementInfo[]) =>
+      elements.filter((el) => !removedModelIDs.current.has(el.modelID)),
+    [],
+  );
 
   // Fetch natural IFC class names
   useEffect(() => {
@@ -1201,7 +1210,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       let totalMatches = 0;
 
       for (const code of Object.keys(updatedClassifications)) {
-        const newElements = newElementsPerClassification[code] || [];
+        const newElements = ofLoadedModels(newElementsPerClassification[code] || []);
         totalMatches += newElements.length;
 
         if (
@@ -1251,6 +1260,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     rules,
     getAllElementsFromSpatialTreeNodesRecursive,
     matchesAllConditionsCallback,
+    ofLoadedModels,
   ]);
 
   const rulesKey = useMemo(
@@ -1356,7 +1366,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       }
       setPreviewingRuleId(ruleId); // Set this rule as actively previewing
       setHighlightedClassificationCode(rule.classificationCode);
-      setHighlightedElements(matchingElements);
+      setHighlightedElements(ofLoadedModels(matchingElements));
       setShowAllClassificationColors(false);
       console.log(
         'Previewing rule "' +
@@ -1372,6 +1382,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       rules,
       getAllElementsFromSpatialTreeNodesRecursive,
       matchesAllConditionsCallback,
+      ofLoadedModels,
       previewingRuleId,
       setHighlightedClassificationCode,
       setHighlightedElements,
@@ -1436,10 +1447,18 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const removeIFCModel = useCallback(
     (id: string) => {
-      // Elements of the removed model must not stay selected: they could still
-      // be assigned to a classification.
+      // Elements of the removed model must not stay selected, classified or
+      // hidden: they would still be counted, exported and assignable.
       const removedModelID = loadedModels.find((m) => m.id === id)?.modelID;
-      setSelectedElements((prev) => prev.filter((el) => el.modelID !== removedModelID));
+      if (removedModelID != null) {
+        removedModelIDs.current.add(removedModelID);
+        setSelectedElements(ofLoadedModels);
+        setHighlightedElements(ofLoadedModels);
+        setUserHiddenElements(ofLoadedModels);
+        setIsolationHiddenElements(ofLoadedModels);
+        setClassifications((prev) => withoutModel(prev, removedModelID));
+        elementPropsCache.current.delete(removedModelID);
+      }
       setLoadedModels((prev) => {
         const filtered = prev.filter((m) => {
           if (m.id === id && m.modelID !== null && ifcApiInternal) {
@@ -1481,6 +1500,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       setSelectedElement,
       setSelectedElements,
       setElementPropertiesInternal,
+      ofLoadedModels,
     ],
   );
 
@@ -2074,7 +2094,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         const updated = { ...prev };
         let changed = false;
         for (const c of classCodes) {
-          const elems = newElements[c] || [];
+          const elems = ofLoadedModels(newElements[c] || []);
           if (JSON.stringify(prev[c].elements || []) !== JSON.stringify(elems)) {
             updated[c] = { ...prev[c], elements: elems };
             changed = true;
@@ -2087,6 +2107,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       });
     },
     [
+      ofLoadedModels,
       ifcApiInternal,
       classifications,
       loadedModels,
