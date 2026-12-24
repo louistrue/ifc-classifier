@@ -126,6 +126,9 @@
         "clearFromAll": "Cancella da tutte le classificazioni",
         "export": "Esporta",
         "load": "Carica",
+        "saveToFile": "Salva su file",
+        "loadFromFile": "Carica da file",
+        "dismiss": "Chiudi",
         "loading": "Caricamento...",
         "removeAllClassifications": "Rimuovi tutte le classificazioni",
         "loadUniclass": "Carica Uniclass Pr ({{count}})",
@@ -291,7 +294,15 @@
         "noClassificationFound": "Nessuna classificazione trovata. Digita per creare.",
         "createNewClassification": "Crea nuova classificazione \"{{value}}\"",
         "searchPlaceholder": "Cerca regole...",
-        "noSearchResults": "Nessuna regola corrisponde alla tua ricerca."
+        "noSearchResults": "Nessuna regola corrisponde alla tua ricerca.",
+        "sessionOnlyHint": "Le regole restano solo in questa sessione. Usa \"Salva su file\" per esportarle in JSON o Excel.",
+        "importErrors": {
+            "INVALID_JSON": "Il file selezionato non è un JSON valido. Le regole esistenti sono state mantenute.",
+            "NOT_ARRAY": "Il file delle regole deve contenere un array JSON di regole. Le regole esistenti sono state mantenute.",
+            "INVALID_RULE": "Il file non corrisponde al formato di regole atteso. Le regole esistenti sono state mantenute.",
+            "READ_FAILED": "Impossibile leggere il file selezionato. Le regole esistenti sono state mantenute.",
+            "EXCEL_FAILED": "Impossibile importare il file Excel delle regole. Le regole esistenti sono state mantenute."
+        }
     },
     "models": {
         "confirmRemoval": "Conferma rimozione",

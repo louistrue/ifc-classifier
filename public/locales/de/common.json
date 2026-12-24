@@ -126,6 +126,9 @@
     "clearFromAll": "Aus allen Klassifizierungen entfernen",
     "export": "Exportieren",
     "load": "Laden",
+    "saveToFile": "Als Datei speichern",
+    "loadFromFile": "Aus Datei laden",
+    "dismiss": "Schließen",
     "loading": "Wird geladen...",
     "removeAllClassifications": "Alle Klassifizierungen entfernen",
     "loadUniclass": "Uniclass Pr laden ({{count}})",
@@ -293,7 +296,15 @@
     "noClassificationFound": "Keine Klassifizierung gefunden. Tippen Sie, um zu erstellen.",
     "createNewClassification": "Neue Klassifizierung \"{{value}}\" erstellen",
     "searchPlaceholder": "Regeln durchsuchen...",
-    "noSearchResults": "Keine Regeln entsprechen Ihrer Suche."
+    "noSearchResults": "Keine Regeln entsprechen Ihrer Suche.",
+    "sessionOnlyHint": "Regeln bleiben nur in dieser Sitzung erhalten. Nutzen Sie \"Als Datei speichern\" für JSON oder Excel.",
+    "importErrors": {
+      "INVALID_JSON": "Die ausgewählte Datei enthält kein gültiges JSON. Bestehende Regeln wurden beibehalten.",
+      "NOT_ARRAY": "Die Regeldatei muss ein JSON-Array mit Regeln enthalten. Bestehende Regeln wurden beibehalten.",
+      "INVALID_RULE": "Die Regeldatei entspricht nicht dem erwarteten Regelformat. Bestehende Regeln wurden beibehalten.",
+      "READ_FAILED": "Die ausgewählte Datei konnte nicht gelesen werden. Bestehende Regeln wurden beibehalten.",
+      "EXCEL_FAILED": "Die Excel-Regeldatei konnte nicht importiert werden. Bestehende Regeln wurden beibehalten."
+    }
   },
   "models": {
     "confirmRemoval": "Löschen bestätigen",

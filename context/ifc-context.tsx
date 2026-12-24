@@ -12,6 +12,7 @@ import React, {
 } from "react";
 import { ElementSet } from "@/lib/element-set";
 import { mapInGroups } from "@/lib/map-in-groups";
+import { parseRulesFromJson } from "@/lib/rule-json";
 import { matchesRuleConditions } from "@/lib/rule-matcher";
 import type { ModelElement } from "@/services/ifc-parser";
 import type { IfcParser } from "@/services/ifc-parser-client";
@@ -1694,28 +1695,16 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const importRulesFromJson = useCallback(
     (json: string) => {
-      try {
-        const parsed = JSON.parse(json) as Rule[];
-        if (!Array.isArray(parsed)) {
-          console.error("Rules JSON is not an array");
-          return;
-        }
-        setRules(parsed);
-      } catch (e) {
-        console.error("Failed to import rules", e);
-      }
+      const parsed = parseRulesFromJson(json);
+      setRules(parsed);
     },
     [setRules],
   );
 
   const importRulesFromExcel = useCallback(
     async (file: File) => {
-      try {
-        const parsed = await parseRulesFromExcel(file);
-        setRules(parsed);
-      } catch (e) {
-        console.error("Failed to import rules from Excel", e);
-      }
+      const parsed = await parseRulesFromExcel(file);
+      setRules(parsed);
     },
     [setRules],
   );
