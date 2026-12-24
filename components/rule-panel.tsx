@@ -57,7 +57,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { RuleImportError } from "@/lib/rule-json";
+import { RuleImportError, type RuleTarget } from "@/lib/rule-json";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -80,6 +80,12 @@ const availableOperators = [
   { value: "greaterThan", label: "greaterThan" },
   { value: "lessThan", label: "lessThan" },
 ];
+
+const RULE_TARGET_KEYS: Record<RuleTarget, string> = {
+  elements: "rules.targetElements",
+  types: "rules.targetTypes",
+  materials: "rules.targetMaterials",
+};
 
 // Function to generate a random HEX color
 const generateRandomColor = () => {
@@ -243,6 +249,7 @@ export function RulePanel() {
         },
       ],
       matchType: base?.matchType || "all",
+      ...(base?.target ? { target: base.target } : {}),
       classificationCode:
         base?.classificationCode || Object.keys(classifications)[0] || "",
       active: base?.active ?? true,
@@ -315,10 +322,14 @@ export function RulePanel() {
 
   const handleSaveRule = () => {
     if (editingRule) {
+      const ruleToSave = { ...editingRule } as Rule;
+      if (!ruleToSave.target) {
+        delete ruleToSave.target;
+      }
       if (currentRule) {
-        updateRule(editingRule as Rule);
+        updateRule(ruleToSave);
       } else {
-        addRule(editingRule as Rule);
+        addRule(ruleToSave);
       }
       setIsRuleDialogOpen(false);
       setCurrentRule(null);
@@ -674,17 +685,26 @@ export function RulePanel() {
                         {rule.description}
                       </p>
                     )}
-                    {targetClassification && (
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Tag className="h-3.5 w-3.5" />
-                        <span
-                          style={{
-                            color: targetClassification.color || "inherit",
-                          }}
-                          className="font-medium"
-                        >
-                          {targetClassification.name || rule.classificationCode}
-                        </span>
+                    {(targetClassification || rule.target) && (
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        {targetClassification && (
+                          <div className="flex items-center gap-1.5">
+                            <Tag className="h-3.5 w-3.5" />
+                            <span
+                              style={{
+                                color: targetClassification.color || "inherit",
+                              }}
+                              className="font-medium"
+                            >
+                              {targetClassification.name || rule.classificationCode}
+                            </span>
+                          </div>
+                        )}
+                        {rule.target && (
+                          <Badge variant="secondary" className="text-xs font-normal">
+                            {t(RULE_TARGET_KEYS[rule.target])}
+                          </Badge>
+                        )}
                       </div>
                     )}
                   </div>
@@ -860,6 +880,35 @@ export function RulePanel() {
                     placeholder={t('rules.descriptionPlaceholder')}
                   />
                 </div>
+              </div>
+
+              {/* Target Field */}
+              <div className="space-y-2">
+                <Label htmlFor="rule-target" className="font-medium">
+                  {t('rules.target')}
+                </Label>
+                <Select
+                  value={editingRule.target ?? "all"}
+                  onValueChange={(val) => {
+                    if (val === "all") {
+                      const next = { ...editingRule };
+                      delete next.target;
+                      setEditingRule(next);
+                    } else {
+                      setEditingRule({ ...editingRule, target: val as RuleTarget });
+                    }
+                  }}
+                >
+                  <SelectTrigger id="rule-target" className="w-full">
+                    <SelectValue placeholder={t('rules.targetAll')} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">{t('rules.targetAll')}</SelectItem>
+                    <SelectItem value="elements">{t('rules.targetElements')}</SelectItem>
+                    <SelectItem value="types">{t('rules.targetTypes')}</SelectItem>
+                    <SelectItem value="materials">{t('rules.targetMaterials')}</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               {/* Conditions Section */}

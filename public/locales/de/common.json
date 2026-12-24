@@ -191,10 +191,17 @@
     "search": "Suchen",
     "searchTreePlaceholder": "Modellbaum durchsuchen...",
     "searchTypesPlaceholder": "Typen und Instanzen suchen...",
+    "searchMaterialsPlaceholder": "Materialien suchen...",
     "searchCanvasPlaceholder": "3D-Elemente suchen...",
     "view": {
       "spatial": "Räumlich",
-      "types": "Typen"
+      "types": "Typen",
+      "materials": "Materialien"
+    },
+    "materials": {
+      "noMatches": "Kein Material entspricht Ihrer Suche.",
+      "noMaterials": "Keine Materialien in diesem Modell gefunden.",
+      "unnamed": "Material #{{id}}"
     },
     "types": {
       "noMatches": "Keine Klasse und kein Typ entspricht Ihrer Suche.",
@@ -230,6 +237,7 @@
     "code": "Code",
     "name": "Name",
     "elements": "Elemente",
+    "countBreakdown": "{{elements}} Elemente, {{types}} Typen, {{materials}} Materialien",
     "color": "Farbe",
     "addNew": "Neue Klassifizierung hinzufügen",
     "editClassification": "Klassifizierung bearbeiten",
@@ -296,6 +304,11 @@
     "matchType": "Bedingungslogik",
     "matchAll": "Alle Bedingungen (UND)",
     "matchAny": "Eine Bedingung genügt (ODER)",
+    "target": "Ziel",
+    "targetAll": "Elemente und Typen",
+    "targetElements": "Nur Elemente",
+    "targetTypes": "Nur Typen",
+    "targetMaterials": "Nur Materialien",
     "selectClassification": "Klassifizierung zum Anwenden auswählen",
     "manageRules": "Regeln verwalten",
     "searchClassificationPlaceholder": "Klassifizierungen suchen oder erstellen...",

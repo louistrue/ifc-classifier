@@ -149,9 +149,10 @@ export function elementAppearance(
     ? state.classifications[state.highlightedClassificationCode]
     : undefined;
   const isPreview = state.previewElements != null;
-  const rawHighlighted = isPreview
-    ? state.previewElements!.filter(Boolean)
-    : (highlighted?.elements?.filter(Boolean) ?? []);
+  const rawHighlighted =
+    state.previewElements != null
+      ? state.previewElements.filter(Boolean)
+      : (highlighted?.elements?.filter(Boolean) ?? []);
   const expandedHighlighted = perModel
     ? expandToOccurrences(rawHighlighted, perModel)
     : rawHighlighted;

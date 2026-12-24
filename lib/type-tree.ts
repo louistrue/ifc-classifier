@@ -227,12 +227,28 @@ export function visibleTypeRows(
   return rows;
 }
 
+export interface TreeRowLike {
+  kind: string;
+}
+
+function isInstanceRow(
+  row: TreeRowLike,
+): row is { kind: "instance"; modelID: number; expressID: number } {
+  return (
+    row.kind === "instance" &&
+    "modelID" in row &&
+    "expressID" in row &&
+    typeof (row as { modelID?: unknown }).modelID === "number" &&
+    typeof (row as { expressID?: unknown }).expressID === "number"
+  );
+}
+
 /**
  * Collects uncached instance IDs for the currently rendered row range plus overscan,
  * grouped by modelID.
  */
 export function uncachedInstanceIdsInRange(
-  rows: readonly TypeTreeRow[],
+  rows: readonly TreeRowLike[],
   startIndex: number,
   stopIndex: number,
   isCached: (modelID: number, expressID: number) => boolean,
@@ -247,7 +263,7 @@ export function uncachedInstanceIdsInRange(
 
   for (let i = from; i <= to; i++) {
     const row = rows[i];
-    if (row.kind !== "instance") continue;
+    if (!isInstanceRow(row)) continue;
     if (isCached(row.modelID, row.expressID)) continue;
     let modelSeen = seen.get(row.modelID);
     if (!modelSeen) {

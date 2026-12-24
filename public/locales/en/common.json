@@ -191,10 +191,17 @@
     "search": "Search",
     "searchTreePlaceholder": "Search model tree...",
     "searchTypesPlaceholder": "Search types and instances...",
+    "searchMaterialsPlaceholder": "Search materials...",
     "searchCanvasPlaceholder": "Search elements...",
     "view": {
       "spatial": "Spatial",
-      "types": "Types"
+      "types": "Types",
+      "materials": "Materials"
+    },
+    "materials": {
+      "noMatches": "No material matches your search.",
+      "noMaterials": "No materials found in this model.",
+      "unnamed": "Material #{{id}}"
     },
     "types": {
       "noMatches": "No class or type matches your search.",
@@ -230,6 +237,7 @@
     "code": "Code",
     "name": "Name",
     "elements": "Elements",
+    "countBreakdown": "{{elements}} elements, {{types}} types, {{materials}} materials",
     "color": "Color",
     "addNew": "Add New Classification",
     "editClassification": "Edit Classification",
@@ -294,6 +302,11 @@
     "matchType": "Condition Logic",
     "matchAll": "All conditions (AND)",
     "matchAny": "Any condition (OR)",
+    "target": "Target",
+    "targetAll": "Elements and types",
+    "targetElements": "Elements only",
+    "targetTypes": "Types only",
+    "targetMaterials": "Materials only",
     "selectClassification": "Select classification to apply",
     "manageRules": "Manage Rules",
     "searchClassificationPlaceholder": "Search or create classification...",
