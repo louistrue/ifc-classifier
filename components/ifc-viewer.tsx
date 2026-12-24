@@ -65,6 +65,10 @@ import { IfcParser } from "@/services/ifc-parser-client";
 import { SpatialTreePanel } from "@/components/spatial-tree-panel";
 import { cn } from "@/lib/utils";
 import { ElementSet } from "@/lib/element-set";
+import {
+  expandToOccurrences,
+  type ModelOccurrenceLookup,
+} from "@/lib/expand-occurrences";
 import { FixedSizeList, type ListChildComponentProps } from "react-window";
 import { updateSavedModels, type ModelSource } from "@/lib/demo-models";
 import * as THREE from "three";
@@ -446,7 +450,10 @@ function SelectionListOverlay() {
 // Define the interface for the actions exposed by CameraActionsController
 export interface CameraActions {
   zoomToExtents: () => void;
-  zoomToSelected: (selection: SelectedElementInfo | null) => void;
+  zoomToSelected: (
+    selection: SelectedElementInfo | null,
+    lookups?: ReadonlyMap<number, ModelOccurrenceLookup>,
+  ) => void;
 }
 
 // Simple component to capture the scene for external reference
@@ -608,28 +615,41 @@ const CameraActionsController = forwardRef<CameraActions, {}>((props, ref) => {
         );
       }
     },
-    zoomToSelected: (selection: SelectedElementInfo | null) => {
+    zoomToSelected: (
+      selection: SelectedElementInfo | null,
+      lookups?: ReadonlyMap<number, ModelOccurrenceLookup>,
+    ) => {
       console.log(
         "CameraActionsController: zoomToSelected called with",
         selection
       );
       if (!selection || !(camera instanceof THREE.PerspectiveCamera)) return;
 
-      let selectedMesh: THREE.Mesh | null = null;
+      const targetRefs = lookups
+        ? expandToOccurrences([selection], lookups)
+        : [selection];
+      if (targetRefs.length === 0) return;
+      const targets = new ElementSet(targetRefs);
+
+      const bbox = new THREE.Box3();
+      let found = false;
       scene.traverse((object) => {
-        if (selectedMesh) return;
         if (
           object instanceof THREE.Mesh &&
-          object.userData.modelID === selection.modelID &&
-          object.userData.expressID === selection.expressID
+          object.userData.modelID !== undefined &&
+          object.userData.expressID !== undefined &&
+          targets.has({
+            modelID: object.userData.modelID,
+            expressID: object.userData.expressID,
+          })
         ) {
-          selectedMesh = object;
+          bbox.expandByObject(object);
+          found = true;
         }
       });
 
-      if (!selectedMesh) return;
+      if (!found || bbox.isEmpty()) return;
 
-      const bbox = new THREE.Box3().setFromObject(selectedMesh);
       const center = bbox.getCenter(new THREE.Vector3());
       const sphere = bbox.getBoundingSphere(new THREE.Sphere());
       const radius = sphere.radius;
@@ -871,6 +891,7 @@ function ViewerContent() {
     loadedModels,
     setParser,
     parser,
+    occurrenceLookups,
     selectedElement,
     selectedElements,
     selectElement,
@@ -1083,9 +1104,14 @@ function ViewerContent() {
     cameraActionsRef.current?.zoomToExtents();
   }, []);
 
+  const expandedUserHidden = useMemo(
+    () => expandToOccurrences(userHiddenElements, occurrenceLookups),
+    [userHiddenElements, occurrenceLookups],
+  );
+
   const handleZoomSelected = useCallback(() => {
-    cameraActionsRef.current?.zoomToSelected(selectedElement);
-  }, [selectedElement]);
+    cameraActionsRef.current?.zoomToSelected(selectedElement, occurrenceLookups);
+  }, [selectedElement, occurrenceLookups]);
 
   const handleSelectAllVisible = useCallback(() => {
 
@@ -1093,7 +1119,7 @@ function ViewerContent() {
 
     const visibleElements: SelectedElementInfo[] = [];
     // add() is false for elements that are hidden or were seen before
-    const known = new ElementSet(userHiddenElements);
+    const known = new ElementSet(expandedUserHidden);
 
     // Traverse the scene to find all visible IFC elements
     scene.current.traverse((object) => {
@@ -1114,7 +1140,7 @@ function ViewerContent() {
 
     console.log(`Selecting ${visibleElements.length} visible elements`);
     selectElements(visibleElements);
-  }, [scene, userHiddenElements, selectElements]);
+  }, [scene, expandedUserHidden, selectElements]);
 
   const toggleLeftPanel = () => {
     if (leftPanelRef.current) {
@@ -1697,20 +1723,9 @@ function ViewerContent() {
   useEffect(() => {
     if (!scene.current) return;
 
-
-    // Track which elements should be hidden
-    const hiddenElements = new Map<number, Set<number>>();
-
-    // Build lookup map of elements to hide
-    userHiddenElements.forEach(element => {
-      if (!hiddenElements.has(element.modelID)) {
-        hiddenElements.set(element.modelID, new Set());
-      }
-      hiddenElements.get(element.modelID)?.add(element.expressID);
-    });
+    const hiddenElements = new ElementSet(expandedUserHidden);
 
     // Traverse the scene and update visibility
-    let appliedHideCount = 0;
     scene.current.traverse(object => {
       if (object instanceof THREE.Mesh &&
         object.userData &&
@@ -1720,17 +1735,16 @@ function ViewerContent() {
         const modelID = object.userData.modelID;
         const expressID = object.userData.expressID;
 
-        if (hiddenElements.has(modelID) && hiddenElements.get(modelID)?.has(expressID)) {
+        if (hiddenElements.has({ modelID, expressID })) {
           if (object.visible) {
             object.visible = false;
-            appliedHideCount++;
           }
         }
       }
     });
     invalidate();
 
-  }, [userHiddenElements, scene]);
+  }, [expandedUserHidden, scene]);
 
   if (!ifcEngineReady && !SKIP_IFC_INITIALIZATION_FOR_TEST) {
     return (

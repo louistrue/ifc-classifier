@@ -11,11 +11,21 @@ import React, {
   useRef,
 } from "react";
 import { ElementSet } from "@/lib/element-set";
+import {
+  expandToOccurrences,
+  type ModelOccurrenceLookup,
+} from "@/lib/expand-occurrences";
 import { mapInGroups } from "@/lib/map-in-groups";
 import { parseRulesFromJson, type RuleTarget } from "@/lib/rule-json";
 import {
   candidateClassesForRule,
+  candidatesForRule,
   matchesRuleConditions,
+  materialMetaToParsedProperties,
+  materialToParsedProperties,
+  needsMaterialPropertySets,
+  type RuleCandidate,
+  type RuleCandidateSource,
 } from "@/lib/rule-matcher";
 import type { ModelElement } from "@/services/ifc-parser";
 import { isModelClosedError, type IfcParser } from "@/services/ifc-parser-client";
@@ -103,6 +113,7 @@ interface IFCContextType {
   classifications: Record<string, any>; // Global classifications for now
   rules: Rule[]; // Global rules for now
   parser: IfcParser | null;
+  occurrenceLookups: ReadonlyMap<number, ModelOccurrenceLookup>;
   highlightedClassificationCode: string | null;
   showAllClassificationColors: boolean; // Added for global classification colors visibility
   previewingRuleId: string | null; // Added to track active rule preview
@@ -296,8 +307,16 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     //   elements: [], // Initially no elements assigned
     // },
   });
+  const classificationsRef = useRef(classifications);
+  useEffect(() => {
+    classificationsRef.current = classifications;
+  }, [classifications]);
   const [rules, setRules] = useState<Rule[]>([]);
   const [parser, setParser] = useState<IfcParser | null>(null);
+  const [occurrenceLookups, setOccurrenceLookups] = useState<
+    ReadonlyMap<number, ModelOccurrenceLookup>
+  >(() => new Map());
+  const occurrenceLookupsRef = useRef<Map<number, ModelOccurrenceLookup>>(new Map());
   const elementPropsCache = useRef<Map<number, Map<number, ParsedElementProperties>>>(new Map());
   // Rules and mappings run in slices, so a model can be removed before their
   // result is stored. Web-ifc does not reuse model IDs.
@@ -388,6 +407,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       allProps.add("ObjectType");
       allProps.add("Tag");
       allProps.add("PredefinedType"); // Common for many IfcElementType entities
+      allProps.add("Category"); // IfcMaterial category attribute
 
       for (const model of loadedModels) {
         if (model.modelID === null) continue;
@@ -416,6 +436,48 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     };
   }, [loadedModels, parser]);
 
+  // Keep per-model type/material -> occurrence lookups loaded for 3D view, counts and rules
+  useEffect(() => {
+    if (!parser) return;
+    let cancelled = false;
+    const activeIds = new Set(
+      loadedModels
+        .map((m) => m.modelID)
+        .filter((id): id is number => id !== null),
+    );
+
+    let pruned = false;
+    for (const id of Array.from(occurrenceLookupsRef.current.keys())) {
+      if (!activeIds.has(id)) {
+        occurrenceLookupsRef.current.delete(id);
+        pruned = true;
+      }
+    }
+    if (pruned) {
+      setOccurrenceLookups(new Map(occurrenceLookupsRef.current));
+    }
+
+    const loadMissing = async () => {
+      for (const modelID of activeIds) {
+        if (occurrenceLookupsRef.current.has(modelID)) continue;
+        try {
+          const lookup = await parser.occurrenceLookup(modelID);
+          if (cancelled || removedModelIDs.current.has(modelID)) continue;
+          occurrenceLookupsRef.current.set(modelID, lookup);
+          setOccurrenceLookups(new Map(occurrenceLookupsRef.current));
+        } catch (error) {
+          if (!isModelClosedError(error)) {
+            console.error(`Error loading occurrence lookup for model ${modelID}:`, error);
+          }
+        }
+      }
+    };
+    loadMissing();
+    return () => {
+      cancelled = true;
+    };
+  }, [loadedModels, parser]);
+
   // Helper to get all elements from a spatial tree structure
   const getAllElementsFromSpatialTreeNodesRecursive = useCallback(
     (nodes: SpatialStructureNode[]): SpatialStructureNode[] => {
@@ -433,19 +495,69 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const matchesAllConditionsCallback = useCallback(
-    async (
-      elementNode: ModelElement & Partial<SpatialStructureNode>,
-      conditions: RuleCondition[],
-      matchType: "all" | "any",
+  const matchCandidateForRule = useCallback(
+    (
+      candidate: RuleCandidate,
+      rule: Rule,
       modelID: number,
-      parser: IfcParser,
-    ): Promise<boolean> =>
-      matchesRuleConditions(elementNode, conditions, matchType, () =>
-        elementNode.expressID
-          ? PropertyCache.getProperties(parser, modelID, elementNode.expressID)
-          : Promise.resolve(null),
-      ),
+      activeParser: IfcParser,
+    ): Promise<boolean> => {
+      const loadProps = async (): Promise<ParsedElementProperties | null> => {
+        if (rule.target === "materials") {
+          if (candidate.material && !needsMaterialPropertySets(rule.conditions)) {
+            return materialMetaToParsedProperties(modelID, candidate.material);
+          }
+          return materialToParsedProperties(
+            await activeParser.materialProperties(modelID, candidate.expressID),
+          );
+        }
+        return PropertyCache.getProperties(activeParser, modelID, candidate.expressID);
+      };
+      return matchesRuleConditions(
+        candidate,
+        rule.conditions,
+        rule.matchType ?? "all",
+        loadProps,
+        rule.target,
+      );
+    },
+    [],
+  );
+
+  const createModelCandidateSource = useCallback(
+    (
+      activeParser: IfcParser,
+      modelID: number,
+      preloadedByClass?: Map<string, ModelElement[]>,
+    ): RuleCandidateSource => {
+      let objectsPromise: Promise<ModelElement[]> | null = null;
+      return {
+        elementsOfClasses: async (classes) => {
+          if (preloadedByClass) {
+            const out: ModelElement[] = [];
+            const seen = new Set<number>();
+            for (const cls of classes) {
+              const list = preloadedByClass.get(cls);
+              if (!list) continue;
+              for (const el of list) {
+                if (!seen.has(el.expressID)) {
+                  seen.add(el.expressID);
+                  out.push(el);
+                }
+              }
+            }
+            return out;
+          }
+          return activeParser.elementsOfClasses(modelID, classes);
+        },
+        objects: () => {
+          objectsPromise ??= activeParser.objects(modelID);
+          return objectsPromise;
+        },
+        materials: () => activeParser.materials(modelID),
+        occurrenceLookup: () => activeParser.occurrenceLookup(modelID),
+      };
+    },
     [],
   );
 
@@ -531,7 +643,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     }
 
     // Proceed with rule application if models are ready
-    const currentClassificationsForProcessing = classifications;
+    const currentClassificationsForProcessing = classificationsRef.current;
     const currentClassificationCodes = Object.keys(
       currentClassificationsForProcessing,
     );
@@ -556,190 +668,108 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     );
     bufferedConsole.current.forceFlush(); // Ensure immediate visibility
 
-    // Responsive batch rule processing function with progress updates
-    const processBatchRules = async (
-      activeRules: Rule[],
-      elementsByType: Map<string, ModelElement[]>,
-      modelObjects: ModelElement[],
-      modelID: number,
-      newElementsPerClassification: Record<string, SelectedElementInfo[]>,
-      processedModels: number,
-      totalModels: number
-    ) => {
-      // Group rules by their IFC Class conditions for batch processing
-      const rulesByType = new Map<string, Rule[]>();
-      const rulesWithoutTypeFilter: Rule[] = [];
-      const classified: Record<string, ElementSet> = {};
+    let processedModels = 0;
+    const totalModels = loadedModels.filter((m) => m.modelID != null).length || 1;
+    const classified: Record<string, ElementSet> = {};
 
+    for (const model of loadedModels) {
+      if (model.modelID == null) continue;
+      const modelID = model.modelID;
+
+      const modelProgress = Math.round((processedModels / totalModels) * 90);
+      bufferedConsole.current.updateProgress(
+        `Model ${processedModels + 1}/${totalModels}`,
+        modelProgress,
+      );
+
+      await yieldToMainThread();
+
+      // Preload class-filtered non-material candidates in one worker request per model
+      const classes = new Set<string>();
       for (const rule of activeRules) {
-        if (!newElementsPerClassification[rule.classificationCode]) {
-          newElementsPerClassification[rule.classificationCode] = [];
-        }
-        classified[rule.classificationCode] ??= new ElementSet();
-
+        if (rule.target === "materials") continue;
         const candidateClasses = candidateClassesForRule(rule);
-
-        if (candidateClasses === null) {
-          rulesWithoutTypeFilter.push(rule);
-        } else {
-          for (const targetType of candidateClasses) {
-            if (!rulesByType.has(targetType)) {
-              rulesByType.set(targetType, []);
-            }
-            rulesByType.get(targetType)!.push(rule);
-          }
+        if (candidateClasses !== null) {
+          for (const cls of candidateClasses) classes.add(cls);
         }
       }
+      const elementsByType = new Map<string, ModelElement[]>();
+      try {
+        if (classes.size > 0) {
+          for (const element of await parser.elementsOfClasses(modelID, Array.from(classes))) {
+            const type = element.type.toUpperCase();
+            const list = elementsByType.get(type);
+            if (list) list.push(element);
+            else elementsByType.set(type, [element]);
+          }
+        }
+      } catch (error) {
+        if (!isModelClosedError(error)) {
+          console.warn(`IFCContext: Cannot apply rules to model ${modelID}:`, error);
+        }
+        processedModels += 1;
+        continue;
+      }
+      if (run !== latestRuleRun.current) return;
 
-      const matchesRule = (rule: Rule, element: ModelElement) =>
-        matchesAllConditionsCallback(element, rule.conditions, rule.matchType ?? "all", modelID, parser);
+      const source = createModelCandidateSource(parser, modelID, elementsByType);
+      const baseProgress = (processedModels / totalModels) * 90;
+      const modelProgressRange = (1 / totalModels) * 90;
+      const rulePhaseStart = baseProgress + modelProgressRange * 0.5;
+      const rulePhaseRange = modelProgressRange * 0.5;
 
-      const addMatches = async (
-        rule: Rule,
-        elements: ModelElement[],
-        matches: (element: ModelElement) => Promise<boolean>,
-        onProgress?: (done: number) => void,
-      ) => {
+      bufferedConsole.current.updateProgress(
+        `Applying rules...`,
+        Math.round(rulePhaseStart),
+      );
+
+      for (let ruleIndex = 0; ruleIndex < activeRules.length; ruleIndex++) {
+        const rule = activeRules[ruleIndex];
         const code = rule.classificationCode;
-        const results = await mapInGroups(elements, (element) => matches(element).catch(() => false), onProgress);
-        elements.forEach(({ expressID }, index) => {
+        newElementsPerClassification[code] ??= [];
+        classified[code] ??= new ElementSet();
+
+        let candidates: RuleCandidate[];
+        try {
+          candidates = await candidatesForRule(rule, source);
+        } catch (error) {
+          if (!isModelClosedError(error)) {
+            console.warn(`IFCContext: Cannot load candidates for rule ${rule.name}:`, error);
+          }
+          break;
+        }
+        if (run !== latestRuleRun.current) return;
+        if (candidates.length === 0) continue;
+
+        await yieldToMainThread();
+        const ruleBase = rulePhaseStart + (rulePhaseRange * ruleIndex) / Math.max(1, activeRules.length);
+        const ruleSpan = rulePhaseRange / Math.max(1, activeRules.length);
+        const results = await mapInGroups(
+          candidates,
+          (candidate) => matchCandidateForRule(candidate, rule, modelID, parser).catch(() => false),
+          (done) =>
+            bufferedConsole.current.updateProgress(
+              `Processing ${rule.name || code} (${done}/${candidates.length})...`,
+              Math.round(ruleBase + ruleSpan * (done / Math.max(1, candidates.length))),
+            ),
+        );
+        if (run !== latestRuleRun.current) return;
+
+        candidates.forEach(({ expressID }, index) => {
           const element: SelectedElementInfo = { modelID, expressID };
           if (results[index] && classified[code].add(element)) {
             newElementsPerClassification[code].push(element);
           }
         });
-      };
-
-      // Process rules with type filters (FAST PATH)
-      let processedRuleTypes = 0;
-      const totalRuleTypes = rulesByType.size;
-      let totalProcessed = 0;
-      let totalToProcess = 0;
-
-      // Calculate total elements to process for progress
-      for (const [targetType, rules] of Array.from(rulesByType.entries())) {
-        const candidateElements = elementsByType.get(targetType) || [];
-        totalToProcess += candidateElements.length * rules.length;
       }
-
-      for (const [targetType, rules] of Array.from(rulesByType.entries())) {
-        const candidateElements = elementsByType.get(targetType) || [];
-        processedRuleTypes++;
-
-        // Update progress for this rule type
-        const baseProgress = (processedModels / totalModels) * 90;
-        const modelProgressRange = (1 / totalModels) * 90;
-        const rulePhaseStart = baseProgress + (modelProgressRange * 0.8);
-        const rulePhaseRange = modelProgressRange * 0.2;
-
-        bufferedConsole.current.updateProgress(
-          `Checking ${candidateElements.length} ${targetType.replace('IFC', 'Ifc')} elements...`,
-          Math.round(rulePhaseStart + (rulePhaseRange * (totalProcessed / Math.max(1, totalToProcess))))
-        );
-
-        // Yield to allow UI update
-        await yieldToMainThread();
-
-        for (const rule of rules) {
-          // matchesRule skips property loading when conditions only check Ifc Class
-          await addMatches(
-            rule,
-            candidateElements,
-            (element) => matchesRule(rule, element),
-            (processedElements) =>
-              bufferedConsole.current.updateProgress(
-                `Processing ${targetType.replace('IFC', 'Ifc')} (${processedElements}/${candidateElements.length})...`,
-                Math.round(rulePhaseStart + (rulePhaseRange * ((totalProcessed + processedElements) / Math.max(1, totalToProcess))))
-              ),
-          );
-          totalProcessed += candidateElements.length;
-        }
-      }
-
-      // Process rules without type filters (slower path)
-      for (const rule of rulesWithoutTypeFilter) {
-        await yieldToMainThread();
-        await addMatches(rule, modelObjects, (element) => matchesRule(rule, element));
-      }
-    };
-
-    let processedModels = 0;
-    const totalModels = loadedModels.filter((m) => m.modelID != null).length || 1;
-
-    for (const model of loadedModels) {
-      if (model.modelID == null) continue;
-
-      // Update progress for model processing - simplified
-      const modelProgress = Math.round((processedModels / totalModels) * 90);
-      bufferedConsole.current.updateProgress(
-        `Model ${processedModels + 1}/${totalModels}`,
-        modelProgress
-      );
-
-      await yieldToMainThread();
-
-      const classes = new Set<string>();
-      let needsAllObjects = false;
-      for (const rule of activeRules) {
-        const candidateClasses = candidateClassesForRule(rule);
-        if (candidateClasses === null) {
-          needsAllObjects = true;
-        } else {
-          for (const cls of candidateClasses) classes.add(cls);
-        }
-      }
-      const elementsByType = new Map<string, ModelElement[]>();
-      let modelObjects: ModelElement[] = [];
-      try {
-        if (classes.size > 0) {
-          for (const element of await parser.elementsOfClasses(model.modelID, Array.from(classes))) {
-            const type = element.type.toUpperCase();
-            const elements = elementsByType.get(type);
-            if (elements) elements.push(element);
-            else elementsByType.set(type, [element]);
-          }
-        }
-        // Rules that cannot be narrowed to specific classes are checked against every object
-        if (needsAllObjects) {
-          modelObjects = await parser.objects(model.modelID);
-        }
-      } catch (error) {
-        // Removed meanwhile, or not readable. The other models are still classified.
-        if (!isModelClosedError(error)) {
-          console.warn(`IFCContext: Cannot apply rules to model ${model.modelID}:`, error);
-        }
-      }
-      if (run !== latestRuleRun.current) return;
-
-      // Update progress for rule processing phase (80-100% of this model)
-      const baseProgress = (processedModels / totalModels) * 90;
-      const modelProgressRange = (1 / totalModels) * 90;
-      const ruleProcessingStart = baseProgress + (modelProgressRange * 0.8);
-
-      bufferedConsole.current.updateProgress(
-        `Applying rules...`,
-        Math.round(ruleProcessingStart)
-      );
-
-      // ULTRA-FAST: Batch process rules with smart filtering
-      await processBatchRules(
-        activeRules,
-        elementsByType,
-        modelObjects,
-        model.modelID,
-        newElementsPerClassification,
-        processedModels,
-        totalModels
-      );
 
       processedModels += 1;
       const percent = Math.round((processedModels / totalModels) * 90);
       bufferedConsole.current.updateProgress(
         `Model ${processedModels}/${totalModels} complete`,
-        percent
+        percent,
       );
 
-      // Yield after each model
       await yieldToMainThread();
     }
 
@@ -805,8 +835,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     parser,
     loadedModels,
     rules,
-    getAllElementsFromSpatialTreeNodesRecursive,
-    matchesAllConditionsCallback,
+    createModelCandidateSource,
+    matchCandidateForRule,
     ofLoadedModels,
   ]);
 
@@ -817,6 +847,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           id: r.id,
           active: r.active,
           matchType: r.matchType,
+          target: r.target,
           conditions: r.conditions,
           classificationCode: r.classificationCode,
         })),
@@ -872,50 +903,67 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         return;
       }
       const matchingElements: SelectedElementInfo[] = [];
+      const lookups = new Map<number, ModelOccurrenceLookup>();
       for (const model of loadedModels) {
-        if (model.modelID == null || !model.spatialTree) continue;
-        const allModelElements = getAllElementsFromSpatialTreeNodesRecursive(
-          model.spatialTree ? [model.spatialTree] : [],
-        );
+        if (model.modelID == null) continue;
         const modelID = model.modelID;
-        const matches = await mapInGroups(allModelElements, (element) =>
-          matchesAllConditionsCallback(element, rule.conditions, rule.matchType ?? "all", modelID, parser).catch(
-            (error) => {
-              console.error(`Error previewing element ${element.expressID} for rule ${rule.name}:`, error);
-              return false;
-            },
-          ),
+        const source = createModelCandidateSource(parser, modelID);
+        let candidates: RuleCandidate[];
+        try {
+          candidates = await candidatesForRule(rule, source);
+          lookups.set(
+            modelID,
+            occurrenceLookupsRef.current.get(modelID) ?? (await source.occurrenceLookup()),
+          );
+        } catch (error) {
+          if (!isModelClosedError(error)) {
+            console.error(`Error previewing rule ${rule.name} on model ${modelID}:`, error);
+          }
+          continue;
+        }
+        if (preview !== latestPreview.current) return;
+        const matches = await mapInGroups(candidates, (candidate) =>
+          matchCandidateForRule(candidate, rule, modelID, parser).catch((error) => {
+            if (!isModelClosedError(error)) {
+              console.error(`Error previewing element ${candidate.expressID} for rule ${rule.name}:`, error);
+            }
+            return false;
+          }),
         );
-        allModelElements.forEach(({ expressID }, index) => {
+        if (preview !== latestPreview.current) return;
+        candidates.forEach(({ expressID }, index) => {
           if (matches[index]) matchingElements.push({ modelID, expressID });
         });
       }
       if (preview !== latestPreview.current) return;
-      setPreviewingRuleId(ruleId); // Set this rule as actively previewing
+      const expanded = expandToOccurrences(ofLoadedModels(matchingElements), lookups);
+      setPreviewingRuleId(ruleId);
       setHighlightedClassificationCode(rule.classificationCode);
-      setHighlightedElements(ofLoadedModels(matchingElements));
+      setHighlightedElements(expanded);
       setShowAllClassificationColors(false);
       console.log(
         'Previewing rule "' +
         rule.name +
         '". Found ' +
         matchingElements.length +
-        " elements.",
+        " matches (" +
+        expanded.length +
+        " occurrences).",
       );
     },
     [
       parser,
       loadedModels,
       rules,
-      getAllElementsFromSpatialTreeNodesRecursive,
-      matchesAllConditionsCallback,
+      createModelCandidateSource,
+      matchCandidateForRule,
       ofLoadedModels,
       previewingRuleId,
       setHighlightedClassificationCode,
       setHighlightedElements,
       setShowAllClassificationColors,
     ],
-  ); // Added previewingRuleId to deps
+  );
 
   const generateFileId = useCallback(
     () => `model-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
@@ -963,8 +1011,12 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       fileId?: string,
     ): Promise<number | null> => {
       // Clear all element caches when replacing models
+      latestPreview.current++;
+      setPreviewingRuleId(null);
       PropertyCache.clearCache();
       elementPropsCache.current.clear();
+      occurrenceLookupsRef.current.clear();
+      setOccurrenceLookups(new Map());
       setLoadedModels([commonLoadLogic(url, name, fileId)]);
       return null;
     },
@@ -973,8 +1025,10 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
   const removeIFCModel = useCallback(
     (id: string) => {
-      // Elements of the removed model must not stay selected, classified or
-      // hidden: they would still be counted, exported and assignable.
+      // Drop any pending rule preview so stale matches cannot land after removal
+      latestPreview.current++;
+      // Elements, types and materials of the removed model must not stay selected,
+      // classified or hidden: they would still be counted, exported and assignable.
       const removedModelID = loadedModels.find((m) => m.id === id)?.modelID;
       if (removedModelID != null) {
         removedModelIDs.current.add(removedModelID);
@@ -984,6 +1038,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         setIsolationHiddenElements(ofLoadedModels);
         setClassifications((prev) => withoutModel(prev, removedModelID));
         elementPropsCache.current.delete(removedModelID);
+        if (occurrenceLookupsRef.current.delete(removedModelID)) {
+          setOccurrenceLookups(new Map(occurrenceLookupsRef.current));
+        }
       }
       setLoadedModels((prev) => {
         const filtered = prev.filter((m) => {
@@ -1284,7 +1341,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         const classification = classifications[classificationCode];
         if (classification && classification.elements) {
           setHighlightedClassificationCode(classificationCode);
-          setHighlightedElements(classification.elements);
+          setHighlightedElements(
+            expandToOccurrences(classification.elements, occurrenceLookupsRef.current),
+          );
           setShowAllClassificationColors(false);
           latestPreview.current++;
           setPreviewingRuleId(null); // Clear rule preview if activating classification highlight
@@ -1346,7 +1405,20 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         return modelMap.get(expressID)!;
       }
       try {
-        const props = await PropertyCache.getProperties(parser, modelID, expressID);
+        let lookup = occurrenceLookupsRef.current.get(modelID);
+        if (!lookup) {
+          try {
+            lookup = await parser.occurrenceLookup(modelID);
+            if (!removedModelIDs.current.has(modelID)) {
+              occurrenceLookupsRef.current.set(modelID, lookup);
+            }
+          } catch (e) {
+            if (isModelClosedError(e)) return null;
+          }
+        }
+        const props = lookup?.materials.has(expressID)
+          ? materialToParsedProperties(await parser.materialProperties(modelID, expressID))
+          : await PropertyCache.getProperties(parser, modelID, expressID);
         if (removedModelIDs.current.has(modelID)) return null;
         if (!modelMap) {
           modelMap = new Map();
@@ -1804,28 +1876,30 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
   );
 
   const toggleIsolateUnclassified = useCallback(() => {
-    setIsolateUnclassified((prev) => {
-      const newState = !prev;
-      if (newState) {
-        setShowAllClassificationColors(false);
-        const allClassified: SelectedElementInfo[] = [];
-        Object.values(classifications).forEach((cls: any) => {
-          if (cls.elements) allClassified.push(...cls.elements);
-        });
-        // add() is false for elements that are hidden already or were seen before
-        const known = new ElementSet(userHiddenElements);
-        const toHide = allClassified.filter((el) => known.add(el));
-        if (toHide.length > 0) hideElements(toHide);
-        setIsolationHiddenElements(toHide);
-      } else {
-        if (isolationHiddenElements.length > 0) {
-          showElements(isolationHiddenElements);
-        }
-        setIsolationHiddenElements([]);
+    const newState = !isolateUnclassified;
+    setIsolateUnclassified(newState);
+    if (newState) {
+      setShowAllClassificationColors(false);
+      const allClassified: SelectedElementInfo[] = [];
+      Object.values(classifications).forEach((cls: any) => {
+        if (cls.elements) allClassified.push(...cls.elements);
+      });
+      const expanded = expandToOccurrences(allClassified, occurrenceLookupsRef.current);
+      // add() is false for elements that are hidden already or were seen before
+      const known = new ElementSet(
+        expandToOccurrences(userHiddenElements, occurrenceLookupsRef.current),
+      );
+      const toHide = expanded.filter((el) => known.add(el));
+      if (toHide.length > 0) hideElements(toHide);
+      setIsolationHiddenElements(toHide);
+    } else {
+      if (isolationHiddenElements.length > 0) {
+        showElements(isolationHiddenElements);
       }
-      return newState;
-    });
+      setIsolationHiddenElements([]);
+    }
   }, [
+    isolateUnclassified,
     classifications,
     userHiddenElements,
     hideElements,
@@ -1846,6 +1920,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         classifications,
         rules,
         parser,
+        occurrenceLookups,
         highlightedClassificationCode,
         showAllClassificationColors,
         isolateUnclassified,
