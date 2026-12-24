@@ -30,6 +30,7 @@ import {
   ExternalLink,
   MousePointer2,
   Settings,
+  Palette,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,9 +53,17 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { ElementSet } from "@/lib/element-set";
-import type { IfcParser } from "@/services/ifc-parser-client";
+import { isModelClosedError, type IfcParser } from "@/services/ifc-parser-client";
+import type { ModelMaterial } from "@/services/material-index";
 import type { ClassIndex } from "@/services/type-index";
 import { descendantIds, visibleTreeRows, type TreeRow } from "@/lib/tree-rows";
+import {
+  filterMaterials,
+  materialInstanceNodeKey,
+  materialNodeKey,
+  visibleMaterialRows,
+  type MaterialTreeRow,
+} from "@/lib/material-tree";
 import {
   classNodeKey,
   filterClassIndex,
@@ -71,8 +80,8 @@ import type { TFunction } from "i18next";
 import { useTranslation, Trans } from "react-i18next";
 import { SchemaReader } from "./schema-reader";
 
-// Types for the types view
-type ViewMode = 'spatial' | 'types';
+// View modes for the model explorer
+type ViewMode = 'spatial' | 'types' | 'materials';
 
 // Helper function to generate a unique key for a node
 const getNodeKey = (
@@ -659,21 +668,44 @@ function TypesTreeRow({ index, style, data }: ListChildComponentProps<TypesRowDa
     const typeLabel =
       row.typeGroup.typeName ||
       t("modelViewer.types.noTypeGroup", { defaultValue: "(No Type)" });
+    const selectableTypeId =
+      typeof row.typeGroup.typeId === "number" ? row.typeGroup.typeId : null;
+    const isSelected =
+      selectableTypeId !== null &&
+      selectedElement?.modelID === row.modelID &&
+      selectedElement?.expressID === selectableTypeId;
     return (
       <div style={style}>
         <div
-          className="flex items-center h-full px-2 rounded-md hover:bg-accent group cursor-pointer"
+          className={cn(
+            "flex items-center h-full px-2 rounded-md hover:bg-accent group cursor-pointer",
+            isSelected && "bg-accent text-accent-foreground font-semibold",
+          )}
           style={{ paddingLeft: "2.5rem" }}
-          onClick={() => toggleNodeExpansion(row.key)}
+          onClick={() => {
+            if (selectableTypeId !== null) {
+              selectElement({ modelID: row.modelID, expressID: selectableTypeId });
+            } else {
+              toggleNodeExpansion(row.key);
+            }
+          }}
           title={typeLabel}
         >
-          <div className="w-6 h-6 mr-1 flex items-center justify-center shrink-0">
+          <button
+            type="button"
+            className="w-6 h-6 mr-1 flex items-center justify-center shrink-0 rounded hover:bg-muted/80"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleNodeExpansion(row.key);
+            }}
+            aria-expanded={row.isExpanded}
+          >
             {row.isExpanded ? (
               <ChevronDown className="w-4 h-4" />
             ) : (
               <ChevronRight className="w-4 h-4" />
             )}
-          </div>
+          </button>
           <LayersIcon className="w-4 h-4 mr-2 text-green-500 shrink-0" />
           <span className="truncate flex-grow">{typeLabel}</span>
           <Badge variant="secondary" className="ml-2 shrink-0">
@@ -881,7 +913,9 @@ function TypesTreePanel({
         try {
           indexes.set(modelID, await parser.classIndex(modelID));
         } catch (error) {
-          console.error(`Error reading the types of model ${modelID}:`, error);
+          if (!isModelClosedError(error)) {
+            console.error(`Error reading the types of model ${modelID}:`, error);
+          }
         }
       }
       if (!cancelled) setClassIndexes(indexes);
@@ -1011,13 +1045,16 @@ function TypesTreePanel({
     [requestNamesForRange],
   );
 
-  // Find path to an instance in the types view
+  // Find path to a type or instance in the types view
   const findPathToInstanceInTypes = useCallback((targetModelID: number, targetExpressID: number): string | null => {
     const classIndex = classIndexes.get(targetModelID);
     if (!classIndex) return null;
 
-    for (const classData of classIndex.values()) {
-      for (const typeGroup of classData.typeGroups.values()) {
+    for (const [className, classData] of classIndex) {
+      for (const [typeId, typeGroup] of classData.typeGroups) {
+        if (typeId === targetExpressID) {
+          return typeGroupKey(targetModelID, className, typeId);
+        }
         if (typeGroup.instances.includes(targetExpressID)) {
           return instanceNodeKey(targetModelID, targetExpressID);
         }
@@ -1027,13 +1064,17 @@ function TypesTreePanel({
     return null;
   }, [classIndexes]);
 
-  // Expand path to show an instance in the types view
+  // Expand path to show a type or instance in the types view
   const expandPathToInstance = useCallback((targetModelID: number, targetExpressID: number) => {
     const classIndex = classIndexes.get(targetModelID);
     if (!classIndex) return;
 
     for (const [className, classData] of classIndex) {
       for (const [typeId, typeGroup] of classData.typeGroups) {
+        if (typeId === targetExpressID) {
+          expandNodeKeys([classNodeKey(targetModelID, className)]);
+          return;
+        }
         if (typeGroup.instances.includes(targetExpressID)) {
           expandNodeKeys([
             classNodeKey(targetModelID, className),
@@ -1143,6 +1184,519 @@ function TypesTreePanel({
   );
 }
 
+type MaterialsRowData = {
+  rows: MaterialTreeRow[];
+  parser: IfcParser;
+  namesVersion: number;
+  selectedElement: SelectedElementInfo | null;
+  selectElement: (selection: SelectedElementInfo) => void;
+  toggleNodeExpansion: (key: string) => void;
+  hiddenModelIds: string[];
+  toggleModelVisibility: (modelId: string) => void;
+  onAttemptRemoveModel: (modelId: string, modelName: string) => void;
+  t: TFunction;
+};
+
+function MaterialsTreeRow({ index, style, data }: ListChildComponentProps<MaterialsRowData>) {
+  const {
+    rows,
+    parser,
+    selectedElement,
+    selectElement,
+    toggleNodeExpansion,
+    hiddenModelIds,
+    toggleModelVisibility,
+    onAttemptRemoveModel,
+    t,
+  } = data;
+  const row = rows[index];
+
+  if (row.kind === "loading") {
+    const label = t("modelLoadingStructure", { name: row.modelName });
+    return (
+      <div style={style} className="px-2 flex items-center gap-2 text-sm text-foreground/80" title={label}>
+        <span className="animate-pulse block w-2 h-2 bg-foreground/40 rounded-full shrink-0"></span>
+        <span className="truncate font-medium">{label}</span>
+      </div>
+    );
+  }
+
+  if (row.kind === "model") {
+    const isModelHidden = hiddenModelIds.includes(row.modelId);
+    return (
+      <div style={style}>
+        <div
+          className="flex items-center h-full px-2 rounded-md hover:bg-accent group cursor-default"
+          style={{ paddingLeft: "0.25rem" }}
+        >
+          <FileText className="w-4 h-4 mr-2 text-sky-500 shrink-0" />
+          <span className="truncate flex-grow font-medium" title={row.modelName}>
+            {row.modelName}
+          </span>
+          <Badge variant="outline" className="ml-2 shrink-0">
+            {row.materialCount}
+          </Badge>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="w-6 h-6 ml-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+            title={
+              isModelHidden
+                ? t("modelViewer.showModel", { name: row.modelName })
+                : t("modelViewer.hideModel", { name: row.modelName })
+            }
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleModelVisibility(row.modelId);
+            }}
+          >
+            {isModelHidden ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="w-6 h-6 ml-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+            title={t("modelViewer.removeModel", { name: row.modelName })}
+            onClick={(e) => {
+              e.stopPropagation();
+              onAttemptRemoveModel(row.modelId, row.modelName);
+            }}
+          >
+            <XCircle className="w-4 h-4 text-destructive" />
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (row.kind === "material") {
+    const materialLabel =
+      row.material.name ||
+      t("modelViewer.materials.unnamed", {
+        id: row.material.expressID,
+        defaultValue: `Material #${row.material.expressID}`,
+      });
+    const hasOccurrences = row.material.occurrences.length > 0;
+    const isSelected =
+      selectedElement?.modelID === row.modelID &&
+      selectedElement?.expressID === row.material.expressID;
+    const tooltipParts = [materialLabel];
+    if (row.material.category) tooltipParts.push(row.material.category);
+    if (row.material.description) tooltipParts.push(row.material.description);
+
+    return (
+      <div style={style}>
+        <div
+          className={cn(
+            "flex items-center h-full px-2 rounded-md hover:bg-accent group cursor-pointer",
+            isSelected && "bg-accent text-accent-foreground font-semibold",
+          )}
+          style={{ paddingLeft: "1rem" }}
+          onClick={() =>
+            selectElement({ modelID: row.modelID, expressID: row.material.expressID })
+          }
+          title={tooltipParts.join(" — ")}
+        >
+          {hasOccurrences ? (
+            <button
+              type="button"
+              className="w-6 h-6 mr-1 flex items-center justify-center shrink-0 rounded hover:bg-muted/80"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleNodeExpansion(row.key);
+              }}
+              aria-expanded={row.isExpanded}
+            >
+              {row.isExpanded ? (
+                <ChevronDown className="w-4 h-4" />
+              ) : (
+                <ChevronRight className="w-4 h-4" />
+              )}
+            </button>
+          ) : (
+            <span className="w-6 h-6 mr-1 shrink-0" />
+          )}
+          <Palette className="w-4 h-4 mr-2 text-amber-500 shrink-0" />
+          <span className="truncate flex-grow">{materialLabel}</span>
+          <Badge variant="secondary" className="ml-2 shrink-0">
+            {row.material.occurrences.length}
+          </Badge>
+        </div>
+      </div>
+    );
+  }
+
+  const isSelected =
+    selectedElement?.modelID === row.modelID &&
+    selectedElement?.expressID === row.expressID;
+  const label = formatInstanceLabel(
+    row.expressID,
+    parser.cachedElementName(row.modelID, row.expressID),
+  );
+  const tooltipText =
+    label.kind === "named" ? `${label.name} ${label.stepId}` : label.text;
+
+  return (
+    <div style={style}>
+      <div
+        className={cn(
+          "flex items-center h-full px-2 rounded-md hover:bg-accent group cursor-pointer",
+          isSelected && "bg-accent text-accent-foreground font-semibold",
+        )}
+        style={{ paddingLeft: "2.5rem" }}
+        onClick={() => selectElement({ modelID: row.modelID, expressID: row.expressID })}
+        title={tooltipText}
+      >
+        <span className="w-6 h-6 mr-1 shrink-0"></span>
+        <Cuboid className="w-4 h-4 mr-2 text-gray-500 shrink-0" />
+        <span className="truncate flex-grow">
+          {label.kind === "named" ? (
+            <>
+              {label.name}{" "}
+              <span className="text-muted-foreground font-normal">
+                {label.stepId}
+              </span>
+            </>
+          ) : (
+            label.text
+          )}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Virtualizes the Materials tree so expanding heavily used materials mounts only visible rows. */
+function MaterialsTreeList({
+  scrollToKey,
+  onVisibleRangeChange,
+  ...data
+}: MaterialsRowData & {
+  scrollToKey: string | null;
+  onVisibleRangeChange: (start: number, stop: number) => void;
+}) {
+  const { rows } = data;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<FixedSizeList<MaterialsRowData>>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new ResizeObserver(() => setHeight(container.clientHeight));
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  const lastScrolledKeyRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!scrollToKey) {
+      lastScrolledKeyRef.current = null;
+      return;
+    }
+    if (lastScrolledKeyRef.current === scrollToKey) return;
+    const index = rows.findIndex((row) => row.key === scrollToKey);
+    if (index >= 0) {
+      listRef.current?.scrollToItem(index, "center");
+      lastScrolledKeyRef.current = scrollToKey;
+    }
+  }, [scrollToKey, rows]);
+
+  return (
+    <div ref={containerRef} className="flex-1 min-h-0 overflow-hidden text-xs">
+      <FixedSizeList
+        ref={listRef}
+        width="100%"
+        height={height}
+        itemCount={rows.length}
+        itemSize={TREE_ROW_HEIGHT}
+        itemKey={(index, { rows }) => rows[index].key}
+        itemData={data}
+        onItemsRendered={({ visibleStartIndex, visibleStopIndex }) =>
+          onVisibleRangeChange(visibleStartIndex, visibleStopIndex)
+        }
+      >
+        {MaterialsTreeRow}
+      </FixedSizeList>
+    </div>
+  );
+}
+
+interface MaterialsTreePanelProps {
+  loadedModels: LoadedModelData[];
+  parser: IfcParser;
+  selectElement: (selection: SelectedElementInfo) => void;
+  selectedElement: SelectedElementInfo | null;
+  hiddenModelIds: string[];
+  toggleModelVisibility: (modelId: string) => void;
+  onAttemptRemoveModel: (modelId: string, modelName: string) => void;
+  searchQuery: string;
+  expandedNodeKeys: Set<string>;
+  toggleNodeExpansion: (key: string) => void;
+  expandNodeKeys: (keys: Iterable<string>) => void;
+  selectedNodeKeyForScroll: string | null;
+  setSelectedNodeKeyForScroll: (key: string | null) => void;
+  isUserBrowsingTree: boolean;
+  isNewSelection: (current: SelectedElementInfo | null, previous: SelectedElementInfo | null) => boolean;
+  setLastSelectedElement: (element: SelectedElementInfo | null) => void;
+  t: TFunction;
+}
+
+function MaterialsTreePanel({
+  loadedModels,
+  parser,
+  selectElement,
+  selectedElement,
+  hiddenModelIds,
+  toggleModelVisibility,
+  onAttemptRemoveModel,
+  searchQuery,
+  expandedNodeKeys,
+  toggleNodeExpansion,
+  expandNodeKeys,
+  selectedNodeKeyForScroll,
+  setSelectedNodeKeyForScroll,
+  isUserBrowsingTree,
+  isNewSelection,
+  setLastSelectedElement,
+  t,
+}: MaterialsTreePanelProps) {
+  const [materialsByModel, setMaterialsByModel] = useState<
+    Map<number, ModelMaterial[]>
+  >(new Map());
+  const [namesVersion, setNamesVersion] = useState(0);
+
+  const activeModelIds = useMemo(
+    () =>
+      new Set(
+        loadedModels
+          .map((m) => m.modelID)
+          .filter((id): id is number => id !== null),
+      ),
+    [loadedModels],
+  );
+  const activeModelIdsRef = useRef(activeModelIds);
+  const inFlightNamesRef = useRef<Map<number, Set<number>>>(new Map());
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    activeModelIdsRef.current = activeModelIds;
+    for (const modelID of Array.from(inFlightNamesRef.current.keys())) {
+      if (!activeModelIds.has(modelID)) {
+        inFlightNamesRef.current.delete(modelID);
+      }
+    }
+  }, [activeModelIds]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const readMaterials = async () => {
+      const next = new Map<number, ModelMaterial[]>();
+      for (const { modelID } of loadedModels) {
+        if (modelID === null) continue;
+        try {
+          next.set(modelID, await parser.materials(modelID));
+        } catch (error) {
+          if (!isModelClosedError(error)) {
+            console.error(`Error reading the materials of model ${modelID}:`, error);
+          }
+        }
+      }
+      if (!cancelled) setMaterialsByModel(next);
+    };
+    readMaterials();
+    return () => {
+      cancelled = true;
+    };
+  }, [loadedModels, parser]);
+
+  const filteredModels = useMemo(
+    () =>
+      loadedModels.map((model) => {
+        const raw =
+          model.modelID !== null ? materialsByModel.get(model.modelID) ?? null : null;
+        return {
+          id: model.id,
+          name: model.name,
+          modelID: model.modelID,
+          materials: raw ? filterMaterials(raw, searchQuery) : null,
+        };
+      }),
+    [loadedModels, materialsByModel, searchQuery],
+  );
+
+  const rows = useMemo(
+    () => visibleMaterialRows(filteredModels, expandedNodeKeys),
+    [filteredModels, expandedNodeKeys],
+  );
+  const rowsRef = useRef(rows);
+  const renderedRangeRef = useRef({ start: 0, stop: 0 });
+
+  const requestNamesForRange = useCallback(
+    (targetRows: readonly MaterialTreeRow[], start: number, stop: number) => {
+      const missingByModel = uncachedInstanceIdsInRange(
+        targetRows,
+        start,
+        stop,
+        (modelID, expressID) =>
+          parser.cachedElementName(modelID, expressID) !== undefined ||
+          Boolean(inFlightNamesRef.current.get(modelID)?.has(expressID)),
+      );
+
+      for (const [modelID, ids] of missingByModel) {
+        if (!activeModelIdsRef.current.has(modelID)) continue;
+        let inFlight = inFlightNamesRef.current.get(modelID);
+        if (!inFlight) {
+          inFlight = new Set();
+          inFlightNamesRef.current.set(modelID, inFlight);
+        }
+        ids.forEach((id) => inFlight!.add(id));
+
+        parser
+          .elementNames(modelID, ids)
+          .then((fetched) => {
+            if (
+              mountedRef.current &&
+              activeModelIdsRef.current.has(modelID) &&
+              fetched.size > 0
+            ) {
+              setNamesVersion((v) => v + 1);
+            }
+          })
+          .catch(() => {
+            // Model closed or unreadable; fallback label remains
+          })
+          .finally(() => {
+            const current = inFlightNamesRef.current.get(modelID);
+            if (!current) return;
+            ids.forEach((id) => current.delete(id));
+            if (current.size === 0) inFlightNamesRef.current.delete(modelID);
+          });
+      }
+    },
+    [parser],
+  );
+
+  useEffect(() => {
+    rowsRef.current = rows;
+    const { start, stop } = renderedRangeRef.current;
+    requestNamesForRange(rows, start, stop);
+  }, [rows, requestNamesForRange]);
+
+  const handleVisibleRangeChange = useCallback(
+    (start: number, stop: number) => {
+      renderedRangeRef.current = { start, stop };
+      requestNamesForRange(rowsRef.current, start, stop);
+    },
+    [requestNamesForRange],
+  );
+
+  // Reveal a selected material or occurrence once per selection change
+  const revealedElementRef = useRef<SelectedElementInfo | null>(null);
+  // A row clicked in this tree is in view already. The element may also be listed
+  // under another material, which must not open instead.
+  const selectFromTree = useCallback(
+    (selection: SelectedElementInfo) => {
+      revealedElementRef.current = selection;
+      selectElement(selection);
+    },
+    [selectElement],
+  );
+  useEffect(() => {
+    setLastSelectedElement(selectedElement);
+    if (!selectedElement) {
+      revealedElementRef.current = null;
+      setSelectedNodeKeyForScroll(null);
+      return;
+    }
+    const { modelID, expressID } = selectedElement;
+    const materials = materialsByModel.get(modelID);
+    if (!isNewSelection(selectedElement, revealedElementRef.current) || !materials) return;
+    revealedElementRef.current = selectedElement;
+
+    const matchingMaterial = materials.find((m) => m.expressID === expressID);
+    if (matchingMaterial) {
+      if (!isUserBrowsingTree) {
+        setSelectedNodeKeyForScroll(materialNodeKey(modelID, expressID));
+      }
+      return;
+    }
+
+    const ownerMaterial = materials.find((m) => m.occurrences.includes(expressID));
+    if (ownerMaterial) {
+      expandNodeKeys([materialNodeKey(modelID, ownerMaterial.expressID)]);
+      if (!isUserBrowsingTree) {
+        setSelectedNodeKeyForScroll(
+          materialInstanceNodeKey(modelID, ownerMaterial.expressID, expressID),
+        );
+      }
+    }
+  }, [
+    selectedElement,
+    materialsByModel,
+    expandNodeKeys,
+    setSelectedNodeKeyForScroll,
+    isNewSelection,
+    setLastSelectedElement,
+    isUserBrowsingTree,
+  ]);
+
+  if (loadedModels.length === 0) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <div className="text-center p-6">
+          <div className="flex justify-center mb-4">
+            <FileText className="h-8 w-8 text-foreground/30" />
+          </div>
+          <p className="text-base font-medium text-foreground/80 mb-2">
+            {t("noModelsLoaded")}
+          </p>
+          <p className="text-sm text-foreground/60">
+            {t("modelViewer.useLoadButton")}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex-1 min-h-0 flex flex-col">
+      {rows.every((row) => row.kind === "model") && (
+        <p className="p-3 text-sm text-foreground/60 shrink-0">
+          {t(
+            searchQuery.trim()
+              ? "modelViewer.materials.noMatches"
+              : "modelViewer.materials.noMaterials",
+          )}
+        </p>
+      )}
+
+      <MaterialsTreeList
+        rows={rows}
+        parser={parser}
+        namesVersion={namesVersion}
+        selectedElement={selectedElement}
+        selectElement={selectFromTree}
+        toggleNodeExpansion={toggleNodeExpansion}
+        hiddenModelIds={hiddenModelIds}
+        toggleModelVisibility={toggleModelVisibility}
+        onAttemptRemoveModel={onAttemptRemoveModel}
+        scrollToKey={selectedNodeKeyForScroll}
+        onVisibleRangeChange={handleVisibleRangeChange}
+        t={t}
+      />
+    </div>
+  );
+}
+
 export function SpatialTreePanel() {
   const {
     loadedModels,
@@ -1161,7 +1715,9 @@ export function SpatialTreePanel() {
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('spatialTreeViewMode');
-      return (saved as ViewMode) || 'spatial';
+      if (saved === 'spatial' || saved === 'types' || saved === 'materials') {
+        return saved;
+      }
     }
     return 'spatial';
   });
@@ -1511,9 +2067,10 @@ export function SpatialTreePanel() {
       {/* View Switcher Tabs */}
       <div className="p-2 border-b">
         <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as ViewMode)}>
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="spatial">{t('modelViewer.view.spatial', { defaultValue: 'Spatial' })}</TabsTrigger>
             <TabsTrigger value="types">{t('modelViewer.view.types', { defaultValue: 'Types' })}</TabsTrigger>
+            <TabsTrigger value="materials">{t('modelViewer.view.materials', { defaultValue: 'Materials' })}</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
@@ -1523,9 +2080,12 @@ export function SpatialTreePanel() {
         <Input
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={viewMode === 'spatial'
-            ? t("modelViewer.searchTreePlaceholder")
-            : t("modelViewer.searchTypesPlaceholder", { defaultValue: "Search types and instances..." })
+          placeholder={
+            viewMode === 'spatial'
+              ? t("modelViewer.searchTreePlaceholder")
+              : viewMode === 'types'
+                ? t("modelViewer.searchTypesPlaceholder", { defaultValue: "Search types and instances..." })
+                : t("modelViewer.searchMaterialsPlaceholder", { defaultValue: "Search materials..." })
           }
           className="mb-2"
         />
@@ -1559,7 +2119,7 @@ export function SpatialTreePanel() {
               </div>
             ))}
         </div>
-      ) : (
+      ) : viewMode === 'types' ? (
         <TypesTreePanel
           loadedModels={loadedModels}
           parser={parser}
@@ -1580,6 +2140,26 @@ export function SpatialTreePanel() {
           setLastSelectedElement={setLastSelectedElement}
           t={t}
           lang={lang}
+        />
+      ) : (
+        <MaterialsTreePanel
+          loadedModels={loadedModels}
+          parser={parser}
+          selectElement={selectElement}
+          selectedElement={selectedElement}
+          hiddenModelIds={hiddenModelIds}
+          toggleModelVisibility={toggleModelVisibility}
+          onAttemptRemoveModel={handleAttemptRemoveModel}
+          searchQuery={deferredSearchQuery}
+          expandedNodeKeys={expandedNodeKeys}
+          toggleNodeExpansion={toggleNodeExpansion}
+          expandNodeKeys={expandNodeKeys}
+          selectedNodeKeyForScroll={selectedNodeKeyForScroll}
+          setSelectedNodeKeyForScroll={setSelectedNodeKeyForScroll}
+          isUserBrowsingTree={isUserBrowsingTree}
+          isNewSelection={isNewSelection}
+          setLastSelectedElement={setLastSelectedElement}
+          t={t}
         />
       )}
 

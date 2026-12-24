@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  countClassifiedObjects,
   mergeNewClassifications,
   pickDefaultExportPreset,
   type ExportPresetCatalogs,
 } from "../lib/classifications";
+import type { ModelOccurrenceLookup } from "../lib/expand-occurrences";
 
 interface TestClassification {
   code: string;
@@ -103,4 +105,52 @@ test("pickDefaultExportPreset falls back to loaded codes by priority when no cod
   assert.equal(pickDefaultExportPreset([], ["211", "Ss_15"], CATALOGS), "cfc");
   assert.equal(pickDefaultExportPreset([], ["Ss_15"], CATALOGS), "uniclass");
   assert.equal(pickDefaultExportPreset([], ["MY_CODE"], CATALOGS), "custom");
+});
+
+test("countClassifiedObjects splits elements, types, and materials across models", () => {
+  const lookups = new Map<number, ModelOccurrenceLookup>([
+    [
+      0,
+      {
+        types: new Map([
+          [100, Uint32Array.from([1, 2])],
+          [101, Uint32Array.from([])],
+        ]),
+        materials: new Map([
+          [200, Uint32Array.from([1])],
+          [201, Uint32Array.from([])],
+        ]),
+      },
+    ],
+    [
+      1,
+      {
+        types: new Map([[10, Uint32Array.from([5])]]),
+        materials: new Map([[20, Uint32Array.from([5])]]),
+      },
+    ],
+  ]);
+
+  assert.deepEqual(
+    countClassifiedObjects(
+      [
+        { modelID: 0, expressID: 1 },
+        { modelID: 0, expressID: 2 },
+        { modelID: 0, expressID: 100 },
+        { modelID: 0, expressID: 101 },
+        { modelID: 0, expressID: 200 },
+        { modelID: 1, expressID: 20 },
+        { modelID: 2, expressID: 99 }, // model without lookup counts as element
+      ],
+      lookups,
+    ),
+    { total: 7, elements: 3, types: 2, materials: 2 },
+  );
+
+  assert.deepEqual(countClassifiedObjects(undefined, lookups), {
+    total: 0,
+    elements: 0,
+    types: 0,
+    materials: 0,
+  });
 });

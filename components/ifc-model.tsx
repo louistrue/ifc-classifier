@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { invalidate, useFrame, useThree } from "@react-three/fiber";
-import { elementAppearance } from "@/lib/element-appearance";
+import {
+  buildClassificationTints,
+  elementAppearance,
+} from "@/lib/element-appearance";
 import { ModelMeshes } from "@/lib/model-meshes";
 import {
   useIFCContext,
@@ -21,11 +24,14 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
 
   const {
     parser,
+    occurrenceLookups,
     setSpatialTreeForModel,
     setElementProperties,
     selectedElement,
     selectedElements,
     highlightedClassificationCode,
+    highlightedElements,
+    previewingRuleId,
     setModelIDForLoadedModel,
     setAvailableCategoriesForModel,
     classifications,
@@ -182,34 +188,62 @@ export function IFCModel({ modelData, outlineLayer }: IFCModelProps) {
   // Also picks up what search hides directly on the meshes
   useFrame(() => meshesRef.current?.sync());
 
+  // Expand classification colours once per change of classifications or lookup, never per mesh/frame
+  const classificationTints = useMemo(() => {
+    if (internalApiIdForEffects === null || !showAllClassificationColors) {
+      return undefined;
+    }
+    return buildClassificationTints(
+      internalApiIdForEffects,
+      classifications,
+      occurrenceLookups,
+    );
+  }, [
+    internalApiIdForEffects,
+    showAllClassificationColors,
+    classifications,
+    occurrenceLookups,
+  ]);
+
+  const appearanceOf = useMemo(() => {
+    if (internalApiIdForEffects === null) return null;
+    return elementAppearance(internalApiIdForEffects, {
+      classifications,
+      highlightedClassificationCode,
+      previewElements: previewingRuleId ? highlightedElements : null,
+      showAllClassificationColors,
+      userHiddenElements,
+      selectedElements,
+      occurrenceLookup: occurrenceLookups,
+      precomputedTints: classificationTints,
+    });
+  }, [
+    internalApiIdForEffects,
+    classifications,
+    highlightedClassificationCode,
+    previewingRuleId,
+    highlightedElements,
+    showAllClassificationColors,
+    userHiddenElements,
+    selectedElements,
+    occurrenceLookups,
+    classificationTints,
+  ]);
+
   // Colours and visibility of the elements
   useEffect(() => {
     const meshes = meshesRef.current;
-    if (!meshes || internalApiIdForEffects === null) return;
+    if (!meshes || !appearanceOf) return;
 
     const modelHidden = hiddenModelIds.includes(modelData.id);
     meshes.group.visible = !modelHidden;
     if (!modelHidden) {
-      meshes.apply(
-        elementAppearance(internalApiIdForEffects, {
-          classifications,
-          highlightedClassificationCode,
-          showAllClassificationColors,
-          userHiddenElements,
-          selectedElements,
-        }),
-        selectionMaterial
-      );
+      meshes.apply(appearanceOf, selectionMaterial);
     }
     invalidate();
   }, [
-    selectedElements,
-    highlightedClassificationCode,
-    classifications,
-    showAllClassificationColors,
-    internalApiIdForEffects,
+    appearanceOf,
     selectionMaterial,
-    userHiddenElements,
     hiddenModelIds,
     modelData.id,
   ]);

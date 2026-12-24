@@ -201,6 +201,32 @@ test("invalid rule shapes fail with INVALID_RULE", () => {
   );
 });
 
+test("rule target round-trips in JSON, omits default, and rejects unknown targets", () => {
+  const baseCond = [{ property: "Name", operator: "contains", value: "Concrete" }];
+  const input = [
+    { id: "r1", name: "Default", classificationCode: "A1", conditions: baseCond },
+    { id: "r2", name: "Elements", classificationCode: "A2", target: "elements", conditions: baseCond },
+    { id: "r3", name: "Types", classificationCode: "A3", target: "types", conditions: baseCond },
+    { id: "r4", name: "Materials", classificationCode: "A4", target: "materials", conditions: baseCond },
+  ];
+
+  const parsed = parseRulesFromJson(JSON.stringify(input));
+  assert.equal("target" in parsed[0], false);
+  assert.equal(parsed[1].target, "elements");
+  assert.equal(parsed[2].target, "types");
+  assert.equal(parsed[3].target, "materials");
+  assert.deepEqual(parseRulesFromJson(JSON.stringify(parsed)), parsed);
+
+  for (const badTarget of ["all", "spaces", "", 42, null, true]) {
+    expectError(
+      JSON.stringify([
+        { id: "bad", name: "Bad", classificationCode: "A1", target: badTarget, conditions: baseCond },
+      ]),
+      "INVALID_RULE",
+    );
+  }
+});
+
 test("every rule import error code is translated in all four languages", () => {
   const codes = [
     "INVALID_JSON",

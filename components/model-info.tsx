@@ -503,12 +503,15 @@ export function ModelInfo() {
         if (Object.keys(filtered).length === 0) continue;
 
         const lower = psetName.toLowerCase();
+        const isSelectedMaterial =
+          elementProperties.ifcType?.toUpperCase() === "IFCMATERIAL";
         if (
-          lower.startsWith("material") ||
-          lower.startsWith("layerset") ||
-          lower.startsWith("materiallist") ||
-          lower.startsWith("material properties") ||
-          lower.startsWith("materialinfo")
+          !isSelectedMaterial &&
+          (lower.startsWith("material") ||
+            lower.startsWith("layerset") ||
+            lower.startsWith("materiallist") ||
+            lower.startsWith("material properties") ||
+            lower.startsWith("materialinfo"))
         ) {
           materialSets[psetName] = filtered;
         } else if (
@@ -572,7 +575,7 @@ export function ModelInfo() {
     modelID,
     expressID,
     ifcType,
-    attributes: rawAttributes,
+    attributes: rawAttributes = {},
   } = elementProperties;
 
   const currentModel = loadedModels.find((m) => m.modelID === modelID);

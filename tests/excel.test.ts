@@ -159,3 +159,75 @@ test("Excel conditions are found by their headers, wherever the columns are", as
     "INVALID_RULE",
   );
 });
+
+test("Excel round-trips rule target, keeps files without target working, and rejects unknown targets", async () => {
+  const rules = [
+    {
+      id: "r-default",
+      name: "Default",
+      description: "",
+      classificationCode: "C01",
+      active: true,
+      matchType: "all" as const,
+      conditions: [{ property: "Ifc Class", operator: "equals", value: "IfcWall" }],
+    },
+    {
+      id: "r-elements",
+      name: "Elements",
+      description: "occ",
+      classificationCode: "C02",
+      active: true,
+      matchType: "all" as const,
+      target: "elements" as const,
+      conditions: [
+        { property: "Ifc Class", operator: "equals", value: "IfcColumn" },
+        { property: "Name", operator: "contains", value: "C-" },
+      ],
+    },
+    {
+      id: "r-types",
+      name: "Types",
+      description: "",
+      classificationCode: "C03",
+      active: true,
+      matchType: "any" as const,
+      target: "types" as const,
+      conditions: [{ property: "Type Name", operator: "contains", value: "WT-" }],
+    },
+    {
+      id: "r-materials",
+      name: "Materials",
+      description: "",
+      classificationCode: "C04",
+      active: false,
+      matchType: "all" as const,
+      target: "materials" as const,
+      conditions: [{ property: "Category", operator: "equals", value: "Concrete" }],
+    },
+  ];
+
+  const roundTripped = await parseRulesFromExcel(asFile(exportRulesToExcel(rules)));
+  assert.deepEqual(roundTripped, rules);
+  assert.equal("target" in roundTripped[0], false);
+
+  // Target column in a non-standard position does not shift condition columns
+  const reordered = await parseRulesFromExcel(
+    workbookFile([
+      ["id", "name", "classificationCode", "active", "property1", "operator1", "value1", "Target"],
+      ["r1", "Concrete", "M01", 1, "Name", "contains", "Concrete", "Materials"],
+    ]),
+  );
+  assert.equal(reordered[0].target, "materials");
+  assert.deepEqual(reordered[0].conditions, [
+    { property: "Name", operator: "contains", value: "Concrete" },
+  ]);
+
+  // Unknown target in Excel is rejected
+  await expectExcelError(
+    workbookFile([
+      ["id", "name", "description", "classificationCode", "active", "matchType", "target", "property1", "operator1", "value1"],
+      ["r1", "Bad", "", "C01", 1, "all", "unknown", "Name", "equals", "X"],
+    ]),
+    "INVALID_RULE",
+  );
+});

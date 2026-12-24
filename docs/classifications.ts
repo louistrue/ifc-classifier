@@ -11,7 +11,10 @@ The **Classifications** panel lets you organize elements by creating custom cate
 - Use the color switch to apply all classification colors or restore the original model appearance.
 - Highlight a classification to see its elements in 3D. Use the speed dial to edit or remove it.
 - Import or export classifications as **JSON** or **Excel** files.
-- When an element is selected you can assign or remove it using the buttons at the bottom of the panel.
+- When an element, type, or material is selected (from 3D or the **Spatial**, **Types**, or **Materials** tabs in the Model Explorer), you can assign or remove it using the buttons at the bottom of the panel.
+- Hovering the count in the table shows how many classified objects are elements, types, and materials.
+- In 3D view, classified types and materials colour their elements. A direct element classification takes precedence over a type classification, which takes precedence over a material classification.
+- Exporting IFC writes classifications directly to the assigned elements, types, and materials.
 `,
   de: `## Mit Klassifizierungen arbeiten
 
@@ -25,7 +28,10 @@ Das **Klassifizierungen**-Panel hilft dir, Elemente durch benutzerdefinierte Kat
 - Mit dem Farbschalter kannst du alle Klassifizierungsfarben anwenden oder das ursprüngliche Modell wiederherstellen.
 - Markiere eine Klassifizierung, um ihre Elemente in 3D zu sehen. Über das Speed-Dial kannst du sie bearbeiten oder entfernen.
 - Klassifizierungen lassen sich als **JSON** oder **Excel** importieren bzw. exportieren.
-- Bei ausgewähltem Element kannst du es unten im Panel zuweisen oder entfernen.
+- Bei ausgewähltem Element, Typ oder Material (aus der 3D-Ansicht oder den Tabs **Räumlich**, **Typen** und **Materialien** im Modell-Explorer) kannst du es unten im Panel zuweisen oder entfernen.
+- Der Tooltip auf der Anzahl zeigt die Aufteilung in Elemente, Typen und Materialien.
+- In der 3D-Ansicht färben klassifizierte Typen und Materialien ihre Elemente ein. Direkte Element-Klassifizierungen haben Vorrang vor Typen, und Typen vor Materialien.
+- Beim IFC-Export werden Klassifizierungen direkt an die zugewiesenen Elemente, Typen und Materialien geschrieben.
 `,
   fr: `## Travailler avec les classifications
 
@@ -39,7 +45,10 @@ Le panneau **Classifications** vous permet d'organiser les éléments en créant
 - Utilisez le sélecteur de couleur pour appliquer toutes les couleurs de classification ou restaurer l'apparence d'origine du modèle.
 - Surlignez une classification pour voir ses éléments en 3D. Utilisez le bouton d'action rapide pour la modifier ou la supprimer.
 - Importez ou exportez des classifications sous forme de fichiers **JSON** ou **Excel**.
-- Lorsqu'un élément est sélectionné, vous pouvez l'assigner ou le retirer à l'aide des boutons en bas du panneau.
+- Lorsqu'un élément, un type ou un matériau est sélectionné (en 3D ou depuis les onglets **Spatial**, **Types** ou **Matériaux** de l'explorateur), vous pouvez l'assigner ou le retirer à l'aide des boutons en bas du panneau.
+- L'infobulle du compteur détaille le nombre d'éléments, de types et de matériaux classifiés.
+- En vue 3D, les types et matériaux classifiés colorent leurs éléments : une classification directe sur un élément prime sur celle de son type, qui prime sur celle de son matériau.
+- L'export IFC écrit les classifications directement sur les éléments, types et matériaux assignés.
 `,
   it: `## Lavorare con le classificazioni
 
@@ -53,6 +62,9 @@ Il pannello **Classificazioni** ti permette di organizzare gli elementi creando 
 - Usa l'interruttore colore per applicare tutti i colori di classificazione o ripristinare l'aspetto originale del modello.
 - Evidenzia una classificazione per vedere i suoi elementi in 3D. Usa il pulsante rapido per modificarla o rimuoverla.
 - Importa o esporta classificazioni come file **JSON** o **Excel**.
-- Quando un elemento è selezionato puoi assegnarlo o rimuoverlo usando i pulsanti in fondo al pannello.
+- Quando un elemento, un tipo o un materiale è selezionato (in 3D o dalle schede **Spaziale**, **Tipi** o **Materiali** dell'esploratore), puoi assegnarlo o rimuoverlo usando i pulsanti in fondo al pannello.
+- Il tooltip sul conteggio mostra quanti oggetti classificati sono elementi, tipi e materiali.
+- Nella vista 3D i tipi e i materiali classificati colorano i propri elementi: una classificazione diretta prevale su quella del tipo, che prevale su quella del materiale.
+- L'esportazione IFC scrive le classificazioni direttamente sugli elementi, tipi e materiali assegnati.
 `};
 export default content;

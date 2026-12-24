@@ -6,6 +6,14 @@ export const VALID_RULE_OPERATORS = new Set([
   "lessThan",
 ]);
 
+export type RuleTarget = "elements" | "types" | "materials";
+
+export const VALID_RULE_TARGETS = new Set<string>([
+  "elements",
+  "types",
+  "materials",
+]);
+
 export type RuleImportErrorCode =
   | "INVALID_JSON"
   | "NOT_ARRAY"
@@ -34,6 +42,7 @@ export interface ValidatedRule {
   description: string;
   conditions: ValidatedRuleCondition[];
   matchType?: "all" | "any";
+  target?: RuleTarget;
   classificationCode: string;
   active: boolean;
 }
@@ -122,6 +131,16 @@ export function validateImportedRules(entries: unknown): ValidatedRule[] {
       );
     }
 
+    if (
+      entry.target !== undefined &&
+      (typeof entry.target !== "string" || !VALID_RULE_TARGETS.has(entry.target))
+    ) {
+      throw new RuleImportError(
+        "INVALID_RULE",
+        `Rule at index ${index} has an invalid target`,
+      );
+    }
+
     if (!Array.isArray(entry.conditions) || entry.conditions.length === 0) {
       throw new RuleImportError(
         "INVALID_RULE",
@@ -183,6 +202,9 @@ export function validateImportedRules(entries: unknown): ValidatedRule[] {
     };
     if (entry.matchType !== undefined) {
       rule.matchType = entry.matchType;
+    }
+    if (entry.target !== undefined) {
+      rule.target = entry.target as RuleTarget;
     }
     return rule;
   });

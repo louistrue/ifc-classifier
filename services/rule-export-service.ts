@@ -13,14 +13,15 @@ export function exportRulesToExcel(rules: Rule[]): ArrayBuffer {
       0
     );
 
-  const header = [
-    "id",
-    "name",
-    "description",
-    "classificationCode",
-    "active",
-    "matchType",
-  ];
+    const header = [
+      "id",
+      "name",
+      "description",
+      "classificationCode",
+      "active",
+      "matchType",
+      "target",
+    ];
     for (let i = 1; i <= maxConditions; i++) {
       header.push(`property${i}`);
       header.push(`operator${i}`);
@@ -37,6 +38,7 @@ export function exportRulesToExcel(rules: Rule[]): ArrayBuffer {
         rule.classificationCode,
         rule.active ? 1 : 0,
         rule.matchType ?? "all",
+        rule.target ?? "",
       ];
 
       rule.conditions.forEach((c) => {

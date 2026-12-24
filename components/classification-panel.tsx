@@ -105,6 +105,7 @@ import {
 } from "@/lib/uniclass";
 import { uniclassStore } from "@/lib/uniclass-store";
 import {
+  countClassifiedObjects,
   pickDefaultExportPreset,
   type ExportClassificationPreset,
 } from "@/lib/classifications";
@@ -163,6 +164,7 @@ const SortIndicator = ({
 export function ClassificationPanel() {
   const {
     classifications,
+    occurrenceLookups,
     addClassification,
     addClassifications,
     removeClassification,
@@ -834,6 +836,13 @@ export function ClassificationPanel() {
       rowClasses += " hover:bg-muted/50";
     }
 
+    const counts = countClassifiedObjects(item.elements, occurrenceLookups);
+    const countTooltip = t("classifications.countBreakdown", {
+      elements: counts.elements,
+      types: counts.types,
+      materials: counts.materials,
+    });
+
     return (
       <div
         style={style}
@@ -867,7 +876,14 @@ export function ClassificationPanel() {
             : "text-muted-foreground"
             }`}
         >
-          <span>{item.elements?.length || 0}</span>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span>{counts.total}</span>
+            </TooltipTrigger>
+            <TooltipContent side="left">
+              <p>{countTooltip}</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
     );
@@ -1936,15 +1952,17 @@ export function ClassificationPanel() {
             ref={listWrapperRef}
           >
             {listHeight > 0 && listWidth > 0 && (
-              <List
-                height={listHeight}
-                width={listWidth}
-                itemCount={sortedClassificationEntries.length}
-                itemSize={48}
-                className="w-full"
-              >
-                {ClassificationRow}
-              </List>
+              <TooltipProvider delayDuration={200}>
+                <List
+                  height={listHeight}
+                  width={listWidth}
+                  itemCount={sortedClassificationEntries.length}
+                  itemSize={48}
+                  className="w-full"
+                >
+                  {ClassificationRow}
+                </List>
+              </TooltipProvider>
             )}
             {highlightedClassificationCode &&
               classifications[highlightedClassificationCode] && (

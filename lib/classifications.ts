@@ -1,4 +1,34 @@
+import type { ElementRef } from "./element-set";
+import type { ModelOccurrenceLookup } from "./expand-occurrences";
 import { isUniclassCode } from "./uniclass";
+
+export interface ClassificationObjectCounts {
+  total: number;
+  elements: number;
+  types: number;
+  materials: number;
+}
+
+/** Counts how many classified objects are occurrences, type objects, and materials. */
+export function countClassifiedObjects(
+  items: readonly ElementRef[] | undefined,
+  lookups: ReadonlyMap<number, ModelOccurrenceLookup>,
+): ClassificationObjectCounts {
+  let elements = 0;
+  let types = 0;
+  let materials = 0;
+  for (const item of items ?? []) {
+    const lookup = lookups.get(item.modelID);
+    if (lookup?.types.has(item.expressID)) {
+      types++;
+    } else if (lookup?.materials.has(item.expressID)) {
+      materials++;
+    } else {
+      elements++;
+    }
+  }
+  return { total: elements + types + materials, elements, types, materials };
+}
 
 export type ExportClassificationPreset =
   | "ebkp"
