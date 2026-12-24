@@ -1,10 +1,26 @@
 import type { ClassIndex, TypeGroup } from "../services/type-index";
 
-export const INSTANCE_NAME_BATCH_SIZE = 500;
+export const NAME_OVERSCAN = 20;
 
 export type InstanceLabel =
   | { kind: "named"; name: string; stepId: string }
   | { kind: "fallback"; text: string };
+
+export function classNodeKey(modelID: number, className: string): string {
+  return `${modelID}-class-${className}`;
+}
+
+export function typeGroupKey(
+  modelID: number,
+  className: string,
+  typeId: TypeGroup["typeId"],
+): string {
+  return `${modelID}-type-${className}-${typeId}`;
+}
+
+export function instanceNodeKey(modelID: number, expressID: number): string {
+  return `${modelID}-instance-${expressID}`;
+}
 
 export function formatInstanceLabel(
   expressID: number,
@@ -96,138 +112,159 @@ export function filterClassIndex(
   };
 }
 
-export function chunkIds(
-  ids: readonly number[],
-  batchSize: number = INSTANCE_NAME_BATCH_SIZE,
-): number[][] {
-  const size = Math.max(1, batchSize);
-  const chunks: number[][] = [];
-  for (let i = 0; i < ids.length; i += size) {
-    chunks.push(ids.slice(i, i + size));
-  }
-  return chunks;
+export interface TypeTreeModelInput {
+  id: string;
+  name: string;
+  modelID: number | null;
+  /** Null while the model's class index is still loading. */
+  classIndex: ClassIndex | null;
 }
 
-export function pruneModelCache<V>(
-  cache: Map<number, V>,
-  activeModelIds: ReadonlySet<number>,
-): Map<number, V> {
-  let changed = false;
-  for (const modelID of cache.keys()) {
-    if (!activeModelIds.has(modelID)) {
-      changed = true;
-      break;
+export type TypeTreeRow =
+  | { kind: "loading"; key: string; modelId: string; modelName: string }
+  | {
+      kind: "model";
+      key: string;
+      modelId: string;
+      modelName: string;
+      modelID: number;
+      totalCount: number;
     }
-  }
-  if (!changed) return cache;
+  | {
+      kind: "class";
+      key: string;
+      modelID: number;
+      className: string;
+      totalCount: number;
+      isExpanded: boolean;
+    }
+  | {
+      kind: "type";
+      key: string;
+      modelID: number;
+      className: string;
+      typeGroup: TypeGroup;
+      isExpanded: boolean;
+    }
+  | {
+      kind: "instance";
+      key: string;
+      modelID: number;
+      expressID: number;
+    };
 
-  const next = new Map<number, V>();
-  for (const [modelID, value] of cache) {
-    if (activeModelIds.has(modelID)) next.set(modelID, value);
-  }
-  return next;
-}
-
-export function mergeModelNames(
-  prev: Map<number, Map<number, string | null>>,
-  modelID: number,
-  incoming: ReadonlyMap<number, string | null>,
-  activeModelIds: ReadonlySet<number>,
-): Map<number, Map<number, string | null>> {
-  if (!activeModelIds.has(modelID) || incoming.size === 0) {
-    return prev;
-  }
-  const next = new Map(prev);
-  const existing = prev.get(modelID);
-  const merged = existing ? new Map(existing) : new Map<number, string | null>();
-  for (const [id, name] of incoming) {
-    merged.set(id, name);
-  }
-  next.set(modelID, merged);
-  return next;
-}
-
-/** Collects uncached instance IDs for currently expanded type groups. */
-export function collectMissingInstanceIds(
-  models: ReadonlyArray<{
-    modelID: number | null;
-    classIndex: ClassIndex;
-    matchedByTypeClassNames: ReadonlySet<string>;
-  }>,
+/** Flattens loaded models and their expanded classes/types/instances for virtualized rendering. */
+export function visibleTypeRows(
+  models: readonly TypeTreeModelInput[],
   expandedNodeKeys: ReadonlySet<string>,
-  knownByModel: ReadonlyMap<number, ReadonlyMap<number, string | null>>,
-): Map<number, number[]> {
-  const missingByModel = new Map<number, number[]>();
+): TypeTreeRow[] {
+  const rows: TypeTreeRow[] = [];
 
-  for (const { modelID, classIndex, matchedByTypeClassNames } of models) {
-    if (modelID === null) continue;
-    const known = knownByModel.get(modelID);
-    const seen = new Set<number>();
-    const missing: number[] = [];
+  for (const { id, name, modelID, classIndex } of models) {
+    if (modelID === null || classIndex === null) {
+      rows.push({
+        kind: "loading",
+        key: `model-loading-${id}`,
+        modelId: id,
+        modelName: name,
+      });
+      continue;
+    }
+
+    if (classIndex.size === 0) continue;
+
+    let modelTotalCount = 0;
+    for (const classData of classIndex.values()) {
+      modelTotalCount += classData.totalCount;
+    }
+    rows.push({
+      kind: "model",
+      key: `model-types-${modelID}`,
+      modelId: id,
+      modelName: name,
+      modelID,
+      totalCount: modelTotalCount,
+    });
 
     for (const [className, classData] of classIndex) {
-      const classKey = `${modelID}-class-${className}`;
-      if (
-        !expandedNodeKeys.has(classKey) &&
-        !matchedByTypeClassNames.has(className)
-      ) {
-        continue;
-      }
+      const cKey = classNodeKey(modelID, className);
+      const isClassExpanded = expandedNodeKeys.has(cKey);
+      rows.push({
+        kind: "class",
+        key: cKey,
+        modelID,
+        className,
+        totalCount: classData.totalCount,
+        isExpanded: isClassExpanded,
+      });
+      if (!isClassExpanded) continue;
+
       for (const typeGroup of classData.typeGroups.values()) {
-        const typeKey = `${modelID}-type-${typeGroup.typeId}`;
-        if (!expandedNodeKeys.has(typeKey)) continue;
-        for (let i = 0; i < typeGroup.instances.length; i++) {
-          const expressID = typeGroup.instances[i];
-          if (known?.has(expressID) || seen.has(expressID)) continue;
-          seen.add(expressID);
-          missing.push(expressID);
+        const tKey = typeGroupKey(modelID, className, typeGroup.typeId);
+        const isTypeExpanded = expandedNodeKeys.has(tKey);
+        rows.push({
+          kind: "type",
+          key: tKey,
+          modelID,
+          className,
+          typeGroup,
+          isExpanded: isTypeExpanded,
+        });
+        if (!isTypeExpanded) continue;
+
+        const { instances } = typeGroup;
+        for (let i = 0; i < instances.length; i++) {
+          const expressID = instances[i];
+          rows.push({
+            kind: "instance",
+            key: instanceNodeKey(modelID, expressID),
+            modelID,
+            expressID,
+          });
         }
       }
     }
-
-    if (missing.length > 0) {
-      missingByModel.set(modelID, missing);
-    }
   }
 
-  return missingByModel;
-}
-
-export interface BatchLoadOptions {
-  missingByModel: ReadonlyMap<number, readonly number[]>;
-  batchSize?: number;
-  fetchBatch: (
-    modelID: number,
-    ids: number[],
-  ) => Promise<Map<number, string | null>>;
-  isActive: (modelID: number) => boolean;
-  onBatch: (modelID: number, fetched: Map<number, string | null>) => void;
+  return rows;
 }
 
 /**
- * Fetches missing instance names in batches, stopping and ignoring late results
- * as soon as `isActive(modelID)` becomes false (collapse, unmount, or model removal).
+ * Collects uncached instance IDs for the currently rendered row range plus overscan,
+ * grouped by modelID.
  */
-export async function loadInstanceNamesInBatches({
-  missingByModel,
-  batchSize = INSTANCE_NAME_BATCH_SIZE,
-  fetchBatch,
-  isActive,
-  onBatch,
-}: BatchLoadOptions): Promise<void> {
-  for (const [modelID, ids] of missingByModel) {
-    for (const batch of chunkIds(ids, batchSize)) {
-      if (!isActive(modelID)) break;
-      let fetched: Map<number, string | null>;
-      try {
-        fetched = await fetchBatch(modelID, batch);
-      } catch {
-        break;
-      }
-      if (!isActive(modelID)) break;
-      if (fetched.size > 0) {
-        onBatch(modelID, fetched);
-      }
+export function uncachedInstanceIdsInRange(
+  rows: readonly TypeTreeRow[],
+  startIndex: number,
+  stopIndex: number,
+  isCached: (modelID: number, expressID: number) => boolean,
+  overscan: number = NAME_OVERSCAN,
+): Map<number, number[]> {
+  const missing = new Map<number, number[]>();
+  if (rows.length === 0 || stopIndex < startIndex) return missing;
+
+  const from = Math.max(0, startIndex - overscan);
+  const to = Math.min(rows.length - 1, stopIndex + overscan);
+  const seen = new Map<number, Set<number>>();
+
+  for (let i = from; i <= to; i++) {
+    const row = rows[i];
+    if (row.kind !== "instance") continue;
+    if (isCached(row.modelID, row.expressID)) continue;
+    let modelSeen = seen.get(row.modelID);
+    if (!modelSeen) {
+      modelSeen = new Set();
+      seen.set(row.modelID, modelSeen);
     }
+    if (modelSeen.has(row.expressID)) continue;
+    modelSeen.add(row.expressID);
+    let ids = missing.get(row.modelID);
+    if (!ids) {
+      ids = [];
+      missing.set(row.modelID, ids);
+    }
+    ids.push(row.expressID);
   }
+
+  return missing;
 }

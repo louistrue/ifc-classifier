@@ -72,6 +72,11 @@ export class IfcParser {
     return this.once(this.classIndexes, modelID, () => this.call("classIndex", modelID));
   }
 
+  /** Returns the cached Name of an element, null if known absent, or undefined if not yet fetched. */
+  cachedElementName(modelID: number, expressID: number): string | null | undefined {
+    return this.elementNameCache.get(modelID)?.get(expressID);
+  }
+
   /** Reads and caches element Names per model; drops late results if the model closes in flight. */
   async elementNames(modelID: number, expressIDs: number[]): Promise<Map<number, string | null>> {
     let cache = this.elementNameCache.get(modelID);

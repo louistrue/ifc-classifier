@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  chunkIds,
-  collectMissingInstanceIds,
+  classNodeKey,
   filterClassIndex,
   formatInstanceLabel,
-  loadInstanceNamesInBatches,
-  mergeModelNames,
-  pruneModelCache,
+  instanceNodeKey,
+  typeGroupKey,
+  uncachedInstanceIdsInRange,
+  visibleTypeRows,
 } from "../lib/type-tree";
 import type { ClassIndex, TypeGroup } from "../services/type-index";
 
@@ -27,6 +27,11 @@ function makeClassIndex(): ClassIndex {
     typeName: "",
     instances: Uint32Array.from([201, 202]),
   };
+  const untypedSlabs: TypeGroup = {
+    typeId: "UNDEFINED",
+    typeName: "",
+    instances: Uint32Array.from([301]),
+  };
 
   return new Map([
     [
@@ -45,6 +50,15 @@ function makeClassIndex(): ClassIndex {
         totalCount: 2,
         typeGroups: new Map<TypeGroup["typeId"], TypeGroup>([
           ["UNDEFINED", untypedWalls],
+        ]),
+      },
+    ],
+    [
+      "IFCSLAB",
+      {
+        totalCount: 1,
+        typeGroups: new Map<TypeGroup["typeId"], TypeGroup>([
+          ["UNDEFINED", untypedSlabs],
         ]),
       },
     ],
@@ -82,7 +96,8 @@ test("formatInstanceLabel renders Name with STEP id or falls back to Element <id
 
 test("filterClassIndex matches type names, filters non-matching type groups, and updates counts", () => {
   const index = makeClassIndex();
-  const natural = (c: string) => (c === "IFCCOLUMN" ? "Column" : "Wall");
+  const natural = (c: string) =>
+    c === "IFCCOLUMN" ? "Column" : c === "IFCWALL" ? "Wall" : "Slab";
 
   // Search by type name
   const byType = filterClassIndex(index, "col-typea", false, natural);
@@ -111,91 +126,86 @@ test("filterClassIndex matches type names, filters non-matching type groups, and
   assert.deepEqual([...shownUntyped.classIndex.keys()], ["IFCWALL"]);
 });
 
-test("collectMissingInstanceIds only requests uncached IDs of expanded type groups", () => {
+test("visibleTypeRows flattens models, respects collapse even after search, and gives unique keys", () => {
   const index = makeClassIndex();
   const models = [
-    { modelID: 0, classIndex: index, matchedByTypeClassNames: new Set<string>() },
+    { id: "m-loading", name: "Loading.ifc", modelID: null, classIndex: null },
+    { id: "m-0", name: "Building.ifc", modelID: 0, classIndex: index },
   ];
-  const known = new Map<number, Map<number, string | null>>([
-    [0, new Map([[101, "Column A1"]])],
-  ]);
 
-  // Collapsed class/type -> nothing requested
-  assert.equal(
-    collectMissingInstanceIds(models, new Set(), known).size,
-    0,
+  // Collapsed by default: loading row + model row + 3 class rows
+  const collapsed = visibleTypeRows(models, new Set());
+  assert.deepEqual(
+    collapsed.map((r) => r.kind),
+    ["loading", "model", "class", "class", "class"],
   );
-  // Expanded class only -> nothing requested
-  assert.equal(
-    collectMissingInstanceIds(models, new Set(["0-class-IFCCOLUMN"]), known).size,
-    0,
+
+  // Expanding class + type includes its instances; collapsing the class hides them again
+  const colClassKey = classNodeKey(0, "IFCCOLUMN");
+  const colTypeKey = typeGroupKey(0, "IFCCOLUMN", 10);
+  const expanded = visibleTypeRows(models, new Set([colClassKey, colTypeKey]));
+  assert.deepEqual(
+    expanded.map((r) => r.key),
+    [
+      "model-loading-m-loading",
+      "model-types-0",
+      colClassKey,
+      colTypeKey,
+      instanceNodeKey(0, 101),
+      instanceNodeKey(0, 102),
+      typeGroupKey(0, "IFCCOLUMN", 11),
+      classNodeKey(0, "IFCWALL"),
+      classNodeKey(0, "IFCSLAB"),
+    ],
   );
-  // Expanded class + type -> only uncached 102 requested
-  const missing = collectMissingInstanceIds(
+
+  // Two classes with UNDEFINED type groups produce distinct row keys
+  const bothUntyped = visibleTypeRows(
     models,
-    new Set(["0-class-IFCCOLUMN", "0-type-10"]),
-    known,
+    new Set([classNodeKey(0, "IFCWALL"), classNodeKey(0, "IFCSLAB")]),
   );
-  assert.deepEqual(missing.get(0), [102]);
+  assert.equal(
+    new Set(bothUntyped.map((r) => r.key)).size,
+    bothUntyped.length,
+  );
 });
 
-test("loadInstanceNamesInBatches chunks large sets, drops removed models, and ignores late results", async () => {
-  const ids = Array.from({ length: 1200 }, (_, i) => i + 1);
-  assert.deepEqual(
-    chunkIds(ids, 500).map((b) => b.length),
-    [500, 500, 200],
+test("uncachedInstanceIdsInRange requests only visible rows plus overscan and skips cached IDs", () => {
+  const largeInstances = Uint32Array.from({ length: 30_000 }, (_, i) => i + 1);
+  const bigIndex: ClassIndex = new Map([
+    [
+      "IFCCOLUMN",
+      {
+        totalCount: 30_000,
+        typeGroups: new Map([
+          [10, { typeId: 10, typeName: "COL-TypeA", instances: largeInstances }],
+        ]),
+      },
+    ],
+  ]);
+
+  const rows = visibleTypeRows(
+    [{ id: "m0", name: "Big.ifc", modelID: 0, classIndex: bigIndex }],
+    new Set([classNodeKey(0, "IFCCOLUMN"), typeGroupKey(0, "IFCCOLUMN", 10)]),
   );
+  assert.equal(rows.length, 30_003);
 
-  // Batching and caching across batches
-  const calls: number[][] = [];
-  let cache = new Map<number, Map<number, string | null>>();
-  let active = new Set([1]);
-  await loadInstanceNamesInBatches({
-    missingByModel: new Map([[1, [10, 11, 12, 13, 14]]]),
-    batchSize: 2,
-    fetchBatch: async (_modelID, batch) => {
-      calls.push(batch);
-      return new Map(batch.map((id) => [id, `Name ${id}`]));
-    },
-    isActive: (modelID) => active.has(modelID),
-    onBatch: (modelID, fetched) => {
-      cache = mergeModelNames(cache, modelID, fetched, active);
-    },
-  });
-  assert.deepEqual(calls, [[10, 11], [12, 13], [14]]);
-  assert.equal(cache.get(1)?.get(14), "Name 14");
-
-  // Dropping a model removes its cached names
-  active = new Set();
-  cache = pruneModelCache(cache, active);
-  assert.equal(cache.size, 0);
-
-  // Late response arriving after model removal is ignored and subsequent batches are skipped
-  const lateCalls: number[][] = [];
-  let resolveBatch!: (value: Map<number, string | null>) => void;
-  let modelStillLoaded = true;
-  const delivered: number[] = [];
-
-  const run = loadInstanceNamesInBatches({
-    missingByModel: new Map([[2, [1, 2, 3, 4]]]),
-    batchSize: 2,
-    fetchBatch: async (_modelID, batch) => {
-      lateCalls.push(batch);
-      return new Promise((resolve) => {
-        resolveBatch = resolve;
-      });
-    },
-    isActive: () => modelStillLoaded,
-    onBatch: (_modelID, fetched) => {
-      delivered.push(...fetched.keys());
-    },
-  });
-
-  // Model removed before the first batch resolves
-  modelStillLoaded = false;
-  resolveBatch(new Map([[1, "Late 1"], [2, "Late 2"]]));
-  await run;
-
-  assert.deepEqual(lateCalls, [[1, 2]]);
-  assert.deepEqual(delivered, []);
+  // Visible window rows 100..115 with overscan 5 -> rows 95..120 -> expressIDs 93..118 (26 IDs)
+  const cached = new Set([95, 100]);
+  const missing = uncachedInstanceIdsInRange(
+    rows,
+    100,
+    115,
+    (_modelID, id) => cached.has(id),
+    5,
+  );
+  const requested = missing.get(0) ?? [];
+  assert.equal(requested.length, 24);
+  assert.equal(requested[0], 93);
+  assert.equal(requested[requested.length - 1], 118);
+  assert.equal(requested.includes(95), false);
+  assert.equal(requested.includes(100), false);
+  // Out-of-window IDs are never requested
+  assert.equal(requested.includes(1), false);
+  assert.equal(requested.includes(30_000), false);
 });
