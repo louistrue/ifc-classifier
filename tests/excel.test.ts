@@ -149,6 +149,15 @@ test("Excel conditions are found by their headers, wherever the columns are", as
     ]),
     "INVALID_RULE",
   );
+
+  // Neither must columns copied without renaming their headers
+  await expectExcelError(
+    workbookFile([
+      ["id", "name", "classificationCode", "active", "property1", "operator1", "value1", "Property 1", "Operator 1", "Value 1"],
+      ["r1", "Columns", "C04", 1, "Ifc Class", "equals", "IfcColumn", "Type Name", "contains", "COL-"],
+    ]),
+    "INVALID_RULE",
+  );
 });
 
 test("Excel round-trips rule target, keeps files without target working, and rejects unknown targets", async () => {

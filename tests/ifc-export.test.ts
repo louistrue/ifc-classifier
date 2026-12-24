@@ -183,7 +183,8 @@ for (const schema of ["IFC2X3", "IFC4", "IFC4X3_ADD2"]) {
     assert.equal(entities(first, "IFCMATERIALLAYERSETUSAGE").length, 1);
     if (!is2x3) {
       assert.equal(entities(first, "IFCMATERIALCONSTITUENTSET").length, 1);
-      assert.equal(entities(first, "IFCMATERIALPROFILESET").length, 1);
+      assert.equal(entities(first, "IFCMATERIALPROFILESET").length, 2);
+      assert.equal(entities(first, "IFCMATERIALPROFILESETUSAGETAPERING").length, 1);
       assert.equal(entities(first, "IFCMATERIALPROFILESETUSAGE").length, 1);
     }
     assert.deepEqual(await validate(first), []);

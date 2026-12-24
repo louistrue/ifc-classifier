@@ -27,8 +27,9 @@ function findConditionColumns(header: string[]) {
     const [property, operator, value] = ["property", "operator", "value"].map((part) =>
       names.indexOf(part + number),
     );
-    if (property === -1 || operator === -1 || value === -1) {
-      throw new RuleImportError("INVALID_RULE", `Condition ${number} needs a property, an operator and a value column`);
+    const found = names.filter((name) => /^(property|operator|value)/.test(name) && name.replace(/^\D+/, "") === number);
+    if (found.length !== 3 || property === -1 || operator === -1 || value === -1) {
+      throw new RuleImportError("INVALID_RULE", `Condition ${number} needs one property, one operator and one value column`);
     }
     return { property, operator, value };
   });
