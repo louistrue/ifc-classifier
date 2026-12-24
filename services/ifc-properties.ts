@@ -244,6 +244,73 @@ function extractSimplePropertyValue(property: any): any {
 }
 
 /**
+ * Extract values from an IFC property list (HasProperties, Properties, ExtendedProperties)
+ */
+export async function extractPropertiesFromList(
+    ifcApi: IfcAPI,
+    modelID: number,
+    propList: any
+): Promise<Record<string, any>> {
+    const properties: Record<string, any> = {};
+    if (!propList) return properties;
+
+    const propsArray = Array.isArray(propList)
+        ? propList
+        : Array.isArray(propList.value)
+            ? propList.value
+            : [propList];
+
+    for (const propRef of propsArray) {
+        let property = null;
+
+        // Handle reference to property (by ID)
+        if (propRef?.value !== undefined && typeof propRef.value === "number") {
+            try {
+                property = await ifcApi.GetLine(modelID, propRef.value, true);
+            } catch (e) {
+                console.warn(`Failed to get property ${propRef.value}:`, e);
+                continue;
+            }
+        } else if (propRef && typeof propRef === 'object' && propRef.Name?.value) {
+            // Handle embedded property object
+            property = propRef;
+        }
+
+        if (property && property.Name?.value) {
+            const propName = property.Name.value;
+
+            // Check if this is a complex property
+            const propIfcType = typeof property.type === "number"
+                ? ifcApi.GetNameFromTypeCode(property.type)
+                : String(property.type);
+
+            if (propIfcType === "IFCCOMPLEXPROPERTY") {
+                // Use recursive extraction for complex properties
+                const processedCache = new Map<number, boolean>();
+                const recursionPath = new Set<number>();
+                await extractComplexPropertyRecursive(
+                    ifcApi,
+                    modelID,
+                    property,
+                    properties,
+                    "", // No prefix for top-level properties
+                    processedCache,
+                    recursionPath
+                );
+            } else {
+                // Use simple extraction for regular properties
+                const value = extractSimplePropertyValue(property);
+                if (value !== null && value !== undefined) {
+                    properties[propName] = value;
+                }
+            }
+        }
+    }
+
+    return properties;
+}
+
+/**
  * Process a single property set and extract its properties
  */
 async function processPropertySet(
@@ -257,56 +324,7 @@ async function processPropertySet(
 
     // For regular property sets (IFCPROPERTYSET)
     if (pset.HasProperties) {
-        const propsArray = Array.isArray(pset.HasProperties) ? pset.HasProperties : [pset.HasProperties];
-        for (const propRef of propsArray) {
-
-            let property = null;
-
-            // Handle reference to property (by ID)
-            if (propRef?.value !== undefined && typeof propRef.value === "number") {
-                try {
-                    property = await ifcApi.GetLine(modelID, propRef.value, true);
-
-                } catch (e) {
-                    console.warn(`Failed to get property ${propRef.value}:`, e);
-                    continue;
-                }
-            } else if (propRef && typeof propRef === 'object' && propRef.Name?.value) {
-                // Handle embedded property object
-                property = propRef;
-
-            }
-
-            if (property && property.Name?.value) {
-                const propName = property.Name.value;
-
-                // Check if this is a complex property
-                const propIfcType = typeof property.type === "number"
-                    ? ifcApi.GetNameFromTypeCode(property.type)
-                    : String(property.type);
-
-                if (propIfcType === "IFCCOMPLEXPROPERTY") {
-                    // Use recursive extraction for complex properties
-                    const processedCache = new Map<number, boolean>();
-                    const recursionPath = new Set<number>();
-                    await extractComplexPropertyRecursive(
-                        ifcApi,
-                        modelID,
-                        property,
-                        properties,
-                        "", // No prefix for top-level properties
-                        processedCache,
-                        recursionPath
-                    );
-                } else {
-                    // Use simple extraction for regular properties
-                    const value = extractSimplePropertyValue(property);
-                    if (value !== null && value !== undefined) {
-                        properties[propName] = value;
-                    }
-                }
-            }
-        }
+        Object.assign(properties, await extractPropertiesFromList(ifcApi, modelID, pset.HasProperties));
     }
 
     // For element quantities (IFCELEMENTQUANTITY)

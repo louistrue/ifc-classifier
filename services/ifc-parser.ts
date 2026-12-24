@@ -1,6 +1,13 @@
 import type { IfcAPI } from "web-ifc";
 import { IFCElementExtractor } from "./ifc-element-extractor";
 import { getAllElementProperties, type ParsedElementProperties } from "./ifc-properties";
+import {
+  buildMaterialIndex,
+  buildMaterials,
+  buildOccurrenceLookup,
+  forgetMaterialProperties,
+  readMaterialProperties,
+} from "./material-index";
 import { readGeometry } from "./model-geometry";
 import { propertyNames } from "./property-names";
 import { forgetRelations } from "./relations";
@@ -63,6 +70,25 @@ export function createParser(api: IfcAPI) {
       return handOver(index, buffers);
     },
 
+    materialIndex(modelID: number) {
+      const { index, buffers } = buildMaterialIndex(api, modelID);
+      return handOver(index, buffers);
+    },
+
+    materials(modelID: number) {
+      const { materials, buffers } = buildMaterials(api, modelID);
+      return handOver(materials, buffers);
+    },
+
+    async materialProperties(modelID: number, expressID: number) {
+      return plain(await readMaterialProperties(api, modelID, expressID));
+    },
+
+    occurrenceLookup(modelID: number) {
+      const { lookup, buffers } = buildOccurrenceLookup(api, modelID);
+      return handOver(lookup, buffers);
+    },
+
     /** The elements of the given classes, in upper case. */
     elementsOfClasses(modelID: number, classes: string[]): ModelElement[] {
       const wanted = new Set(classes);
@@ -114,6 +140,7 @@ export function createParser(api: IfcAPI) {
       api.CloseModel(modelID);
       IFCElementExtractor.clearCache(modelID, api);
       forgetRelations(api, modelID);
+      forgetMaterialProperties(api, modelID);
       clearModelRelationshipCache(modelID);
     },
   };
