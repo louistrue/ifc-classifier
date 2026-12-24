@@ -12,6 +12,7 @@ import React, {
 } from "react";
 import { ElementSet } from "@/lib/element-set";
 import { mapInGroups } from "@/lib/map-in-groups";
+import { matchesRuleConditions } from "@/lib/rule-matcher";
 import type { ModelElement } from "@/services/ifc-parser";
 import type { IfcParser } from "@/services/ifc-parser-client";
 import type { ParsedElementProperties } from "@/services/ifc-properties";
@@ -372,6 +373,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       const allProps = new Set<string>();
       // Add common/direct properties (instance or type)
       allProps.add("Ifc Class"); // Renamed from ifcType, refers to entity type like IFCWALL
+      allProps.add("Type Name");
       allProps.add("Name");
       allProps.add("GlobalId");
       allProps.add("Description");
@@ -428,249 +430,12 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       matchType: "all" | "any",
       modelID: number,
       parser: IfcParser,
-    ): Promise<boolean> => {
-      let itemProps: ParsedElementProperties | null = null; // To store properties fetched for the element
-
-      for (const condition of conditions) {
-        let elementValue: any;
-        const ruleValue = condition.value;
-
-        if (condition.property === "Ifc Class") {
-          elementValue = elementNode.type;
-        } else {
-          // Fetch all element properties once if not already fetched for this element
-          if (itemProps === null && elementNode.expressID) {
-            try {
-              itemProps = await PropertyCache.getProperties(
-                parser,
-                modelID,
-                elementNode.expressID
-              );
-            } catch (e) {
-              console.warn(
-                `Error fetching element properties for ${elementNode.expressID}:`,
-                e,
-              );
-              return false; // If properties can't be fetched, condition can't be reliably checked
-            }
-          }
-
-          if (!itemProps) {
-            // Should not happen if expressID is valid
-            console.warn(
-              `No properties available for ${elementNode.expressID} to check ${condition.property}`,
-            );
-            return false;
-          }
-
-          if (condition.property.includes(".")) {
-            // Handle PSet-like properties (e.g., "Pset_WallCommon.Reference", "Material.Density")
-            const [psetName, propName] = condition.property.split(".");
-            if (!psetName || !propName) {
-              console.warn("Invalid Pset property format:", condition.property);
-              return false;
-            }
-
-            const propertySets = itemProps.propertySets || {};
-
-            // 1) Direct match by exact PSet name
-            let candidate: any = propertySets[psetName]?.[propName];
-
-            // 2) If not found, try type-derived PSets (e.g., "Pset_WallCommon (from Type: …)")
-            if (candidate === undefined) {
-              for (const [groupName, groupProps] of Object.entries(propertySets)) {
-                if (
-                  groupName === psetName ||
-                  groupName.startsWith(psetName + " (from Type:")
-                ) {
-                  const val = (groupProps as any)?.[propName];
-                  if (val !== undefined) {
-                    candidate = val;
-                    break;
-                  }
-                }
-              }
-            }
-
-            // 3) Support generic material groups (Material, LayerSet, MaterialList, etc.)
-            if (candidate === undefined) {
-              const lowerPset = psetName.toLowerCase();
-              const isMaterialGroup =
-                lowerPset === "material" ||
-                lowerPset === "layerset" ||
-                lowerPset === "materiallist" ||
-                lowerPset === "material properties" ||
-                lowerPset === "materialinfo";
-              if (isMaterialGroup) {
-                for (const [groupName, groupProps] of Object.entries(propertySets)) {
-                  const gLower = groupName.toLowerCase();
-                  if (
-                    gLower.startsWith("material") ||
-                    gLower.startsWith("layerset") ||
-                    gLower.startsWith("materiallist") ||
-                    gLower.startsWith("material properties") ||
-                    gLower.startsWith("materialinfo")
-                  ) {
-                    const val = (groupProps as any)?.[propName];
-                    if (val !== undefined) {
-                      candidate = val;
-                      console.log(`Found material property ${propName} in ${groupName}: ${val}`);
-                      break;
-                    }
-                  }
-                }
-              }
-            }
-
-            if (candidate !== undefined) {
-              elementValue = candidate;
-              if (
-                typeof elementValue === "object" &&
-                elementValue !== null &&
-                ("value" in elementValue)
-              ) {
-                elementValue = (elementValue as any).value;
-              }
-            }
-          } else {
-            // Handle direct attributes (e.g., "Name", "GlobalId", "Description")
-            // First check the attributes from getAllElementProperties
-            const attributes = itemProps.attributes || itemProps.propertySets?.["Element Attributes"];
-            if (attributes && attributes[condition.property] !== undefined) {
-              elementValue = attributes[condition.property];
-              // Handle value objects
-              if (typeof elementValue === 'object' && elementValue !== null && 'value' in elementValue) {
-                elementValue = elementValue.value;
-              }
-            } else if (elementNode[condition.property]) {
-              // Fallback to spatial tree node properties
-              const nodeProp = elementNode[condition.property];
-              if (nodeProp?.hasOwnProperty("value")) {
-                elementValue = nodeProp.value;
-              } else {
-                elementValue = nodeProp;
-              }
-            }
-          }
-        }
-
-        // Existing normalization and comparison logic
-        // Normalize values for comparison
-        // For IFC Class, both should already be uppercase, for others use lowercase
-        const normElementValue =
-          condition.property === "Ifc Class"
-            ? (typeof elementValue === "string" ? elementValue.toUpperCase() : elementValue)
-            : (typeof elementValue === "string" ? elementValue.toLowerCase() : elementValue);
-        const normRuleValue =
-          condition.property === "Ifc Class"
-            ? (typeof ruleValue === "string" ? ruleValue.toUpperCase() : ruleValue)
-            : (typeof ruleValue === "string" ? ruleValue.toLowerCase() : ruleValue);
-
-
-        let conditionMet = false;
-
-        const convertToBoolean = (val: any): boolean | undefined => {
-          if (typeof val === "boolean") return val;
-          if (typeof val === "number") {
-            if (val === 1) return true;
-            if (val === 0) return false;
-          }
-          if (typeof val === "string") {
-            if (["true", "yes", "1"].includes(val)) return true;
-            if (["false", "no", "0"].includes(val)) return false;
-          }
-          return undefined;
-        };
-
-        const valFromElement = convertToBoolean(normElementValue);
-        const valFromRule = convertToBoolean(normRuleValue); // normRuleValue is effectively always string from UI
-
-
-
-        switch (condition.operator) {
-          case "equals":
-            if (valFromElement !== undefined && valFromRule !== undefined) {
-              conditionMet = valFromElement === valFromRule;
-            } else if (
-              valFromElement !== undefined &&
-              valFromRule === undefined
-            ) {
-              // Element is bool, rule is "cat"
-              conditionMet = false;
-            } else if (
-              valFromElement === undefined &&
-              valFromRule !== undefined
-            ) {
-              // Element is "dog", rule is "true"
-              conditionMet = false;
-            } else {
-              // Both undefined as booleans, e.g. "dog" === "cat"
-              conditionMet = normElementValue === normRuleValue;
-            }
-
-            break;
-          case "notEquals":
-            if (valFromElement !== undefined && valFromRule !== undefined) {
-              conditionMet = valFromElement !== valFromRule;
-            } else if (
-              valFromElement !== undefined &&
-              valFromRule === undefined
-            ) {
-              // Element is bool, rule is "cat" -> they are not equal
-              conditionMet = true;
-            } else if (
-              valFromElement === undefined &&
-              valFromRule !== undefined
-            ) {
-              // Element is "dog", rule is "true" -> they are not equal
-              conditionMet = true;
-            } else {
-              // Both undefined as booleans, e.g. "dog" !== "cat"
-              conditionMet = normElementValue !== normRuleValue;
-            }
-
-            break;
-          case "contains":
-            conditionMet =
-              typeof normElementValue === "string" &&
-              typeof normRuleValue === "string" &&
-              normElementValue.includes(normRuleValue);
-
-            break;
-          case "greaterThan":
-            {
-              const numElementValue = parseFloat(String(normElementValue));
-              const numRuleValue = parseFloat(String(normRuleValue));
-              if (!isNaN(numElementValue) && !isNaN(numRuleValue)) {
-                conditionMet = numElementValue > numRuleValue;
-              } else {
-                conditionMet = false;
-              }
-            }
-            break;
-          case "lessThan":
-            {
-              const numElementValue = parseFloat(String(normElementValue));
-              const numRuleValue = parseFloat(String(normRuleValue));
-              if (!isNaN(numElementValue) && !isNaN(numRuleValue)) {
-                conditionMet = numElementValue < numRuleValue;
-              } else {
-                conditionMet = false;
-              }
-            }
-            break;
-          default:
-            console.warn("Unsupported operator:", condition.operator);
-            return false;
-        }
-        if (matchType === "all") {
-          if (!conditionMet) return false;
-        } else {
-          if (conditionMet) return true;
-        }
-      }
-      return matchType === "all" ? true : false;
-    },
+    ): Promise<boolean> =>
+      matchesRuleConditions(elementNode, conditions, matchType, () =>
+        elementNode.expressID
+          ? PropertyCache.getProperties(parser, modelID, elementNode.expressID)
+          : Promise.resolve(null),
+      ),
     [],
   );
 

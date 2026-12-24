@@ -15,6 +15,7 @@ export interface ParsedElementProperties {
     modelID: number;
     expressID: number;
     ifcType: string | null;
+    typeName?: string;
     attributes: Record<string, any>;
     propertySets: Record<string, Record<string, any>>;
 }
@@ -427,6 +428,7 @@ export async function getAllElementProperties(
     }
 
     // Get type property sets
+    let resolvedTypeName: string | undefined;
     try {
         const typeObjects = relatedIds(ifcApi, modelID, "types", expressID).map((id) =>
             ifcApi.GetLine(modelID, id),
@@ -437,6 +439,17 @@ export async function getAllElementProperties(
             for (const typeObject of typeObjects) {
                 if (typeObject) {
                     resolveWithoutGeometry(ifcApi, modelID, typeObject);
+                    const rawTypeName =
+                        typeof typeObject.Name === "string"
+                            ? typeObject.Name
+                            : typeObject.Name?.value;
+                    if (
+                        resolvedTypeName === undefined &&
+                        typeof rawTypeName === "string" &&
+                        rawTypeName.length > 0
+                    ) {
+                        resolvedTypeName = rawTypeName;
+                    }
                     const typeName = typeObject.Name?.value || `Type_${typeObject.expressID}`;
 
                     // Add type attributes
@@ -558,6 +571,7 @@ export async function getAllElementProperties(
         modelID,
         expressID,
         ifcType: elementType,
+        ...(resolvedTypeName !== undefined ? { typeName: resolvedTypeName } : {}),
         attributes: element,
         propertySets
     };
