@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { IfcAPI, IFCWALL, IFCWINDOW } from "web-ifc";
 import {
+  candidateClassesForRule,
   evaluateConditionOperator,
   matchesRuleConditions,
   resolveConditionValue,
@@ -290,6 +291,116 @@ test("property sets, type-derived PSets, booleans, numbers, and OR logic remain 
       async () => props,
     ),
     true,
+  );
+});
+
+test("candidateClassesForRule handles matchType any and all so Apply matches Preview", async () => {
+  // Example 1: "Ifc Class equals IfcColumn OR Type Name contains COL-"
+  // Must check all objects so a wall typed COL-A matches just like in Preview
+  const orMixedRule = {
+    matchType: "any" as const,
+    conditions: [
+      { property: "Ifc Class", operator: "equals", value: "IfcColumn" },
+      { property: "Type Name", operator: "contains", value: "COL-" },
+    ],
+  };
+  assert.equal(candidateClassesForRule(orMixedRule), null);
+
+  const wallTypedColA = { expressID: 50, type: "IFCWALL" };
+  assert.equal(
+    await matchesRuleConditions(
+      wallTypedColA,
+      orMixedRule.conditions,
+      orMixedRule.matchType,
+      async () => makeProps({ expressID: 50, ifcType: "IFCWALL", typeName: "COL-A" }),
+    ),
+    true,
+  );
+  // Untyped column matches on the first OR branch without loading properties
+  let loadedForColumn = false;
+  assert.equal(
+    await matchesRuleConditions(
+      { expressID: 51, type: "IFCCOLUMN" },
+      orMixedRule.conditions,
+      orMixedRule.matchType,
+      async () => {
+        loadedForColumn = true;
+        return makeProps({ expressID: 51, typeName: undefined });
+      },
+    ),
+    true,
+  );
+  assert.equal(loadedForColumn, false);
+
+  // Example 2: "Ifc Class equals IfcWall OR Ifc Class equals IfcColumn"
+  // Pre-filter stays valid for both classes and matches without loading properties
+  const orClassOnlyRule = {
+    matchType: "any" as const,
+    conditions: [
+      { property: "Ifc Class", operator: "equals", value: "IfcWall" },
+      { property: "Ifc Class", operator: "equals", value: "IfcColumn" },
+    ],
+  };
+  assert.deepEqual(candidateClassesForRule(orClassOnlyRule), ["IFCWALL", "IFCCOLUMN"]);
+
+  let propLoads = 0;
+  const failIfLoaded = async () => {
+    propLoads++;
+    return makeProps();
+  };
+  assert.equal(
+    await matchesRuleConditions(
+      { expressID: 60, type: "IFCWALL" },
+      orClassOnlyRule.conditions,
+      orClassOnlyRule.matchType,
+      failIfLoaded,
+    ),
+    true,
+  );
+  assert.equal(
+    await matchesRuleConditions(
+      { expressID: 61, type: "IFCCOLUMN" },
+      orClassOnlyRule.conditions,
+      orClassOnlyRule.matchType,
+      failIfLoaded,
+    ),
+    true,
+  );
+  assert.equal(
+    await matchesRuleConditions(
+      { expressID: 62, type: "IFCBEAM" },
+      orClassOnlyRule.conditions,
+      orClassOnlyRule.matchType,
+      failIfLoaded,
+    ),
+    false,
+  );
+  assert.equal(propLoads, 0);
+
+  // AND ("all") rules keep class pre-filtering unchanged
+  assert.deepEqual(
+    candidateClassesForRule({
+      matchType: "all",
+      conditions: [
+        { property: "Ifc Class", operator: "equals", value: "IfcColumn" },
+        { property: "Type Name", operator: "contains", value: "COL-" },
+      ],
+    }),
+    ["IFCCOLUMN"],
+  );
+  assert.equal(
+    candidateClassesForRule({
+      matchType: "all",
+      conditions: [{ property: "Type Name", operator: "contains", value: "COL-" }],
+    }),
+    null,
+  );
+  assert.equal(
+    candidateClassesForRule({
+      matchType: "all",
+      conditions: [{ property: "Ifc Class", operator: "contains", value: "WALL" }],
+    }),
+    null,
   );
 });
 

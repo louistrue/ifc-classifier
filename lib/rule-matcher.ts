@@ -11,6 +11,47 @@ export interface RuleElementLike {
   type: string;
 }
 
+export interface RuleCandidateInput {
+  conditions: RuleConditionLike[];
+  matchType?: "all" | "any";
+}
+
+/**
+ * Returns the upper-cased IFC class names a rule can possibly match, or `null`
+ * when the rule must be evaluated against all objects of the model.
+ */
+export function candidateClassesForRule(
+  rule: RuleCandidateInput,
+): string[] | null {
+  if (rule.conditions.length === 0) return null;
+
+  const matchType = rule.matchType ?? "all";
+  const classes = new Set<string>();
+
+  if (matchType === "any") {
+    for (const condition of rule.conditions) {
+      if (
+        condition.property !== "Ifc Class" ||
+        condition.operator !== "equals"
+      ) {
+        return null;
+      }
+      classes.add(String(condition.value).toUpperCase());
+    }
+    return Array.from(classes);
+  }
+
+  for (const condition of rule.conditions) {
+    if (
+      condition.property === "Ifc Class" &&
+      condition.operator === "equals"
+    ) {
+      classes.add(String(condition.value).toUpperCase());
+    }
+  }
+  return classes.size > 0 ? Array.from(classes) : null;
+}
+
 const MATERIAL_GROUPS = [
   "material",
   "layerset",

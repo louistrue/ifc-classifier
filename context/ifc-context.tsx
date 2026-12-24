@@ -13,7 +13,10 @@ import React, {
 import { ElementSet } from "@/lib/element-set";
 import { mapInGroups } from "@/lib/map-in-groups";
 import { parseRulesFromJson } from "@/lib/rule-json";
-import { matchesRuleConditions } from "@/lib/rule-matcher";
+import {
+  candidateClassesForRule,
+  matchesRuleConditions,
+} from "@/lib/rule-matcher";
 import type { ModelElement } from "@/services/ifc-parser";
 import type { IfcParser } from "@/services/ifc-parser-client";
 import type { ParsedElementProperties } from "@/services/ifc-properties";
@@ -568,13 +571,12 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         }
         classified[rule.classificationCode] ??= new ElementSet();
 
-        const ifcClassConditions = rule.conditions.filter(c => c.property === "Ifc Class");
+        const candidateClasses = candidateClassesForRule(rule);
 
-        if (ifcClassConditions.length === 0) {
+        if (candidateClasses === null) {
           rulesWithoutTypeFilter.push(rule);
         } else {
-          for (const condition of ifcClassConditions) {
-            const targetType = String(condition.value).toUpperCase();
+          for (const targetType of candidateClasses) {
             if (!rulesByType.has(targetType)) {
               rulesByType.set(targetType, []);
             }
@@ -633,20 +635,11 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         await yieldToMainThread();
 
         for (const rule of rules) {
-          // The class alone does not need the properties of the element
-          const hasOnlyIfcClassConditions = rule.conditions.every((c) => c.property === "Ifc Class");
+          // matchesRule skips property loading when conditions only check Ifc Class
           await addMatches(
             rule,
             candidateElements,
-            hasOnlyIfcClassConditions
-              ? async ({ type }) =>
-                rule.conditions.every(({ operator, value }) => {
-                  const elementType = type.toUpperCase();
-                  const ruleType = String(value).toUpperCase();
-                  if (operator === "equals") return elementType === ruleType;
-                  return operator === "contains" && elementType.includes(ruleType);
-                })
-              : (element) => matchesRule(rule, element),
+            (element) => matchesRule(rule, element),
             (processedElements) =>
               bufferedConsole.current.updateProgress(
                 `Processing ${targetType.replace('IFC', 'Ifc')} (${processedElements}/${candidateElements.length})...`,
@@ -679,24 +672,29 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
       await yieldToMainThread();
 
-      const classes = new Set(
-        activeRules.flatMap((rule) =>
-          rule.conditions
-            .filter((c) => c.property === "Ifc Class")
-            .map((c) => String(c.value).toUpperCase()),
-        ),
-      );
+      const classes = new Set<string>();
+      let needsAllObjects = false;
+      for (const rule of activeRules) {
+        const candidateClasses = candidateClassesForRule(rule);
+        if (candidateClasses === null) {
+          needsAllObjects = true;
+        } else {
+          for (const cls of candidateClasses) classes.add(cls);
+        }
+      }
       const elementsByType = new Map<string, ModelElement[]>();
       let modelObjects: ModelElement[] = [];
       try {
-        for (const element of await parser.elementsOfClasses(model.modelID, Array.from(classes))) {
-          const type = element.type.toUpperCase();
-          const elements = elementsByType.get(type);
-          if (elements) elements.push(element);
-          else elementsByType.set(type, [element]);
+        if (classes.size > 0) {
+          for (const element of await parser.elementsOfClasses(model.modelID, Array.from(classes))) {
+            const type = element.type.toUpperCase();
+            const elements = elementsByType.get(type);
+            if (elements) elements.push(element);
+            else elementsByType.set(type, [element]);
+          }
         }
-        // Rules without a class are checked against every object of the model
-        if (activeRules.some((rule) => !rule.conditions.some((c) => c.property === "Ifc Class"))) {
+        // Rules that cannot be narrowed to specific classes are checked against every object
+        if (needsAllObjects) {
           modelObjects = await parser.objects(model.modelID);
         }
       } catch (error) {
@@ -810,6 +808,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         rules.map((r) => ({
           id: r.id,
           active: r.active,
+          matchType: r.matchType,
           conditions: r.conditions,
           classificationCode: r.classificationCode,
         })),
