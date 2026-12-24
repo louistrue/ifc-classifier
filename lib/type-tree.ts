@@ -171,8 +171,6 @@ export function visibleTypeRows(
       continue;
     }
 
-    if (classIndex.size === 0) continue;
-
     let modelTotalCount = 0;
     for (const classData of classIndex.values()) {
       modelTotalCount += classData.totalCount;

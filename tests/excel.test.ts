@@ -127,3 +127,26 @@ test("Excel rejects unrelated workbooks, classification exports, empty rule shee
     "INVALID_RULE",
   );
 });
+
+test("Excel conditions are found by their headers, wherever the columns are", async () => {
+  const conditions = [
+    { property: "Ifc Class", operator: "equals", value: "IfcColumn" },
+    { property: "Type Name", operator: "contains", value: "COL-" },
+  ];
+  const [rule] = await parseRulesFromExcel(
+    workbookFile([
+      ["id", "name", "classificationCode", "property1", "operator1", "value1", "active", "Property 2", "Operator 2", "Value 2"],
+      ["r1", "Columns", "C04", "Ifc Class", "equals", "IfcColumn", 1, "Type Name", "contains", "COL-"],
+    ]),
+  );
+  assert.deepEqual(rule.conditions, conditions);
+
+  // A deleted operator column must not turn the rule into a broader one
+  await expectExcelError(
+    workbookFile([
+      ["id", "name", "classificationCode", "active", "property1", "operator1", "value1", "property2", "value2"],
+      ["r1", "Columns", "C04", 1, "Ifc Class", "equals", "IfcColumn", "Type Name", "COL-"],
+    ]),
+    "INVALID_RULE",
+  );
+});

@@ -799,7 +799,6 @@ interface TypesTreePanelProps {
   setSelectedNodeKeyForScroll: (key: string | null) => void;
   isUserBrowsingTree: boolean;
   isNewSelection: (current: SelectedElementInfo | null, previous: SelectedElementInfo | null) => boolean;
-  lastSelectedElement: SelectedElementInfo | null;
   setLastSelectedElement: (element: SelectedElementInfo | null) => void;
   t: TFunction;
   lang: string;
@@ -822,7 +821,6 @@ function TypesTreePanel({
   setSelectedNodeKeyForScroll,
   isUserBrowsingTree,
   isNewSelection,
-  lastSelectedElement,
   setLastSelectedElement,
   t,
   lang,
@@ -1047,25 +1045,24 @@ function TypesTreePanel({
     }
   }, [classIndexes, expandNodeKeys]);
 
-  // Handle selection changes - expand path to selected element in types view
+  // Reveal a selection once, as soon as the types of its model are known. Doing it
+  // again on every toggle would reopen what the user just collapsed.
+  const revealedElementRef = useRef<SelectedElementInfo | null>(null);
   useEffect(() => {
-    const isActuallyNewSelection = isNewSelection(selectedElement, lastSelectedElement);
     setLastSelectedElement(selectedElement);
-
-    if (selectedElement && selectedElement.modelID !== null) {
-      const targetModelID = selectedElement.modelID;
-      const targetExpressID = selectedElement.expressID;
-
-      expandPathToInstance(targetModelID, targetExpressID);
-
-      const instanceKey = findPathToInstanceInTypes(targetModelID, targetExpressID);
-      if (instanceKey && isActuallyNewSelection && !isUserBrowsingTree) {
-        setSelectedNodeKeyForScroll(instanceKey);
-      }
-    } else {
+    if (!selectedElement) {
+      revealedElementRef.current = null;
       setSelectedNodeKeyForScroll(null);
+      return;
     }
-  }, [selectedElement, expandPathToInstance, findPathToInstanceInTypes, setSelectedNodeKeyForScroll, isNewSelection, lastSelectedElement, setLastSelectedElement, isUserBrowsingTree]);
+    const { modelID, expressID } = selectedElement;
+    if (!isNewSelection(selectedElement, revealedElementRef.current) || !classIndexes.has(modelID)) return;
+    revealedElementRef.current = selectedElement;
+
+    expandPathToInstance(modelID, expressID);
+    const instanceKey = findPathToInstanceInTypes(modelID, expressID);
+    if (instanceKey && !isUserBrowsingTree) setSelectedNodeKeyForScroll(instanceKey);
+  }, [selectedElement, classIndexes, expandPathToInstance, findPathToInstanceInTypes, setSelectedNodeKeyForScroll, isNewSelection, setLastSelectedElement, isUserBrowsingTree]);
 
   if (loadedModels.length === 0) {
     return (
@@ -1119,6 +1116,12 @@ function TypesTreePanel({
           </TooltipProvider>
         </div>
       </div>
+
+      {rows.every((row) => row.kind === "model") && (
+        <p className="p-3 text-sm text-foreground/60 shrink-0">
+          {t(searchQuery.trim() ? "modelViewer.types.noMatches" : "modelViewer.types.noTypedClasses")}
+        </p>
+      )}
 
       <TypesTreeList
         rows={rows}
@@ -1574,7 +1577,6 @@ export function SpatialTreePanel() {
           setSelectedNodeKeyForScroll={setSelectedNodeKeyForScroll}
           isUserBrowsingTree={isUserBrowsingTree}
           isNewSelection={isNewSelection}
-          lastSelectedElement={lastSelectedElement}
           setLastSelectedElement={setLastSelectedElement}
           t={t}
           lang={lang}

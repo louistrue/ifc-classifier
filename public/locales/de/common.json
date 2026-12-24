@@ -193,6 +193,8 @@
       "types": "Typen"
     },
     "types": {
+      "noMatches": "Keine Klasse und kein Typ entspricht Ihrer Suche.",
+      "noTypedClasses": "In diesem Modell hat kein Element einen Typ. Schalten Sie Power-User ein, um alle Klassen zu sehen.",
       "noTypeGroup": "(Kein Typ)",
       "powerUser": "Power-User",
       "powerUserOn": "Zeigt alle IFC-Klassen einschließlich derer ohne Typdefinitionen an",

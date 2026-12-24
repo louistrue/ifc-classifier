@@ -193,6 +193,8 @@
       "types": "Types"
     },
     "types": {
+      "noMatches": "No class or type matches your search.",
+      "noTypedClasses": "No element in this model has a type. Turn on Power User to see all classes.",
       "noTypeGroup": "(No Type)",
       "powerUser": "Power User",
       "powerUserOn": "Showing all IFC classes including those without type definitions",

@@ -193,6 +193,8 @@
             "types": "Types"
         },
         "types": {
+            "noMatches": "Aucune classe et aucun type ne correspond à votre recherche.",
+            "noTypedClasses": "Aucun élément de ce modèle n'a de type. Activez Utilisateur Avancé pour voir toutes les classes.",
             "noTypeGroup": "(Aucun Type)",
             "powerUser": "Utilisateur Avancé",
             "powerUserOn": "Affichage de toutes les classes IFC y compris celles sans définitions de type",

@@ -209,3 +209,8 @@ test("uncachedInstanceIdsInRange requests only visible rows plus overscan and sk
   assert.equal(requested.includes(1), false);
   assert.equal(requested.includes(30_000), false);
 });
+
+test("a model without matching classes keeps its row", () => {
+  const rows = visibleTypeRows([{ id: "a", name: "a.ifc", modelID: 0, classIndex: new Map() }], new Set());
+  assert.deepEqual(rows.map(({ kind, key }) => [kind, key]), [["model", "model-types-0"]]);
+});

@@ -15,6 +15,26 @@ function isEmptyRow(row: unknown[] | undefined): boolean {
 }
 
 /**
+ * The columns "property1 | operator1 | value1 | property2 | ..." by their headers,
+ * so that a moved or inserted column cannot shift or drop a condition.
+ */
+function findConditionColumns(header: string[]) {
+  const names = header.map((name) => name.toLowerCase().replace(/[\s_-]/g, ""));
+  const numbers = new Set(
+    names.flatMap((name) => name.match(/^(?:property|operator|value)(\d+)$/)?.[1] ?? []),
+  );
+  return Array.from(numbers, (number) => {
+    const [property, operator, value] = ["property", "operator", "value"].map((part) =>
+      names.indexOf(part + number),
+    );
+    if (property === -1 || operator === -1 || value === -1) {
+      throw new RuleImportError("INVALID_RULE", `Condition ${number} needs a property, an operator and a value column`);
+    }
+    return { property, operator, value };
+  });
+}
+
+/**
  * Parse and validate an Excel file into Rule objects.
  *
  * Expected format (header row in first sheet):
@@ -51,15 +71,7 @@ export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
   const idIdx = idx("id");
   const descriptionIdx = idx("description");
   const matchTypeIdx = idx("matchType");
-  const conditionStart =
-    Math.max(
-      idIdx,
-      nameIdx,
-      descriptionIdx,
-      classificationCodeIdx,
-      activeIdx,
-      matchTypeIdx,
-    ) + 1;
+  const conditionColumns = findConditionColumns(header);
 
   const rawRules: unknown[] = [];
   for (let i = 1; i < rows.length; i++) {
@@ -97,10 +109,10 @@ export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
         : "all";
 
     const conditions: Array<{ property: unknown; operator: unknown; value: unknown }> = [];
-    for (let col = conditionStart; col < header.length; col += 3) {
-      const property = row[col];
-      const operator = row[col + 1];
-      const value = row[col + 2];
+    for (const columns of conditionColumns) {
+      const property = row[columns.property];
+      const operator = row[columns.operator];
+      const value = row[columns.value];
       if (isEmptyCell(property) && isEmptyCell(operator) && isEmptyCell(value)) {
         continue;
       }
