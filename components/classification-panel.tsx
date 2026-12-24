@@ -878,7 +878,7 @@ export function ClassificationPanel() {
         >
           <Tooltip>
             <TooltipTrigger asChild>
-              <span title={countTooltip}>{counts.total}</span>
+              <span>{counts.total}</span>
             </TooltipTrigger>
             <TooltipContent side="left">
               <p>{countTooltip}</p>

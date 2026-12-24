@@ -1411,6 +1411,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
             lookup = await parser.occurrenceLookup(modelID);
             if (!removedModelIDs.current.has(modelID)) {
               occurrenceLookupsRef.current.set(modelID, lookup);
+              setOccurrenceLookups(new Map(occurrenceLookupsRef.current));
             }
           } catch (e) {
             if (isModelClosedError(e)) return null;

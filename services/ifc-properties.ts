@@ -561,9 +561,9 @@ export async function getAllElementProperties(
     // Get material properties
     try {
         const relatedTypes = relatedIds(ifcApi, modelID, "types", expressID);
-        const materialIds = relatedTypes.length > 0
-            ? relatedTypes.flatMap((type) => relatedIds(ifcApi, modelID, "materials", type))
-            : relatedIds(ifcApi, modelID, "materials", expressID);
+        // A type object shows its own materials, an occurrence those of its type
+        const owners = "HasPropertySets" in element ? [expressID] : relatedTypes;
+        const materialIds = owners.flatMap((owner) => relatedIds(ifcApi, modelID, "materials", owner));
         const materials = materialIds.map((id) => ifcApi.GetLine(modelID, id, true));
 
 
