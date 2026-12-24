@@ -1,7 +1,66 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { classify, entities, fetched, ifcFile, runtimes, validate, WALL_1, WALL_2 } from "./export-harness";
-import { exportIfcWithClassificationsService as exportIfc } from "../services/ifc-export-service";
+import { exportIfcWithClassificationsService as exportIfc, IfcExportError } from "../services/ifc-export-service";
+
+const WALL_TYPE = 20;
+const MAT_CONCRETE = 30;
+const MAT_STEEL = 31;
+const MAT_GLASS = 32;
+const LAYER_SET = 42;
+const POINT = 8;
+
+function richModel(schema: string): ArrayBuffer {
+  const is2x3 = /^ifc2x3/i.test(schema);
+  const mat = (id: number, name: string, desc: string, cat: string) =>
+    is2x3 ? `#${id}=IFCMATERIAL('${name}');` : `#${id}=IFCMATERIAL('${name}',${desc},${cat});`;
+  const lines = [
+    `#${WALL_TYPE}=IFCWALLTYPE('3YvctVUKr0kugbFTf53O01',#5,'WallType A',$,$,$,$,$,$,.STANDARD.);`,
+    `#21=IFCRELDEFINESBYTYPE('3YvctVUKr0kugbFTf53O02',#5,$,$,(#${WALL_1},#${WALL_2}),#${WALL_TYPE});`,
+    mat(MAT_CONCRETE, "Concrete", "'C30/37'", "'concrete'"),
+    mat(MAT_STEEL, "Steel", "$", "'steel'"),
+    mat(MAT_GLASS, "Glass", "$", "'glass'"),
+    `#40=IFCMATERIALLIST((#${MAT_CONCRETE},#${MAT_STEEL}));`,
+    is2x3
+      ? `#41=IFCMATERIALLAYER(#${MAT_CONCRETE},0.2,$);`
+      : `#41=IFCMATERIALLAYER(#${MAT_CONCRETE},0.2,$,'Core',$,$,$);`,
+    is2x3
+      ? `#${LAYER_SET}=IFCMATERIALLAYERSET((#41),'Wall Layers');`
+      : `#${LAYER_SET}=IFCMATERIALLAYERSET((#41),'Wall Layers',$);`,
+    is2x3
+      ? `#43=IFCMATERIALLAYERSETUSAGE(#${LAYER_SET},.AXIS2.,.POSITIVE.,0.);`
+      : `#43=IFCMATERIALLAYERSETUSAGE(#${LAYER_SET},.AXIS2.,.POSITIVE.,0.,$);`,
+    `#44=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O03',#5,$,$,(#${WALL_TYPE}),#${LAYER_SET});`,
+    `#45=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O04',#5,$,$,(#${WALL_1}),#43);`,
+    `#46=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O05',#5,$,$,(#${WALL_2}),#40);`,
+  ];
+  if (!is2x3) {
+    lines.push(
+      `#14=IFCWALL('3YvctVUKr0kugbFTf53O06',#5,'Wand 3',$,$,$,$,$,$);`,
+      `#15=IFCWALL('3YvctVUKr0kugbFTf53O07',#5,'Wand 4',$,$,$,$,$,$);`,
+      `#50=IFCMATERIALCONSTITUENT('Glazing',$,#${MAT_GLASS},$,$);`,
+      `#51=IFCMATERIALCONSTITUENTSET('Window Composite',$,(#50));`,
+      `#52=IFCCARTESIANPOINT((0.,0.));`,
+      `#53=IFCAXIS2PLACEMENT2D(#52,$);`,
+      `#54=IFCRECTANGLEPROFILEDEF(.AREA.,$,#53,0.2,0.3);`,
+      `#55=IFCMATERIALPROFILE('Section',$,#${MAT_STEEL},#54,$,$);`,
+      `#56=IFCMATERIALPROFILESET('Beam Profile',$,(#55),$);`,
+      `#57=IFCMATERIALPROFILESETUSAGE(#56,$,$);`,
+      `#58=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O08',#5,$,$,(#14),#51);`,
+      `#59=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O09',#5,$,$,(#15),#57);`,
+    );
+  }
+  return ifcFile(schema, { extra: lines.join("\n") });
+}
+
+function refIdOf(ifc: Uint8Array, code: string): string {
+  const line = new TextDecoder()
+    .decode(ifc)
+    .split(/\r?\n/)
+    .find((l) => /^#\d+=IFCCLASSIFICATIONREFERENCE\(/.test(l) && l.includes(`'${code}'`));
+  assert.ok(line, `classification reference ${code} not found`);
+  return line.match(/^#(\d+)=/)![1];
+}
 
 const CUSTOM = { name: "MyClassification" };
 const FULL = {
@@ -76,6 +135,137 @@ for (const schema of ["IFC2X3", "IFC4", "IFC4X3_ADD2"]) {
     const first = await exportIfc(ifcFile(schema), data, { name: "S", source: "x", edition: "1" });
     const second = await exportIfc(first.buffer, data, { name: "S", source: "x", edition: "2" });
     assert.equal(entities(second, "IFCCLASSIFICATION").length, 2);
+  });
+
+  test(`${schema}: type objects use IfcRelAssociatesClassification and re-export adds nothing`, async () => {
+    const data = classify("Ss_25_10", "Wall systems", WALL_TYPE);
+    const first = await exportIfc(richModel(schema), data, FULL);
+    const refId = refIdOf(first, "Ss_25_10");
+    assert.equal(entities(first, "IFCRELASSOCIATESCLASSIFICATION").length, 1);
+    assert.match(entities(first, "IFCRELASSOCIATESCLASSIFICATION")[0], new RegExp(`\\(#${WALL_TYPE}\\),#${refId}\\)`));
+    assert.deepEqual(await validate(first), []);
+
+    const second = await exportIfc(first.buffer, data, FULL);
+    for (const type of ["IFCCLASSIFICATION", "IFCCLASSIFICATIONREFERENCE", "IFCRELASSOCIATESCLASSIFICATION"]) {
+      assert.deepEqual(entities(second, type), entities(first, type), type);
+    }
+    assert.deepEqual(await validate(second), []);
+  });
+
+  test(`${schema}: materials use the schema-valid relation, preserve material sets, and re-export adds nothing`, async () => {
+    const data = classify("Pr_20_31", "Concrete and steel", MAT_CONCRETE, MAT_STEEL);
+    const first = await exportIfc(richModel(schema), data, FULL);
+    const refId = refIdOf(first, "Pr_20_31");
+    assert.equal(entities(first, "IFCRELASSOCIATESCLASSIFICATION").length, 0);
+
+    if (is2x3) {
+      assert.equal(entities(first, "IFCEXTERNALREFERENCERELATIONSHIP").length, 0);
+      assert.deepEqual(entities(first, "IFCMATERIALCLASSIFICATIONRELATIONSHIP"), [
+        `IFCMATERIALCLASSIFICATIONRELATIONSHIP((#${refId}),#${MAT_CONCRETE});`,
+        `IFCMATERIALCLASSIFICATIONRELATIONSHIP((#${refId}),#${MAT_STEEL});`,
+      ]);
+    } else {
+      assert.equal(entities(first, "IFCMATERIALCLASSIFICATIONRELATIONSHIP").length, 0);
+      assert.deepEqual(entities(first, "IFCEXTERNALREFERENCERELATIONSHIP"), [
+        `IFCEXTERNALREFERENCERELATIONSHIP($,$,#${refId},(#${MAT_CONCRETE},#${MAT_STEEL}));`,
+      ]);
+    }
+
+    // Existing material structures survive the round-trip intact.
+    assert.equal(entities(first, "IFCMATERIALLIST").length, 1);
+    assert.equal(entities(first, "IFCMATERIALLAYERSET").length, 1);
+    assert.equal(entities(first, "IFCMATERIALLAYERSETUSAGE").length, 1);
+    if (!is2x3) {
+      assert.equal(entities(first, "IFCMATERIALCONSTITUENTSET").length, 1);
+      assert.equal(entities(first, "IFCMATERIALPROFILESET").length, 1);
+      assert.equal(entities(first, "IFCMATERIALPROFILESETUSAGE").length, 1);
+    }
+    assert.deepEqual(await validate(first), []);
+
+    const second = await exportIfc(first.buffer, data, FULL);
+    for (const type of [
+      "IFCCLASSIFICATION",
+      "IFCCLASSIFICATIONREFERENCE",
+      "IFCEXTERNALREFERENCERELATIONSHIP",
+      "IFCMATERIALCLASSIFICATIONRELATIONSHIP",
+    ]) {
+      assert.deepEqual(entities(second, type), entities(first, type), type);
+    }
+
+    // Adding a second code to an already-classified material stays schema-valid
+    // (IFC2X3 reuses the single SET [0:1] relation per material).
+    const both = { ...data, ...classify("Pr_20_85", "Structural", MAT_CONCRETE) };
+    const third = await exportIfc(second.buffer, both, FULL);
+    const ref1 = refIdOf(third, "Pr_20_31");
+    const ref2 = refIdOf(third, "Pr_20_85");
+    if (is2x3) {
+      const rels = entities(third, "IFCMATERIALCLASSIFICATIONRELATIONSHIP");
+      assert.equal(rels.length, 2);
+      assert.ok(rels.includes(`IFCMATERIALCLASSIFICATIONRELATIONSHIP((#${ref1},#${ref2}),#${MAT_CONCRETE});`));
+    } else {
+      assert.equal(entities(third, "IFCEXTERNALREFERENCERELATIONSHIP").length, 2);
+    }
+    assert.deepEqual(await validate(third), []);
+
+    // Re-exporting both codes adds nothing.
+    const fourth = await exportIfc(third.buffer, both, FULL);
+    for (const type of [
+      "IFCCLASSIFICATIONREFERENCE",
+      "IFCEXTERNALREFERENCERELATIONSHIP",
+      "IFCMATERIALCLASSIFICATIONRELATIONSHIP",
+    ]) {
+      assert.deepEqual(entities(fourth, type), entities(third, type), type);
+    }
+  });
+
+  test(`${schema}: one code can cover occurrence, type, and material with one shared reference`, async () => {
+    const mixed = classify("MIX_1", "Mixed", WALL_1, WALL_TYPE, MAT_CONCRETE);
+    const first = await exportIfc(richModel(schema), mixed, FULL);
+    assert.equal(entities(first, "IFCCLASSIFICATIONREFERENCE").length, 1);
+    const refId = refIdOf(first, "MIX_1");
+    assert.match(
+      entities(first, "IFCRELASSOCIATESCLASSIFICATION")[0],
+      new RegExp(`\\(#${WALL_1},#${WALL_TYPE}\\),#${refId}\\)`)
+    );
+    if (is2x3) {
+      assert.deepEqual(entities(first, "IFCMATERIALCLASSIFICATIONRELATIONSHIP"), [
+        `IFCMATERIALCLASSIFICATIONRELATIONSHIP((#${refId}),#${MAT_CONCRETE});`,
+      ]);
+    } else {
+      assert.deepEqual(entities(first, "IFCEXTERNALREFERENCERELATIONSHIP"), [
+        `IFCEXTERNALREFERENCERELATIONSHIP($,$,#${refId},(#${MAT_CONCRETE}));`,
+      ]);
+    }
+    assert.deepEqual(await validate(first), []);
+
+    // Re-exporting the same mixed code adds nothing.
+    const second = await exportIfc(first.buffer, mixed, FULL);
+    for (const type of [
+      "IFCCLASSIFICATIONREFERENCE",
+      "IFCRELASSOCIATESCLASSIFICATION",
+      "IFCEXTERNALREFERENCERELATIONSHIP",
+      "IFCMATERIALCLASSIFICATIONRELATIONSHIP",
+    ]) {
+      assert.deepEqual(entities(second, type), entities(first, type), type);
+    }
+
+    // Reusing an existing reference when later adding a type and material.
+    const occOnly = await exportIfc(richModel(schema), classify("MIX_1", "Mixed", WALL_1), FULL);
+    const extended = await exportIfc(occOnly.buffer, mixed, FULL);
+    assert.equal(entities(extended, "IFCCLASSIFICATIONREFERENCE").length, 1);
+    assert.deepEqual(await validate(extended), []);
+  });
+
+  test(`${schema}: non-classifiable entities are skipped and fail with NO_ELEMENTS when nothing remains`, async () => {
+    const partial = await exportIfc(richModel(schema), classify("A", "a", POINT, LAYER_SET, MAT_CONCRETE), CUSTOM);
+    assert.equal(entities(partial, "IFCCLASSIFICATIONREFERENCE").length, 1);
+    assert.equal(entities(partial, "IFCRELASSOCIATESCLASSIFICATION").length, 0);
+    assert.deepEqual(await validate(partial), []);
+
+    await assert.rejects(
+      exportIfc(richModel(schema), classify("A", "a", POINT, LAYER_SET), CUSTOM),
+      (err: unknown) => err instanceof IfcExportError && err.code === "NO_ELEMENTS"
+    );
   });
 }
 

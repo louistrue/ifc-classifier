@@ -119,6 +119,23 @@ def get_or_create_classification(model, metadata):
 
 
 def is_classified_with(element, class_ref):
+    if element.is_a("IfcMaterial"):
+        # IFC4+ attaches classifications to resources via IfcExternalReferenceRelationship,
+        # IFC2X3 via IfcMaterialClassificationRelationship (inverse ClassifiedAs).
+        ext_rels = (
+            getattr(element, "HasExternalReferences", None)
+            or getattr(element, "HasExternalReference", None)
+            or ()
+        )
+        if any(
+            rel.is_a("IfcExternalReferenceRelationship") and rel.RelatingReference == class_ref
+            for rel in ext_rels
+        ):
+            return True
+        return any(
+            class_ref in (rel.MaterialClassifications or ())
+            for rel in getattr(element, "ClassifiedAs", None) or ()
+        )
     return any(
         rel.is_a("IfcRelAssociatesClassification") and rel.RelatingClassification == class_ref
         for rel in getattr(element, "HasAssociations", None) or ()
@@ -156,19 +173,27 @@ def add_classifications(model, metadata, classifications):
     # Resolve the elements first so nothing is written for a no-op export.
     resolved = {}
     for code, data in classifications.items():
-        elements = []
+        definitions = []
+        materials = []
         for express_id in dict.fromkeys(int(e["expressID"]) for e in data.get("elements") or ()):
             try:
-                elements.append(model.by_id(express_id))
+                entity = model.by_id(express_id)
             except RuntimeError:
                 print(f"Warning: element #{express_id} not found in the IFC file")
-        if elements:
-            resolved[str(code)] = (data.get("name") or str(code), elements)
+                continue
+            if entity.is_a("IfcObjectDefinition"):
+                definitions.append(entity)
+            elif entity.is_a("IfcMaterial"):
+                materials.append(entity)
+            else:
+                print(f"Warning: element #{express_id} ({entity.is_a()}) cannot be classified")
+        if definitions or materials:
+            resolved[str(code)] = (data.get("name") or str(code), definitions, materials)
     if not resolved:
         raise ExportError("NO_ELEMENTS")
 
     system = get_or_create_classification(model, metadata)
-    owner_history = get_or_create_owner_history(model)
+    owner_history = None
     code_attr = "ItemReference" if model.schema == "IFC2X3" else "Identification"
     references = {
         getattr(ref, code_attr): ref
@@ -176,22 +201,50 @@ def add_classifications(model, metadata, classifications):
         if ref.ReferencedSource == system
     }
 
-    for code, (name, elements) in resolved.items():
-        class_ref = references.get(code) or model.create_entity(
-            "IfcClassificationReference",
-            **{code_attr: code},
-            Name=name,
-            ReferencedSource=system,
-        )
-        new_elements = [e for e in elements if not is_classified_with(e, class_ref)]
-        if new_elements:
+    for code, (name, definitions, materials) in resolved.items():
+        class_ref = references.get(code)
+        if class_ref is None:
+            class_ref = model.create_entity(
+                "IfcClassificationReference",
+                **{code_attr: code},
+                Name=name,
+                ReferencedSource=system,
+            )
+            references[code] = class_ref
+
+        new_definitions = [e for e in definitions if not is_classified_with(e, class_ref)]
+        if new_definitions:
+            if owner_history is None:
+                owner_history = get_or_create_owner_history(model)
             model.create_entity(
                 "IfcRelAssociatesClassification",
                 GlobalId=ifcopenshell.guid.new(),
                 OwnerHistory=owner_history,
-                RelatedObjects=new_elements,
+                RelatedObjects=new_definitions,
                 RelatingClassification=class_ref,
             )
+
+        new_materials = [m for m in materials if not is_classified_with(m, class_ref)]
+        if new_materials:
+            if model.schema == "IFC2X3":
+                for material in new_materials:
+                    existing = getattr(material, "ClassifiedAs", None) or ()
+                    if existing:
+                        # IfcMaterial.ClassifiedAs is SET [0:1] in IFC2X3, so append to the existing relation.
+                        rel = existing[0]
+                        rel.MaterialClassifications = [*(rel.MaterialClassifications or ()), class_ref]
+                    else:
+                        model.create_entity(
+                            "IfcMaterialClassificationRelationship",
+                            MaterialClassifications=[class_ref],
+                            ClassifiedMaterial=material,
+                        )
+            else:
+                model.create_entity(
+                    "IfcExternalReferenceRelationship",
+                    RelatingReference=class_ref,
+                    RelatedResourceObjects=new_materials,
+                )
 
 
 def export_ifc(input_path, output_path, declared_schema, parse_schema, payload_json):
