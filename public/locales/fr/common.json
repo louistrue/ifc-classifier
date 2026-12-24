@@ -299,6 +299,7 @@
         "importErrors": {
             "INVALID_JSON": "Le fichier sélectionné n'est pas un JSON valide. Les règles existantes ont été conservées.",
             "NOT_ARRAY": "Le fichier de règles doit contenir un tableau JSON de règles. Les règles existantes ont été conservées.",
+            "EMPTY_RULES": "Le fichier ne contient aucune règle. Les règles existantes ont été conservées.",
             "INVALID_RULE": "Le fichier ne correspond pas au format de règles attendu. Les règles existantes ont été conservées.",
             "READ_FAILED": "Impossible de lire le fichier sélectionné. Les règles existantes ont été conservées.",
             "EXCEL_FAILED": "Impossible d'importer le fichier Excel de règles. Les règles existantes ont été conservées."

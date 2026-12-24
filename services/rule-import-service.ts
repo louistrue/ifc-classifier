@@ -1,57 +1,117 @@
 import * as XLSX from "xlsx";
-import { Rule, RuleCondition } from "@/context/ifc-context";
+import type { Rule } from "@/context/ifc-context";
+import { RuleImportError, validateImportedRules } from "../lib/rule-json";
+
+function isEmptyCell(value: unknown): boolean {
+  return (
+    value === undefined ||
+    value === null ||
+    (typeof value === "string" && value.trim() === "")
+  );
+}
+
+function isEmptyRow(row: unknown[] | undefined): boolean {
+  return !row || row.length === 0 || row.every(isEmptyCell);
+}
 
 /**
- * Parse an Excel file into Rule objects.
+ * Parse and validate an Excel file into Rule objects.
  *
  * Expected format (header row in first sheet):
- * id | name | description | classificationCode | active | property1 | operator1 | value1 | property2 | operator2 | value2 | ...
+ * id | name | description | classificationCode | active | [matchType] | property1 | operator1 | value1 | ...
  *
- * Each rule can contain multiple conditions. Additional sets of
- * property/operator/value columns will be read until no more columns exist.
+ * Older exports omit the matchType column. Uses the same validator as JSON import.
  */
 export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
   const buffer = await file.arrayBuffer();
   const workbook = XLSX.read(buffer, { type: "array" });
-  const sheet = workbook.Sheets[workbook.SheetNames[0]];
-  const rows: any[][] = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-  if (rows.length < 2) return [];
+  const sheetName = workbook.SheetNames[0];
+  if (!sheetName) {
+    throw new RuleImportError("EMPTY_RULES", "The workbook has no sheets");
+  }
+  const sheet = workbook.Sheets[sheetName];
+  const rows: unknown[][] = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+  if (rows.length === 0) {
+    throw new RuleImportError("EMPTY_RULES", "The sheet is empty");
+  }
 
-  const header: string[] = rows[0].map((h) => String(h).trim());
+  const header: string[] = (rows[0] ?? []).map((h) => String(h ?? "").trim());
   const idx = (name: string) => header.indexOf(name);
 
-  const rules: Rule[] = [];
+  const nameIdx = idx("name");
+  const classificationCodeIdx = idx("classificationCode");
+  const activeIdx = idx("active");
+  if (nameIdx === -1 || classificationCodeIdx === -1 || activeIdx === -1) {
+    throw new RuleImportError(
+      "INVALID_RULE",
+      "Excel rules sheet must include name, classificationCode, and active columns",
+    );
+  }
+
+  const idIdx = idx("id");
+  const descriptionIdx = idx("description");
+  const matchTypeIdx = idx("matchType");
+  const conditionStart =
+    Math.max(
+      idIdx,
+      nameIdx,
+      descriptionIdx,
+      classificationCodeIdx,
+      activeIdx,
+      matchTypeIdx,
+    ) + 1;
+
+  const rawRules: unknown[] = [];
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
-    if (!row || row.length === 0) continue;
+    if (isEmptyRow(row)) continue;
 
-    const id = String(row[idx("id")] ?? `rule-${Date.now()}-${i}`);
-    const name = String(row[idx("name")] ?? "");
-    if (!name) continue; // skip empty rows
-    const description = String(row[idx("description")] ?? "");
-    const classificationCode = String(row[idx("classificationCode")] ?? "");
-    const activeRaw = row[idx("active")];
-    const active = String(activeRaw).toLowerCase() !== "false" && activeRaw !== 0;
+    const rawId = idIdx !== -1 ? row[idIdx] : undefined;
+    const id = !isEmptyCell(rawId)
+      ? String(rawId)
+      : `rule-${Date.now()}-${i}`;
 
-    const matchTypeIdx = idx("matchType");
-    const matchType = matchTypeIdx !== -1 ? String(row[matchTypeIdx] || "all").toLowerCase() as "all" | "any" : "all";
+    const rawName = row[nameIdx];
+    const name = rawName !== undefined && rawName !== null ? String(rawName) : "";
 
-    const start = (matchTypeIdx !== -1 ? matchTypeIdx : idx("active")) + 1;
-    const conditions: RuleCondition[] = [];
-    for (let col = start; col < header.length; col += 3) {
+    const rawDescription = descriptionIdx !== -1 ? row[descriptionIdx] : undefined;
+    const description =
+      rawDescription !== undefined && rawDescription !== null
+        ? String(rawDescription)
+        : "";
+
+    const rawClassificationCode = row[classificationCodeIdx];
+    const classificationCode =
+      rawClassificationCode !== undefined && rawClassificationCode !== null
+        ? String(rawClassificationCode)
+        : "";
+
+    const activeRaw = row[activeIdx];
+    const activeText = String(activeRaw ?? "").trim().toLowerCase();
+    const active = activeText !== "false" && activeRaw !== 0 && activeText !== "0";
+
+    const rawMatchType = matchTypeIdx !== -1 ? row[matchTypeIdx] : undefined;
+    const matchType =
+      matchTypeIdx !== -1 && !isEmptyCell(rawMatchType)
+        ? String(rawMatchType).trim().toLowerCase()
+        : "all";
+
+    const conditions: Array<{ property: unknown; operator: unknown; value: unknown }> = [];
+    for (let col = conditionStart; col < header.length; col += 3) {
       const property = row[col];
       const operator = row[col + 1];
       const value = row[col + 2];
-      if (property !== undefined && property !== "") {
-        conditions.push({
-          property: String(property),
-          operator: String(operator ?? ""),
-          value: value ?? "",
-        });
+      if (isEmptyCell(property) && isEmptyCell(operator) && isEmptyCell(value)) {
+        continue;
       }
+      conditions.push({
+        property: property !== undefined && property !== null ? String(property) : "",
+        operator: operator !== undefined && operator !== null ? String(operator) : "",
+        value: value ?? "",
+      });
     }
 
-    rules.push({
+    rawRules.push({
       id,
       name,
       description,
@@ -62,5 +122,5 @@ export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
     });
   }
 
-  return rules;
+  return validateImportedRules(rawRules);
 }

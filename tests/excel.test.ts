@@ -1,11 +1,28 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import * as XLSX from "xlsx";
+import { RuleImportError, type RuleImportErrorCode } from "../lib/rule-json";
 import { exportClassificationsToExcel } from "../services/classification-export-service";
 import { parseClassificationsFromExcel } from "../services/classification-import-service";
 import { exportRulesToExcel } from "../services/rule-export-service";
 import { parseRulesFromExcel } from "../services/rule-import-service";
 
 const asFile = (data: ArrayBuffer) => new File([data], "data.xlsx");
+
+function workbookFile(rows: unknown[][]): File {
+  const sheet = XLSX.utils.aoa_to_sheet(rows);
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, sheet, "Sheet1");
+  return asFile(XLSX.write(workbook, { type: "array", bookType: "xlsx" }));
+}
+
+async function expectExcelError(file: File, expectedCode: RuleImportErrorCode) {
+  await assert.rejects(parseRulesFromExcel(file), (error: unknown) => {
+    assert.ok(error instanceof RuleImportError, String(error));
+    assert.equal(error.code, expectedCode);
+    return true;
+  });
+}
 
 test("classifications survive an Excel round trip", async () => {
   const items = [
@@ -16,7 +33,7 @@ test("classifications survive an Excel round trip", async () => {
   assert.deepEqual(await parseClassificationsFromExcel(file), items);
 });
 
-test("rules survive an Excel round trip", async () => {
+test("rules survive an Excel round trip, including unnamed rules", async () => {
   const rules = [
     {
       id: "r1", name: "Wände", description: "alle", classificationCode: "C2.1", active: true, matchType: "any" as const,
@@ -26,6 +43,87 @@ test("rules survive an Excel round trip", async () => {
       ],
     },
     { id: "r2", name: "Off", description: "", classificationCode: "D", active: false, matchType: "all" as const, conditions: [{ property: "Name", operator: "equals", value: "x" }] },
+    { id: "r3", name: "", description: "", classificationCode: "E", active: true, matchType: "all" as const, conditions: [{ property: "Type Name", operator: "contains", value: "COL-" }] },
   ];
   assert.deepEqual(await parseRulesFromExcel(asFile(exportRulesToExcel(rules))), rules);
+});
+
+test("older Excel exports without a matchType column keep loading", async () => {
+  const file = workbookFile([
+    ["id", "name", "description", "classificationCode", "active", "property1", "operator1", "value1"],
+    ["old-1", "Columns", "Legacy export", "C04", 1, "Type Name", "contains", "COL-"],
+    ["", "", "", "", "", "", "", ""],
+  ]);
+  assert.deepEqual(await parseRulesFromExcel(file), [
+    {
+      id: "old-1",
+      name: "Columns",
+      description: "Legacy export",
+      classificationCode: "C04",
+      active: true,
+      matchType: "all",
+      conditions: [{ property: "Type Name", operator: "contains", value: "COL-" }],
+    },
+  ]);
+});
+
+test("Excel rules deduplicate IDs and preserve numeric IDs as strings", async () => {
+  const file = workbookFile([
+    ["id", "name", "description", "classificationCode", "active", "matchType", "property1", "operator1", "value1"],
+    [101, "First", "", "A", 1, "all", "Ifc Class", "equals", "IfcWall"],
+    [101, "Second", "", "B", 1, "all", "Ifc Class", "equals", "IfcSlab"],
+    ["r1", "Third", "", "C", 1, "all", "Ifc Class", "equals", "IfcBeam"],
+    ["r1", "Fourth", "", "D", 1, "all", "Ifc Class", "equals", "IfcColumn"],
+  ]);
+  const parsed = await parseRulesFromExcel(file);
+  assert.equal(parsed[0].id, "101");
+  assert.equal(typeof parsed[0].id, "string");
+  assert.equal(typeof parsed[1].id, "string");
+  assert.notEqual(parsed[1].id, "101");
+  assert.equal(parsed[2].id, "r1");
+  assert.notEqual(parsed[3].id, "r1");
+  assert.equal(new Set(parsed.map((r) => r.id)).size, 4);
+});
+
+test("Excel rejects unrelated workbooks, classification exports, empty rule sheets, missing conditions, and bad operators", async () => {
+  // Unrelated workbook
+  await expectExcelError(
+    workbookFile([["SKU", "Qty"], ["X", 2]]),
+    "INVALID_RULE",
+  );
+
+  // Classifications export imported into rules
+  const classificationsFile = asFile(
+    exportClassificationsToExcel({
+      A1: { code: "A1", name: "Wall", color: "#ff0000", elements: [] },
+    }),
+  );
+  await expectExcelError(classificationsFile, "INVALID_RULE");
+
+  // Valid headers but no usable rows
+  await expectExcelError(
+    workbookFile([
+      ["id", "name", "description", "classificationCode", "active", "matchType", "property1", "operator1", "value1"],
+      ["", "", "", "", "", "", "", "", ""],
+    ]),
+    "EMPTY_RULES",
+  );
+
+  // Rule with no conditions
+  await expectExcelError(
+    workbookFile([
+      ["id", "name", "description", "classificationCode", "active", "matchType", "property1", "operator1", "value1"],
+      ["r1", "No conditions", "", "A1", 1, "all", "", "", ""],
+    ]),
+    "INVALID_RULE",
+  );
+
+  // Unsupported operator
+  await expectExcelError(
+    workbookFile([
+      ["id", "name", "description", "classificationCode", "active", "matchType", "property1", "operator1", "value1"],
+      ["r1", "Bad op", "", "A1", 1, "all", "Name", "regex", ".*"],
+    ]),
+    "INVALID_RULE",
+  );
 });

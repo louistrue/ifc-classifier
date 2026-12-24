@@ -9,6 +9,7 @@ export const VALID_RULE_OPERATORS = new Set([
 export type RuleImportErrorCode =
   | "INVALID_JSON"
   | "NOT_ARRAY"
+  | "EMPTY_RULES"
   | "INVALID_RULE";
 
 export class RuleImportError extends Error {
@@ -41,24 +42,35 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function normalizeRuleId(raw: unknown, index: number): string {
+  if (typeof raw === "number" && Number.isFinite(raw)) {
+    return String(raw);
+  }
+  if (typeof raw === "string" && raw.trim().length > 0) {
+    return raw;
+  }
+  throw new RuleImportError(
+    "INVALID_RULE",
+    `Rule at index ${index} is missing a valid id`,
+  );
+}
+
 /**
- * Parses and validates rules imported from a JSON string before they replace
- * existing state. Throws `RuleImportError` on invalid syntax or shape.
+ * Validates and normalizes imported rules (shared by JSON and Excel import).
+ * Rejects empty lists, malformed rules, empty condition lists, and unsupported
+ * operators; keeps the first occurrence of duplicate IDs and assigns unique
+ * string IDs to later duplicates.
  */
-export function parseRulesFromJson(json: string): ValidatedRule[] {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(json);
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : String(error);
-    throw new RuleImportError("INVALID_JSON", `Invalid JSON: ${detail}`);
+export function validateImportedRules(entries: unknown): ValidatedRule[] {
+  if (!Array.isArray(entries)) {
+    throw new RuleImportError("NOT_ARRAY", "Rules must be an array");
   }
 
-  if (!Array.isArray(parsed)) {
-    throw new RuleImportError("NOT_ARRAY", "Rules JSON must be an array");
+  if (entries.length === 0) {
+    throw new RuleImportError("EMPTY_RULES", "The file contains no rules");
   }
 
-  return parsed.map((entry, index) => {
+  const validated: ValidatedRule[] = entries.map((entry, index) => {
     if (!isPlainObject(entry)) {
       throw new RuleImportError(
         "INVALID_RULE",
@@ -66,12 +78,7 @@ export function parseRulesFromJson(json: string): ValidatedRule[] {
       );
     }
 
-    if (typeof entry.id !== "string" || entry.id.trim().length === 0) {
-      throw new RuleImportError(
-        "INVALID_RULE",
-        `Rule at index ${index} is missing a valid id`,
-      );
-    }
+    const id = normalizeRuleId(entry.id, index);
 
     if (typeof entry.name !== "string") {
       throw new RuleImportError(
@@ -115,10 +122,10 @@ export function parseRulesFromJson(json: string): ValidatedRule[] {
       );
     }
 
-    if (!Array.isArray(entry.conditions)) {
+    if (!Array.isArray(entry.conditions) || entry.conditions.length === 0) {
       throw new RuleImportError(
         "INVALID_RULE",
-        `Rule at index ${index} must have a conditions array`,
+        `Rule at index ${index} must have at least one condition`,
       );
     }
 
@@ -167,7 +174,7 @@ export function parseRulesFromJson(json: string): ValidatedRule[] {
     );
 
     const rule: ValidatedRule = {
-      id: entry.id,
+      id,
       name: entry.name,
       description: entry.description ?? "",
       conditions,
@@ -179,4 +186,42 @@ export function parseRulesFromJson(json: string): ValidatedRule[] {
     }
     return rule;
   });
+
+  // Keep the first occurrence of each ID; give later duplicates unique IDs
+  // without colliding with any other ID present in the file.
+  const reservedIds = new Set(validated.map((r) => r.id));
+  const seenIds = new Set<string>();
+  for (const rule of validated) {
+    if (!seenIds.has(rule.id)) {
+      seenIds.add(rule.id);
+      continue;
+    }
+    let suffix = 2;
+    let candidate = `${rule.id}-${suffix}`;
+    while (reservedIds.has(candidate)) {
+      suffix++;
+      candidate = `${rule.id}-${suffix}`;
+    }
+    rule.id = candidate;
+    reservedIds.add(candidate);
+    seenIds.add(candidate);
+  }
+
+  return validated;
+}
+
+/**
+ * Parses and validates rules imported from a JSON string before they replace
+ * existing state. Throws `RuleImportError` on invalid syntax, empty list, or shape.
+ */
+export function parseRulesFromJson(json: string): ValidatedRule[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(json);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new RuleImportError("INVALID_JSON", `Invalid JSON: ${detail}`);
+  }
+
+  return validateImportedRules(parsed);
 }

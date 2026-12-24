@@ -299,6 +299,7 @@
     "importErrors": {
       "INVALID_JSON": "The selected file is not valid JSON. Existing rules were kept.",
       "NOT_ARRAY": "The rules file must contain a JSON array of rules. Existing rules were kept.",
+      "EMPTY_RULES": "The file does not contain any rules. Existing rules were kept.",
       "INVALID_RULE": "The rules file does not match the expected rule format. Existing rules were kept.",
       "READ_FAILED": "The selected file could not be read. Existing rules were kept.",
       "EXCEL_FAILED": "The Excel rules file could not be imported. Existing rules were kept."

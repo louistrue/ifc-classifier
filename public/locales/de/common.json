@@ -301,6 +301,7 @@
     "importErrors": {
       "INVALID_JSON": "Die ausgewählte Datei enthält kein gültiges JSON. Bestehende Regeln wurden beibehalten.",
       "NOT_ARRAY": "Die Regeldatei muss ein JSON-Array mit Regeln enthalten. Bestehende Regeln wurden beibehalten.",
+      "EMPTY_RULES": "Die Datei enthält keine Regeln. Bestehende Regeln wurden beibehalten.",
       "INVALID_RULE": "Die Regeldatei entspricht nicht dem erwarteten Regelformat. Bestehende Regeln wurden beibehalten.",
       "READ_FAILED": "Die ausgewählte Datei konnte nicht gelesen werden. Bestehende Regeln wurden beibehalten.",
       "EXCEL_FAILED": "Die Excel-Regeldatei konnte nicht importiert werden. Bestehende Regeln wurden beibehalten."

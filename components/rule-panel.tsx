@@ -307,7 +307,9 @@ export function RulePanel() {
       await importRulesFromExcel(file);
     } catch (error) {
       console.error("Failed to import rules from Excel:", error);
-      setImportError(t("rules.importErrors.EXCEL_FAILED"));
+      const code =
+        error instanceof RuleImportError ? error.code : "EXCEL_FAILED";
+      setImportError(t(`rules.importErrors.${code}`));
     }
   };
 
