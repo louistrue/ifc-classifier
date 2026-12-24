@@ -23,6 +23,7 @@ import { parseClassificationsFromExcel } from "@/services/classification-import-
 import { getBufferedConsole, type ConsoleUpdate } from "@/services/buffered-console-service";
 import { withoutModel } from "@/lib/without-model";
 import { mergeNewClassifications } from "@/lib/classifications";
+import { uniclassStore } from "@/lib/uniclass-store";
 
 // Define interfaces for progress tracking
 export interface RuleProgress {
@@ -154,8 +155,6 @@ interface IFCContextType {
   addClassifications: (classifications: ClassificationItem[]) => void;
   removeClassification: (code: string) => void;
   removeAllClassifications: () => void;
-  /** Changes when all classifications are removed, so that a pending download can be dropped. */
-  getClearCount: () => number;
   updateClassification: (code: string, classification: any) => void;
   addRule: (rule: Rule) => void;
   removeRule: (id: string) => void;
@@ -1657,10 +1656,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     [setClassifications],
   );
 
-  const clearCount = useRef(0);
-  const getClearCount = useCallback(() => clearCount.current, []);
   const removeAllClassifications = useCallback(() => {
-    clearCount.current++;
+    // A table still being downloaded must not fill the list again
+    uniclassStore.reset();
     setClassifications({});
   }, [setClassifications]);
 
@@ -2121,7 +2119,6 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         addClassifications,
         removeClassification,
         removeAllClassifications,
-        getClearCount,
         updateClassification,
         assignClassificationToElement,
         unassignClassificationFromElement,

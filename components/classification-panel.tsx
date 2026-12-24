@@ -4,6 +4,7 @@ import React, {
   useState,
   useEffect,
   useRef,
+  useSyncExternalStore,
   useMemo,
   useCallback,
 } from "react";
@@ -102,7 +103,7 @@ import {
   uniclassTableFromSetting,
   type UniclassTableCode,
 } from "@/lib/uniclass";
-import { uniclassLoader } from "@/lib/uniclass-loader";
+import { uniclassStore } from "@/lib/uniclass-store";
 import {
   pickDefaultExportPreset,
   type ExportClassificationPreset,
@@ -179,7 +180,6 @@ export function ClassificationPanel() {
     unassignClassificationFromElement,
     unassignElementFromAllClassifications,
     removeAllClassifications,
-    getClearCount,
     exportClassificationsAsJson,
     exportClassificationsAsExcel,
     importClassificationsFromJson,
@@ -209,13 +209,11 @@ export function ClassificationPanel() {
   const [mapPropertyNameError, setMapPropertyNameError] = useState<
     string | null
   >(null);
-  const [uniclassCache, setUniclassCache] = useState(uniclassLoader.loaded);
-  const [loadingUniclassTables, setLoadingUniclassTables] = useState<
-    Partial<Record<UniclassTableCode, boolean>>
-  >({});
-  const [uniclassTableErrors, setUniclassTableErrors] = useState<
-    Partial<Record<UniclassTableCode, string>>
-  >({});
+  const uniclass = useSyncExternalStore(
+    uniclassStore.subscribe,
+    uniclassStore.getState,
+    uniclassStore.getState
+  );
 
   // State for eBKP-H
   const [defaultEBKPH, setDefaultEBKPH] = useState<ClassificationItem[]>([]);
@@ -615,43 +613,11 @@ export function ClassificationPanel() {
 
   const handleLoadUniclassTable = useCallback(
     async (tableCode: UniclassTableCode) => {
-      // Dropped when everything is removed before the download finishes, also
-      // when that happens in another instance of this panel
-      const clearCount = getClearCount();
-      setLoadingUniclassTables((prev) => ({ ...prev, [tableCode]: true }));
-      setUniclassTableErrors((prev) => ({ ...prev, [tableCode]: undefined }));
-      try {
-        const items = await uniclassLoader.load(tableCode);
-        setUniclassCache(uniclassLoader.loaded);
-        if (getClearCount() === clearCount) addClassifications(items);
-      } catch (error) {
-        console.error(`Error loading Uniclass ${tableCode} data:`, error);
-        if (getClearCount() !== clearCount) return;
-        setUniclassTableErrors((prev) => ({
-          ...prev,
-          [tableCode]: error instanceof Error ? error.message : "Unknown error",
-        }));
-      } finally {
-        setLoadingUniclassTables((prev) => ({ ...prev, [tableCode]: false }));
-      }
+      const items = await uniclassStore.load(tableCode);
+      if (items) addClassifications(items);
     },
-    [addClassifications, getClearCount]
+    [addClassifications]
   );
-
-  const handleRemoveAllClassifications = () => {
-    setLoadingUniclassTables({});
-    setUniclassTableErrors({});
-    removeAllClassifications();
-  };
-
-  const dismissUniclassError = useCallback((tableCode: UniclassTableCode) => {
-    setUniclassTableErrors((prev) => {
-      if (!prev[tableCode]) return prev;
-      const next = { ...prev };
-      delete next[tableCode];
-      return next;
-    });
-  }, []);
 
   const handleAddAlleBKPH = useCallback(() => {
     if (!defaultEBKPH || defaultEBKPH.length === 0) return;
@@ -670,11 +636,11 @@ export function ClassificationPanel() {
 
   const isUniclassTableAdded = useCallback(
     (code: UniclassTableCode) => {
-      const cached = uniclassCache[code];
+      const cached = uniclass.tables[code];
       if (!cached || cached.length === 0) return false;
       return cached.every((defClass) => !!classifications[defClass.code]);
     },
-    [uniclassCache, classifications]
+    [uniclass.tables, classifications]
   );
 
   const areAlleBKPHAdded = useCallback(() => {
@@ -955,13 +921,13 @@ export function ClassificationPanel() {
 
   const loadedUniclassCodeSets = useMemo(() => {
     const sets: Partial<Record<UniclassTableCode, ReadonlySet<string>>> = {};
-    for (const [code, items] of Object.entries(uniclassCache)) {
+    for (const [code, items] of Object.entries(uniclass.tables)) {
       if (items && items.length > 0) {
         sets[code as UniclassTableCode] = new Set(items.map((item) => item.code));
       }
     }
     return sets;
-  }, [uniclassCache]);
+  }, [uniclass.tables]);
 
   const uniclassExportMeta = useMemo(
     () =>
@@ -978,10 +944,10 @@ export function ClassificationPanel() {
     preset === "uniclass" ? uniclassExportMeta : presetMeta[preset];
 
   const loadingUniclassList = UNICLASS_TABLES.filter(
-    (table) => loadingUniclassTables[table.code]
+    (table) => uniclass.loading[table.code]
   );
   const failedUniclassList = UNICLASS_TABLES.filter((table) =>
-    Boolean(uniclassTableErrors[table.code])
+    Boolean(uniclass.errors[table.code])
   );
   const isAnyUniclassLoading = loadingUniclassList.length > 0;
   const defaultUniclassTable = uniclassTableFromSetting(
@@ -990,8 +956,8 @@ export function ClassificationPanel() {
 
   const renderUniclassMenuItems = () =>
     UNICLASS_TABLES.map((table, idx) => {
-      const isLoading = Boolean(loadingUniclassTables[table.code]);
-      const error = uniclassTableErrors[table.code];
+      const isLoading = Boolean(uniclass.loading[table.code]);
+      const error = uniclass.errors[table.code];
       const isAdded = isUniclassTableAdded(table.code);
       const isDefault = defaultUniclassTable?.code === table.code;
       return (
@@ -1479,7 +1445,7 @@ export function ClassificationPanel() {
                 {t("buttons.uniclassTableError", {
                   code: table.code,
                   name: table.name,
-                  message: uniclassTableErrors[table.code],
+                  message: uniclass.errors[table.code],
                 })}
               </span>
             </div>
@@ -1502,7 +1468,7 @@ export function ClassificationPanel() {
                 size="icon"
                 className="h-6 w-6"
                 aria-label={t("buttons.dismiss")}
-                onClick={() => dismissUniclassError(table.code)}
+                onClick={() => uniclassStore.dismissError(table.code)}
               >
                 <X className="h-3.5 w-3.5" />
               </Button>
@@ -2345,7 +2311,7 @@ export function ClassificationPanel() {
               <Button
                 variant="destructive"
                 onClick={() => {
-                  handleRemoveAllClassifications();
+                  removeAllClassifications();
                   setIsConfirmRemoveAllOpen(false);
                 }}
                 className="sm:w-auto w-full"
