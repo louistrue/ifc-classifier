@@ -2,6 +2,7 @@ import type { IfcAPI } from "web-ifc";
 import { IFCElementExtractor } from "./ifc-element-extractor";
 import { getAllElementProperties, type ParsedElementProperties } from "./ifc-properties";
 import {
+  buildMaterialIndex,
   buildMaterials,
   buildOccurrenceLookup,
   forgetMaterialProperties,
@@ -66,6 +67,11 @@ export function createParser(api: IfcAPI) {
 
     classIndex(modelID: number) {
       const { index, buffers } = buildClassIndex(api, modelID);
+      return handOver(index, buffers);
+    },
+
+    materialIndex(modelID: number) {
+      const { index, buffers } = buildMaterialIndex(api, modelID);
       return handOver(index, buffers);
     },
 

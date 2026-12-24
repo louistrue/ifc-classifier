@@ -34,6 +34,7 @@ const WALL_4 = 15; // untyped, direct MaterialList (Wood, Steel)
 const WALL_5 = 16; // IFC4+: ConstituentSet (Glass, Aluminium)
 const WALL_6 = 17; // IFC4+: ProfileSetUsage (Steel)
 const WALL_7 = 18; // IFC4+: typed by BEAM_TYPE which has ProfileSet (Steel)
+const WALL_8 = 19; // IFC4+: ProfileSetUsageTapering (start: Steel, end: Steel + Aluminium)
 
 const WALL_TYPE = 20;
 const UNUSED_TYPE = 22;
@@ -111,6 +112,7 @@ function materialFixture(schema: string): string {
       `#${WALL_5}=IFCWALL('1YvctVUKr0kugbFTf53O05',#5,'Wall 5',${wallEnd});`,
       `#${WALL_6}=IFCWALL('1YvctVUKr0kugbFTf53O06',#5,'Wall 6',${wallEnd});`,
       `#${WALL_7}=IFCWALL('1YvctVUKr0kugbFTf53O07',#5,'Wall 7',${wallEnd});`,
+      `#${WALL_8}=IFCWALL('1YvctVUKr0kugbFTf53O08',#5,'Wall 8',${wallEnd});`,
       `#${BEAM_TYPE}=IFCWALLTYPE('2YvctVUKr0kugbFTf53O04',#5,'Profiled Type',$,$,$,$,$,$,.STANDARD.);`,
       `#24=IFCRELDEFINESBYTYPE('2YvctVUKr0kugbFTf53O05',#5,$,$,(#${WALL_7}),#${BEAM_TYPE});`,
       mat(MAT_GLASS, "Glass", "$", "'glass'"),
@@ -127,6 +129,11 @@ function materialFixture(schema: string): string {
       `#69=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O05',#5,$,$,(#${WALL_5}),#62);`,
       `#74=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O06',#5,$,$,(#${WALL_6}),#68);`,
       `#75=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O07',#5,$,$,(#${BEAM_TYPE}),#67);`,
+      `#76=IFCMATERIALPROFILE('End Steel',$,#${MAT_STEEL},#65,$,$);`,
+      `#77=IFCMATERIALPROFILE('End Alu',$,#${MAT_ALUMINIUM},#65,$,$);`,
+      `#78=IFCMATERIALPROFILESET('Beam End Profile',$,(#76,#77),$);`,
+      `#79=IFCMATERIALPROFILESETUSAGETAPERING(#67,$,$,#78,$);`,
+      `#80=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O08',#5,$,$,(#${WALL_8}),#79);`,
       `#72=IFCMATERIALPROPERTIES('Pset_MaterialCommon',$,(#70,#71),#${MAT_CONCRETE});`,
     );
   }
@@ -177,10 +184,12 @@ for (const schema of ["IFC2X3", "IFC4", "IFC4X3_ADD2"]) {
       if (is2x3) {
         assert.deepEqual(sorted(byId.get(MAT_STEEL)!.occurrences), [WALL_3, WALL_4]);
       } else {
-        // Steel: WALL_3 (override), WALL_4 (MaterialList), WALL_6 (ProfileSetUsage), WALL_7 (inherited ProfileSet)
-        assert.deepEqual(sorted(byId.get(MAT_STEEL)!.occurrences), [WALL_3, WALL_4, WALL_6, WALL_7]);
+        // Steel: WALL_3 (override), WALL_4 (MaterialList), WALL_6 (ProfileSetUsage),
+        // WALL_7 (inherited ProfileSet), WALL_8 (Tapering start+end, deduplicated)
+        assert.deepEqual(sorted(byId.get(MAT_STEEL)!.occurrences), [WALL_3, WALL_4, WALL_6, WALL_7, WALL_8]);
         assert.deepEqual(sorted(byId.get(MAT_GLASS)!.occurrences), [WALL_5]);
-        assert.deepEqual(sorted(byId.get(MAT_ALUMINIUM)!.occurrences), [WALL_5]);
+        // Aluminium: WALL_5 (ConstituentSet) and WALL_8 (Tapering ForProfileEndSet)
+        assert.deepEqual(sorted(byId.get(MAT_ALUMINIUM)!.occurrences), [WALL_5, WALL_8]);
       }
 
       // Material properties
@@ -234,7 +243,7 @@ for (const schema of ["IFC2X3", "IFC4", "IFC4X3_ADD2"]) {
       );
       const expectedExpanded = is2x3
         ? [WALL_1, WALL_2, WALL_3, WALL_4]
-        : [WALL_1, WALL_2, WALL_3, WALL_4, WALL_6, WALL_7];
+        : [WALL_1, WALL_2, WALL_3, WALL_4, WALL_6, WALL_7, WALL_8];
       assert.deepEqual(
         expanded.map((e) => e.expressID).sort((a, b) => a - b),
         expectedExpanded,
@@ -253,28 +262,38 @@ for (const schema of ["IFC2X3", "IFC4", "IFC4X3_ADD2"]) {
   });
 }
 
-test("materials, materialProperties, and occurrenceLookup are cached and forgotten on close", async () => {
+test("materials and occurrenceLookup share one worker call, one copy, and are forgotten on close", async () => {
   const modelID = await openSchema("IFC4");
   const mats1 = await parser.materials(modelID);
+  const lookup1 = await parser.occurrenceLookup(modelID);
   const mats2 = await parser.materials(modelID);
+  const lookup2 = await parser.occurrenceLookup(modelID);
   assert.equal(mats1, mats2);
+  assert.equal(lookup1, lookup2);
+  for (const material of mats1) {
+    assert.equal(
+      lookup1.materials.get(material.expressID),
+      material.occurrences,
+      "material occurrences share one Uint32Array copy",
+    );
+  }
 
   const props1 = await parser.materialProperties(modelID, MAT_CONCRETE);
   const props2 = await parser.materialProperties(modelID, MAT_CONCRETE);
   assert.equal(props1, props2);
 
-  const lookup1 = await parser.occurrenceLookup(modelID);
-  const lookup2 = await parser.occurrenceLookup(modelID);
-  assert.equal(lookup1, lookup2);
-
-  assert.deepEqual(requests, ["materials", "materialProperties", "occurrenceLookup"]);
+  assert.deepEqual(requests, ["materialIndex", "materialProperties"]);
 
   parser.close(modelID);
 
+  // Reverse order after reopen: occurrenceLookup first, then materials, still one worker call.
   const reopened = await openSchema("IFC4");
-  await parser.materials(reopened);
+  const lookup3 = await parser.occurrenceLookup(reopened);
+  const mats3 = await parser.materials(reopened);
   await parser.materialProperties(reopened, MAT_CONCRETE);
-  await parser.occurrenceLookup(reopened);
-  assert.deepEqual(requests, ["materials", "materialProperties", "occurrenceLookup"]);
+  assert.deepEqual(requests, ["materialIndex", "materialProperties"]);
+  for (const material of mats3) {
+    assert.equal(lookup3.materials.get(material.expressID), material.occurrences);
+  }
   parser.close(reopened);
 });

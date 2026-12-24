@@ -4,20 +4,42 @@ import type { MaterialProperties, ModelMaterial, OccurrenceLookupData } from "./
 import type { ClassIndex } from "./type-index";
 
 type Result<M extends keyof ParserMethods> = Awaited<ReturnType<ParserMethods[M]>>;
-type Batch = { expressIDs: number[]; result: Promise<Result<"properties">> };
+type Batch = {
+  expressIDs: number[];
+  result: Promise<Result<"properties">>;
+  closed?: ModelClosedError;
+};
+type CachedMaterialIndex = {
+  materials: ModelMaterial[];
+  lookup: OccurrenceLookupData;
+};
+
+/** Raised for in-flight requests whose model is closed before a reply arrives. */
+export class ModelClosedError extends Error {
+  constructor(readonly modelID: number) {
+    super(`Model ${modelID} was closed`);
+    this.name = "ModelClosedError";
+  }
+}
+
+export function isModelClosedError(error: unknown): error is ModelClosedError {
+  return error instanceof ModelClosedError;
+}
 
 /** The page's side of the web-ifc worker. */
 export class IfcParser {
-  private pending = new Map<number, { resolve: (value: any) => void; reject: (error: Error) => void }>();
+  private pending = new Map<
+    number,
+    { resolve: (value: any) => void; reject: (error: Error) => void; modelID?: number }
+  >();
   private nextId = 0;
   private failure: Error | null = null;
   private typeNames = new Map<number, string>();
   private batches = new Map<number, Batch>();
   private names = new Map<number, Promise<string[]>>();
   private classIndexes = new Map<number, Promise<ClassIndex>>();
-  private materialLists = new Map<number, Promise<ModelMaterial[]>>();
+  private materialIndexes = new Map<number, Promise<CachedMaterialIndex>>();
   private materialProps = new Map<number, Map<number, Promise<MaterialProperties>>>();
-  private occurrenceLookups = new Map<number, Promise<OccurrenceLookupData>>();
 
   constructor(private port: Port) {
     port.onmessage = ({ data }: MessageEvent<ParserReply>) => {
@@ -75,8 +97,8 @@ export class IfcParser {
     return this.once(this.classIndexes, modelID, () => this.call("classIndex", modelID));
   }
 
-  materials(modelID: number) {
-    return this.once(this.materialLists, modelID, () => this.call("materials", modelID));
+  materials(modelID: number): Promise<ModelMaterial[]> {
+    return this.readMaterialIndex(modelID).then(({ materials }) => materials);
   }
 
   materialProperties(modelID: number, expressID: number) {
@@ -85,8 +107,8 @@ export class IfcParser {
     return this.once(byModel, expressID, () => this.call("materialProperties", modelID, expressID));
   }
 
-  occurrenceLookup(modelID: number) {
-    return this.once(this.occurrenceLookups, modelID, () => this.call("occurrenceLookup", modelID));
+  occurrenceLookup(modelID: number): Promise<OccurrenceLookupData> {
+    return this.readMaterialIndex(modelID).then(({ lookup }) => lookup);
   }
 
   /** Elements asked for at the same time are read with one request. */
@@ -94,11 +116,15 @@ export class IfcParser {
     let batch = this.batches.get(modelID);
     if (!batch) {
       const expressIDs: number[] = [];
-      const result = Promise.resolve().then(() => {
-        this.batches.delete(modelID);
-        return this.call("properties", modelID, expressIDs);
-      });
-      this.batches.set(modelID, (batch = { expressIDs, result }));
+      const nextBatch: Batch = {
+        expressIDs,
+        result: Promise.resolve().then(() => {
+          if (this.batches.get(modelID) === nextBatch) this.batches.delete(modelID);
+          if (nextBatch.closed) throw nextBatch.closed;
+          return this.call("properties", modelID, expressIDs);
+        }),
+      };
+      this.batches.set(modelID, (batch = nextBatch));
     }
     const index = batch.expressIDs.push(expressID) - 1;
     const properties = (await batch.result)[index];
@@ -115,9 +141,22 @@ export class IfcParser {
   close(modelID: number) {
     this.names.delete(modelID);
     this.classIndexes.delete(modelID);
-    this.materialLists.delete(modelID);
+    this.materialIndexes.delete(modelID);
     this.materialProps.delete(modelID);
-    this.occurrenceLookups.delete(modelID);
+
+    const closedError = new ModelClosedError(modelID);
+    const batch = this.batches.get(modelID);
+    if (batch) {
+      this.batches.delete(modelID);
+      batch.closed = closedError;
+    }
+    for (const [id, entry] of this.pending) {
+      if (entry.modelID === modelID) {
+        this.pending.delete(id);
+        entry.reject(closedError);
+      }
+    }
+
     this.call("close", modelID).catch((error) => console.error("Error closing model:", error));
   }
 
@@ -126,6 +165,16 @@ export class IfcParser {
     this.failure = error;
     this.pending.forEach(({ reject }) => reject(error));
     this.pending.clear();
+  }
+
+  private readMaterialIndex(modelID: number) {
+    return this.once(this.materialIndexes, modelID, async () => {
+      const { materials, types } = await this.call("materialIndex", modelID);
+      // Share each material's Uint32Array between materials() and occurrenceLookup().
+      const byMaterial = new Map<number, Uint32Array<ArrayBuffer>>();
+      for (const material of materials) byMaterial.set(material.expressID, material.occurrences);
+      return { materials, lookup: { types, materials: byMaterial } };
+    });
   }
 
   private once<T>(results: Map<number, Promise<T>>, key: number, read: () => Promise<T>) {
@@ -145,9 +194,13 @@ export class IfcParser {
     ...args: Parameters<ParserMethods[M]>
   ): Promise<Result<M>> {
     if (this.failure) return Promise.reject(this.failure);
+    const modelID =
+      method !== "init" && method !== "open" && method !== "close"
+        ? (args[0] as number)
+        : undefined;
     return new Promise((resolve, reject) => {
       const id = this.nextId++;
-      this.pending.set(id, { resolve, reject });
+      this.pending.set(id, { resolve, reject, modelID });
       this.port.postMessage({ id, method, args }, []);
     });
   }

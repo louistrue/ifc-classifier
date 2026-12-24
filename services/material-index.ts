@@ -30,6 +30,12 @@ export interface OccurrenceLookupData {
   materials: Map<number, Uint32Array<ArrayBuffer>>;
 }
 
+/** Combined payload transferred once from the worker for both materials() and occurrenceLookup(). */
+export interface ModelMaterialIndex {
+  materials: ModelMaterial[];
+  types: Map<number, Uint32Array<ArrayBuffer>>;
+}
+
 interface MaterialMeta {
   expressID: number;
   name: string;
@@ -171,8 +177,10 @@ function resolveModelMaterialsAndTypes(api: IfcAPI, modelID: number) {
           result = collect(line.Material);
           break;
         case "IFCMATERIALPROFILESETUSAGE":
-        case "IFCMATERIALPROFILESETUSAGETAPERING":
           result = collect(line.ForProfileSet);
+          break;
+        case "IFCMATERIALPROFILESETUSAGETAPERING":
+          result = collect([line.ForProfileSet, line.ForProfileEndSet]);
           break;
         case "IFCMATERIALPROFILESET":
           result = collect(line.MaterialProfiles);
@@ -237,37 +245,43 @@ function resolveModelMaterialsAndTypes(api: IfcAPI, modelID: number) {
   return { metas, typeOccurrences, materialOccurrences };
 }
 
-/** Reads every IfcMaterial in the model together with the occurrences using it. */
-export function buildMaterials(api: IfcAPI, modelID: number) {
-  const { metas, materialOccurrences } = resolveModelMaterialsAndTypes(api, modelID);
-  const buffers: ArrayBuffer[] = [];
+/** Builds materials and type-to-occurrences in one pass without duplicating buffers. */
+export function buildMaterialIndex(api: IfcAPI, modelID: number) {
+  const { metas, typeOccurrences, materialOccurrences } = resolveModelMaterialsAndTypes(api, modelID);
+  const materialBuffers: ArrayBuffer[] = [];
+  const typeBuffers: ArrayBuffer[] = [];
+
   const materials: ModelMaterial[] = metas.map((meta) => {
     const occurrences = Uint32Array.from(materialOccurrences.get(meta.expressID) ?? []);
-    buffers.push(occurrences.buffer);
+    materialBuffers.push(occurrences.buffer);
     return { ...meta, occurrences };
   });
-  return { materials, buffers };
+
+  const types = new Map<number, Uint32Array<ArrayBuffer>>();
+  for (const [typeId, members] of typeOccurrences) {
+    const arr = Uint32Array.from(members);
+    typeBuffers.push(arr.buffer);
+    types.set(typeId, arr);
+  }
+
+  const index: ModelMaterialIndex = { materials, types };
+  return { index, buffers: [...materialBuffers, ...typeBuffers], materialBuffers };
+}
+
+/** Reads every IfcMaterial in the model together with the occurrences using it. */
+export function buildMaterials(api: IfcAPI, modelID: number) {
+  const { index, materialBuffers } = buildMaterialIndex(api, modelID);
+  return { materials: index.materials, buffers: materialBuffers };
 }
 
 /** Builds type-id -> occurrences and material-id -> occurrences lookups for one model. */
 export function buildOccurrenceLookup(api: IfcAPI, modelID: number) {
-  const { typeOccurrences, materialOccurrences } = resolveModelMaterialsAndTypes(api, modelID);
-  const buffers: ArrayBuffer[] = [];
-  const types = new Map<number, Uint32Array<ArrayBuffer>>();
+  const { index, buffers } = buildMaterialIndex(api, modelID);
   const materials = new Map<number, Uint32Array<ArrayBuffer>>();
-
-  for (const [typeId, members] of typeOccurrences) {
-    const arr = Uint32Array.from(members);
-    buffers.push(arr.buffer);
-    types.set(typeId, arr);
+  for (const material of index.materials) {
+    materials.set(material.expressID, material.occurrences);
   }
-  for (const [matId, members] of materialOccurrences) {
-    const arr = Uint32Array.from(members);
-    buffers.push(arr.buffer);
-    materials.set(matId, arr);
-  }
-
-  const lookup: OccurrenceLookupData = { types, materials };
+  const lookup: OccurrenceLookupData = { types: index.types, materials };
   return { lookup, buffers };
 }
 

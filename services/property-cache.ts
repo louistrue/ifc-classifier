@@ -12,7 +12,9 @@ export class PropertyCache {
         if (!properties) {
             properties = parser.properties(modelID, expressID);
             elements.set(expressID, properties);
-            properties.catch(() => elements.delete(expressID));
+            properties.catch(() => {
+                if (elements.get(expressID) === properties) elements.delete(expressID);
+            });
         }
         return properties;
     }

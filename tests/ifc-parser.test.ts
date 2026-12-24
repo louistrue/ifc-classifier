@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { MessageChannel } from "node:worker_threads";
 import { IfcAPI, IFCWALL, IFCWINDOW } from "web-ifc";
-import { createParser, plain, serveParser, type Port } from "../services/ifc-parser";
-import { IfcParser } from "../services/ifc-parser-client";
+import { createParser, plain, serveParser, type ParserRequest, type Port } from "../services/ifc-parser";
+import { IfcParser, isModelClosedError, ModelClosedError } from "../services/ifc-parser-client";
 import { getAllElementProperties } from "../services/ifc-properties";
 import { readGeometry } from "../services/model-geometry";
 
@@ -144,4 +144,92 @@ test("when the worker stops, open and further requests are rejected", async () =
   stopped.fail(new Error("stopped"));
   await assert.rejects(open, /stopped/);
   await assert.rejects(stopped.objects(0), /stopped/);
+});
+
+test("closing a model rejects in-flight requests, ignores late replies, and does not affect a reopened model with the same id", async () => {
+  const sent: ParserRequest[] = [];
+  const port: Port = {
+    postMessage(message) {
+      sent.push(message as ParserRequest);
+    },
+    onmessage: null,
+  };
+  const reply = (id: number, result: unknown) => {
+    port.onmessage?.({ data: { id, result } } as MessageEvent);
+  };
+  const lastOf = (method: ParserRequest["method"]) => {
+    const req = [...sent].reverse().find((r) => r.method === method);
+    assert.ok(req, `expected request ${method}`);
+    return req;
+  };
+
+  const client = new IfcParser(port);
+
+  // Open first model with modelID 0.
+  const open1 = client.open("http://localhost/first.ifc");
+  reply(lastOf("open").id, { modelID: 0, file: new ArrayBuffer(0), types: [], coordination: [] });
+  assert.equal((await open1).modelID, 0);
+
+  // Start in-flight calls on model 0 and flush the properties batch so it is in flight too.
+  const staleObjects = client.objects(0);
+  const staleObjectsReq = lastOf("objects");
+  const staleMaterials = client.materials(0);
+  const staleIndexReq = lastOf("materialIndex");
+  const staleProps = client.properties(0, 11);
+  await Promise.resolve();
+  const stalePropsReq = lastOf("properties");
+
+  // Also queue a properties call that has not flushed before close().
+  const queuedProps = client.properties(0, 12);
+
+  // Close model 0 while all four calls are still pending.
+  client.close(0);
+  const closeReq = lastOf("close");
+
+  await Promise.all(
+    [staleObjects, staleMaterials, staleProps, queuedProps].map((pending) =>
+      assert.rejects(pending, (err: unknown) => {
+        assert.ok(err instanceof ModelClosedError);
+        assert.ok(isModelClosedError(err));
+        assert.equal(err.modelID, 0);
+        return true;
+      }),
+    ),
+  );
+  reply(closeReq.id, undefined);
+  // The queued batch never sent a properties request to the worker.
+  assert.equal(sent.filter((r) => r.method === "properties").length, 1);
+
+  // Reopen a second model that reuses modelID 0.
+  const open2 = client.open("http://localhost/second.ifc");
+  reply(lastOf("open").id, { modelID: 0, file: new ArrayBuffer(0), types: [], coordination: [] });
+  assert.equal((await open2).modelID, 0);
+
+  const freshObjects = client.objects(0);
+  const freshObjectsReq = lastOf("objects");
+  const freshMaterials = client.materials(0);
+  const freshIndexReq = lastOf("materialIndex");
+  const freshProps = client.properties(0, 11);
+  await Promise.resolve();
+  const freshPropsReq = lastOf("properties");
+
+  // Late replies for the closed model arrive before the new model's replies and must be ignored.
+  reply(staleObjectsReq.id, [{ expressID: 999, type: "STALE" }]);
+  reply(staleIndexReq.id, {
+    materials: [{ expressID: 999, name: "Stale", occurrences: Uint32Array.from([999]) }],
+    types: new Map(),
+  });
+  reply(stalePropsReq.id, [{ modelID: 0, expressID: 11, ifcType: "STALE", attributes: {}, propertySets: {} }]);
+
+  // Deliver the new model's replies.
+  reply(freshObjectsReq.id, [{ expressID: 42, type: "IFCWALL" }]);
+  reply(freshIndexReq.id, {
+    materials: [{ expressID: 30, name: "Fresh", occurrences: Uint32Array.from([42]) }],
+    types: new Map(),
+  });
+  reply(freshPropsReq.id, [{ modelID: 0, expressID: 11, ifcType: "IFCWALL", attributes: {}, propertySets: {} }]);
+
+  assert.deepEqual(await freshObjects, [{ expressID: 42, type: "IFCWALL" }]);
+  assert.equal((await freshMaterials)[0].name, "Fresh");
+  assert.equal((await freshProps).ifcType, "IFCWALL");
 });
