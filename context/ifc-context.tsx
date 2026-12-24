@@ -296,6 +296,12 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // clear() does not tell the subscribers, so the display is ended here as well
+  const stopRuleProgress = useCallback(() => {
+    bufferedConsole.current.clear();
+    setRuleProgress((prev) => (prev.active ? { ...prev, active: false, status: "" } : prev));
+  }, []);
+
   // Initialize classifications with a default entry
   const [classifications, setClassifications] = useState<Record<string, any>>({
     // DEFAULT_CLASS: {
@@ -639,8 +645,16 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         // }
         return newCleared;
       });
+      if (run === latestRuleRun.current) stopRuleProgress();
       return;
     }
+
+    // Every update redraws the app, so a long rule reports only a few times a second.
+    // A run that was replaced reports nothing.
+    const showProgress = (status: string, percent: number) => {
+      if (run === latestRuleRun.current) bufferedConsole.current.updateProgress(status, percent);
+    };
+    let lastReport = 0;
 
     // Proceed with rule application if models are ready
     const currentClassificationsForProcessing = classificationsRef.current;
@@ -662,7 +676,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
     // Minimal logging for performance
     console.log(`IFCContext: Applying ${activeRules.length} rules to ${loadedModels.length} models`);
-    bufferedConsole.current.updateProgress(
+    showProgress(
       `${activeRules.length} rules, ${loadedModels.length} models`,
       5
     );
@@ -677,7 +691,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       const modelID = model.modelID;
 
       const modelProgress = Math.round((processedModels / totalModels) * 90);
-      bufferedConsole.current.updateProgress(
+      showProgress(
         `Model ${processedModels + 1}/${totalModels}`,
         modelProgress,
       );
@@ -718,7 +732,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       const rulePhaseStart = baseProgress + modelProgressRange * 0.5;
       const rulePhaseRange = modelProgressRange * 0.5;
 
-      bufferedConsole.current.updateProgress(
+      showProgress(
         `Applying rules...`,
         Math.round(rulePhaseStart),
       );
@@ -747,11 +761,14 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         const results = await mapInGroups(
           candidates,
           (candidate) => matchCandidateForRule(candidate, rule, modelID, parser).catch(() => false),
-          (done) =>
-            bufferedConsole.current.updateProgress(
+          (done) => {
+            if (performance.now() - lastReport < 250) return;
+            lastReport = performance.now();
+            showProgress(
               `Processing ${rule.name || code} (${done}/${candidates.length})...`,
               Math.round(ruleBase + ruleSpan * (done / Math.max(1, candidates.length))),
-            ),
+            );
+          },
         );
         if (run !== latestRuleRun.current) return;
 
@@ -765,7 +782,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
 
       processedModels += 1;
       const percent = Math.round((processedModels / totalModels) * 90);
-      bufferedConsole.current.updateProgress(
+      showProgress(
         `Model ${processedModels}/${totalModels} complete`,
         percent,
       );
@@ -776,7 +793,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     if (run !== latestRuleRun.current) return;
 
     // Final progress update
-    bufferedConsole.current.updateProgress("Finalizing...", 95);
+    showProgress("Finalizing...", 95);
 
     await yieldToMainThread();
     if (run !== latestRuleRun.current) return;
@@ -839,6 +856,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     createModelCandidateSource,
     matchCandidateForRule,
     ofLoadedModels,
+    stopRuleProgress,
   ]);
 
   const rulesKey = useMemo(
@@ -878,9 +896,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       // A run that is still going must not store the results of a disabled rule
       latestRuleRun.current++;
       // Clear any existing rule progress if no active rules
-      bufferedConsole.current.clear();
+      stopRuleProgress();
     }
-  }, [modelsReadyKey, rulesKey, applyAllActiveRules, rules]);
+  }, [modelsReadyKey, rulesKey, applyAllActiveRules, rules, stopRuleProgress]);
 
   const previewRuleHighlight = useCallback(
     async (ruleId: string) => {
@@ -905,11 +923,11 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         setHighlightedElements([]);
         return;
       }
+      // Rules are only applied once a model is ready, so the preview waits for that too
+      if (!loadedModels.some((m) => m.modelID != null && m.spatialTree != null)) return;
       const matchingElements: SelectedElementInfo[] = [];
       const lookups = new Map<number, ModelOccurrenceLookup>();
-      // Rules are only applied once a model is ready, so the preview waits for that too
-      const ready = loadedModels.some((m) => m.modelID != null && m.spatialTree != null);
-      for (const model of ready ? loadedModels : []) {
+      for (const model of loadedModels) {
         if (model.modelID == null) continue;
         const modelID = model.modelID;
         const source = createModelCandidateSource(parser, modelID);
