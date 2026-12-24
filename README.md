@@ -67,8 +67,8 @@ The application follows a modern web architecture with:
 - **📚 Classification Systems:**
 
   - Use ready-made systems:
-    - 🇨🇭 Swiss CRB eBKP-H
-    - 🇬🇧 Uniclass
+    - 🇨🇭 Swiss CRB eBKP-H, CFC, eCCC-Bat
+    - 🇬🇧 NBS Uniclass 2015 (Ss, EF, Pr and all other tables; see [public/data/README.md](public/data/README.md) for source and CC BY-ND 4.0 attribution)
   - Or create your own custom system
   - Assign colors to visualize different classifications
   - Import or export classification sets as **JSON** or **Excel** files
