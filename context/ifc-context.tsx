@@ -18,7 +18,7 @@ import {
   matchesRuleConditions,
 } from "@/lib/rule-matcher";
 import type { ModelElement } from "@/services/ifc-parser";
-import type { IfcParser } from "@/services/ifc-parser-client";
+import { isModelClosedError, type IfcParser } from "@/services/ifc-parser-client";
 import type { ParsedElementProperties } from "@/services/ifc-properties";
 import { PropertyCache } from "@/services/property-cache";
 import { parseRulesFromExcel } from "@/services/rule-import-service";
@@ -390,7 +390,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         try {
           (await parser.propertyNames(model.modelID)).forEach((name) => allProps.add(name));
         } catch (error) {
-          console.error(`Error fetching properties for model ${model.modelID}:`, error);
+          if (!isModelClosedError(error)) {
+            console.error(`Error fetching properties for model ${model.modelID}:`, error);
+          }
         }
       }
       if (cancelled) return;
@@ -699,7 +701,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         }
       } catch (error) {
         // Removed meanwhile, or not readable. The other models are still classified.
-        console.warn(`IFCContext: Cannot apply rules to model ${model.modelID}:`, error);
+        if (!isModelClosedError(error)) {
+          console.warn(`IFCContext: Cannot apply rules to model ${model.modelID}:`, error);
+        }
       }
       if (run !== latestRuleRun.current) return;
 
@@ -1339,6 +1343,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       }
       try {
         const props = await PropertyCache.getProperties(parser, modelID, expressID);
+        if (removedModelIDs.current.has(modelID)) return null;
         if (!modelMap) {
           modelMap = new Map();
           elementPropsCache.current.set(modelID, modelMap);
@@ -1346,7 +1351,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         modelMap.set(expressID, props);
         return props;
       } catch (e) {
-        console.warn('Failed to fetch element properties', e);
+        if (!isModelClosedError(e)) console.warn('Failed to fetch element properties', e);
         return null;
       }
     },

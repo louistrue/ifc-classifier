@@ -1,3 +1,4 @@
+import { isModelClosedError } from "../services/ifc-parser-client";
 import type { ParsedElementProperties } from "../services/ifc-properties";
 
 export interface RuleConditionLike {
@@ -269,10 +270,12 @@ export async function matchesRuleConditions(
       try {
         itemProps = await getProperties();
       } catch (e) {
-        console.warn(
-          `Error fetching element properties for ${element.expressID}:`,
-          e,
-        );
+        if (!isModelClosedError(e)) {
+          console.warn(
+            `Error fetching element properties for ${element.expressID}:`,
+            e,
+          );
+        }
         return false;
       }
       if (!itemProps) {
