@@ -55,6 +55,14 @@ import { ElementSet } from "@/lib/element-set";
 import type { IfcParser } from "@/services/ifc-parser-client";
 import type { ClassIndex, TypeGroup } from "@/services/type-index";
 import { descendantIds, visibleTreeRows, type TreeRow } from "@/lib/tree-rows";
+import {
+  collectMissingInstanceIds,
+  filterClassIndex,
+  formatInstanceLabel,
+  loadInstanceNamesInBatches,
+  mergeModelNames,
+  pruneModelCache,
+} from "@/lib/type-tree";
 import { FixedSizeList, type ListChildComponentProps } from "react-window";
 import { useSchemaPreview } from "@/lib/useSchemaPreview";
 import type { TFunction } from "i18next";
@@ -578,6 +586,24 @@ function TypesTreePanel({
 
   // Class indexes per model
   const [classIndexes, setClassIndexes] = useState<Map<number, ClassIndex>>(new Map());
+  const [instanceNames, setInstanceNames] = useState<Map<number, Map<number, string | null>>>(
+    () => new Map(),
+  );
+  const loadedNamesRef = useRef<Map<number, Map<number, string | null>>>(new Map());
+
+  const activeModelIds = useMemo(
+    () =>
+      new Set(
+        loadedModels
+          .map((m) => m.modelID)
+          .filter((id): id is number => id !== null),
+      ),
+    [loadedModels],
+  );
+  const activeModelIdsRef = useRef(activeModelIds);
+  useEffect(() => {
+    activeModelIdsRef.current = activeModelIds;
+  }, [activeModelIds]);
 
   useEffect(() => {
     let cancelled = false;
@@ -599,64 +625,67 @@ function TypesTreePanel({
     };
   }, [loadedModels, parser]);
 
-  // Helper function to check if a class has actual types (not just UNDEFINED)
-  const hasActualTypes = useCallback((classData: { totalCount: number; typeGroups: Map<TypeGroup['typeId'], TypeGroup> }) => {
-    // If there's only one type group and it's UNDEFINED, then it has no actual types
-    if (classData.typeGroups.size === 1 && classData.typeGroups.has('UNDEFINED')) {
-      return false;
-    }
-    // If there are multiple type groups or the single group is not UNDEFINED, it has actual types
-    return classData.typeGroups.size > 1 || !classData.typeGroups.has('UNDEFINED');
-  }, []);
-
-  // Filter classes based on search query and power user mode
+  // Filter classes based on search query (including type names) and power user mode
   const filteredModels = useMemo(() => {
-    const baseModels = loadedModels.map(model => {
-      const classIndex = classIndexes.get(model.modelID!) || new Map();
-      let filteredIndex: ClassIndex = new Map();
-      const matchedKeys = new Set<string>();
-
-      // Apply power user filtering first
-      if (!showClassesWithoutTypes) {
-        // Filter out classes that only have UNDEFINED type groups
-        for (const [className, classData] of Array.from(classIndex.entries())) {
-          if (hasActualTypes(classData)) {
-            filteredIndex.set(className, classData);
-          }
-        }
-      } else {
-        filteredIndex = new Map(classIndex);
-      }
-
-      // Apply search filtering if there's a query
-      if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase();
-        const searchFilteredIndex: ClassIndex = new Map();
-
-        for (const [className, classData] of Array.from(filteredIndex.entries())) {
-          const naturalResult = getNaturalIfcClassName(className, lang as "de" | "en");
-          const naturalName = naturalResult?.name || '';
-
-          if (
-            className.toLowerCase().includes(query) ||
-            naturalName.toLowerCase().includes(query)
-          ) {
-            searchFilteredIndex.set(className, classData);
-            matchedKeys.add(`${model.modelID}-class-${className}`);
-          }
-        }
-        filteredIndex = searchFilteredIndex;
-      }
+    return loadedModels.map((model) => {
+      const classIndex =
+        model.modelID !== null ? classIndexes.get(model.modelID) ?? new Map() : new Map();
+      const filtered = filterClassIndex(
+        classIndex,
+        searchQuery,
+        showClassesWithoutTypes,
+        (className) => getNaturalIfcClassName(className, lang as "de" | "en")?.name || "",
+      );
 
       return {
         model,
-        classIndex: filteredIndex,
-        matchedKeys,
+        modelID: model.modelID,
+        classIndex: filtered.classIndex,
+        matchedByTypeClassNames: filtered.matchedByTypeClassNames,
       };
     });
+  }, [loadedModels, classIndexes, searchQuery, getNaturalIfcClassName, lang, showClassesWithoutTypes]);
 
-    return baseModels;
-  }, [loadedModels, classIndexes, searchQuery, getNaturalIfcClassName, lang, showClassesWithoutTypes, hasActualTypes]);
+  // Fetch instance names lazily in batches when type groups are expanded
+  useEffect(() => {
+    let cancelled = false;
+    loadedNamesRef.current = pruneModelCache(loadedNamesRef.current, activeModelIds);
+
+    const syncNames = async () => {
+      await Promise.resolve();
+      if (cancelled) return;
+      setInstanceNames((prev) => pruneModelCache(prev, activeModelIds));
+
+      const missingByModel = collectMissingInstanceIds(
+        filteredModels,
+        expandedNodeKeys,
+        loadedNamesRef.current,
+      );
+      if (missingByModel.size === 0) return;
+
+      await loadInstanceNamesInBatches({
+        missingByModel,
+        fetchBatch: (modelID, batch) => parser.elementNames(modelID, batch),
+        isActive: (modelID) => !cancelled && activeModelIdsRef.current.has(modelID),
+        onBatch: (modelID, fetched) => {
+          loadedNamesRef.current = mergeModelNames(
+            loadedNamesRef.current,
+            modelID,
+            fetched,
+            activeModelIdsRef.current,
+          );
+          setInstanceNames((prev) =>
+            mergeModelNames(prev, modelID, fetched, activeModelIdsRef.current),
+          );
+        },
+      });
+    };
+
+    syncNames();
+    return () => {
+      cancelled = true;
+    };
+  }, [filteredModels, expandedNodeKeys, parser, activeModelIds]);
 
   // Find path to an instance in the types view
   const findPathToInstanceInTypes = useCallback((targetModelID: number, targetExpressID: number): string | null => {
@@ -746,10 +775,11 @@ function TypesTreePanel({
   const renderClassNode = (
     model: LoadedModelData,
     className: string,
-    classData: { totalCount: number; typeGroups: Map<TypeGroup['typeId'], TypeGroup> }
+    classData: { totalCount: number; typeGroups: Map<TypeGroup['typeId'], TypeGroup> },
+    matchedByType: boolean,
   ) => {
     const classKey = `${model.modelID}-class-${className}`;
-    const isExpanded = expandedNodeKeys.has(classKey);
+    const isExpanded = expandedNodeKeys.has(classKey) || matchedByType;
     const naturalResult = getNaturalIfcClassName(className, lang as "de" | "en");
     const naturalName = naturalResult?.name || className;
 
@@ -836,6 +866,12 @@ function TypesTreePanel({
     const isSelected = selectedElement?.modelID === instance.modelID &&
       selectedElement?.expressID === instance.expressID;
     const shouldScrollToThisNode = selectedNodeKeyForScroll === instanceKey;
+    const label = formatInstanceLabel(
+      instance.expressID,
+      instanceNames.get(instance.modelID)?.get(instance.expressID),
+    );
+    const tooltipText =
+      label.kind === "named" ? `${label.name} ${label.stepId}` : label.text;
 
     return (
       <div
@@ -847,11 +883,21 @@ function TypesTreePanel({
         )}
         style={{ paddingLeft: '4rem' }}
         onClick={() => selectElement(instance)}
+        title={tooltipText}
       >
-        <span className="w-6 h-6 mr-1"></span>
-        <Cuboid className="w-4 h-4 mr-2 text-gray-500" />
+        <span className="w-6 h-6 mr-1 shrink-0"></span>
+        <Cuboid className="w-4 h-4 mr-2 text-gray-500 shrink-0" />
         <span className="truncate flex-grow">
-          {`Element ${instance.expressID}`}
+          {label.kind === "named" ? (
+            <>
+              {label.name}{" "}
+              <span className="text-muted-foreground font-normal">
+                {label.stepId}
+              </span>
+            </>
+          ) : (
+            label.text
+          )}
         </span>
       </div>
     );
@@ -911,7 +957,7 @@ function TypesTreePanel({
       </div>
 
       <div className="flex-1 p-0 space-y-0 overflow-y-auto text-xs">
-        {filteredModels.map(({ model, classIndex }) => {
+        {filteredModels.map(({ model, classIndex, matchedByTypeClassNames }) => {
           if (!classIndex || classIndex.size === 0) {
             return (
               <div
@@ -941,7 +987,12 @@ function TypesTreePanel({
               </div>
 
               {Array.from(classIndex.entries()).map(([className, classData]) =>
-                renderClassNode(model, className, classData)
+                renderClassNode(
+                  model,
+                  className,
+                  classData,
+                  matchedByTypeClassNames.has(className),
+                )
               )}
             </div>
           );

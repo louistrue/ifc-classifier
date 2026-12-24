@@ -14,6 +14,7 @@ export class IfcParser {
   private batches = new Map<number, Batch>();
   private names = new Map<number, Promise<string[]>>();
   private classIndexes = new Map<number, Promise<ClassIndex>>();
+  private elementNameCache = new Map<number, Map<number, string | null>>();
 
   constructor(private port: Port) {
     port.onmessage = ({ data }: MessageEvent<ParserReply>) => {
@@ -71,6 +72,49 @@ export class IfcParser {
     return this.once(this.classIndexes, modelID, () => this.call("classIndex", modelID));
   }
 
+  /** Reads and caches element Names per model; drops late results if the model closes in flight. */
+  async elementNames(modelID: number, expressIDs: number[]): Promise<Map<number, string | null>> {
+    let cache = this.elementNameCache.get(modelID);
+    const missing: number[] = [];
+    const seen = new Set<number>();
+    for (const id of expressIDs) {
+      if (seen.has(id) || cache?.has(id)) continue;
+      seen.add(id);
+      missing.push(id);
+    }
+
+    if (missing.length > 0) {
+      if (!cache) {
+        cache = new Map();
+        this.elementNameCache.set(modelID, cache);
+      }
+      const targetCache = cache;
+      let fetched: (string | null)[];
+      try {
+        fetched = await this.call("elementNames", modelID, missing);
+      } catch (error) {
+        if (this.elementNameCache.get(modelID) === targetCache && targetCache.size === 0) {
+          this.elementNameCache.delete(modelID);
+        }
+        throw error;
+      }
+      if (this.elementNameCache.get(modelID) !== targetCache) {
+        return new Map();
+      }
+      missing.forEach((id, index) => {
+        targetCache.set(id, fetched[index] ?? null);
+      });
+    }
+
+    const result = new Map<number, string | null>();
+    if (cache) {
+      for (const id of expressIDs) {
+        if (cache.has(id)) result.set(id, cache.get(id)!);
+      }
+    }
+    return result;
+  }
+
   /** Elements asked for at the same time are read with one request. */
   async properties(modelID: number, expressID: number): Promise<ParsedElementProperties> {
     let batch = this.batches.get(modelID);
@@ -97,6 +141,7 @@ export class IfcParser {
   close(modelID: number) {
     this.names.delete(modelID);
     this.classIndexes.delete(modelID);
+    this.elementNameCache.delete(modelID);
     this.call("close", modelID).catch((error) => console.error("Error closing model:", error));
   }
 
