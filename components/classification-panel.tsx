@@ -2175,7 +2175,7 @@ export function ClassificationPanel() {
                         <div key={k} className="flex justify-between gap-1">
                           <span className="capitalize">{k}</span>
                           <span className="text-right break-all">
-                            {Array.isArray(v) ? v.join(", ") : v}
+                            {Array.isArray(v) ? v.join(", ") : String(v)}
                           </span>
                         </div>
                       ))}

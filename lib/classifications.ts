@@ -15,10 +15,8 @@ export function mergeNewClassifications<
     const current = next ?? existing;
     if (Object.prototype.hasOwnProperty.call(current, item.code)) continue;
     if (!next) next = { ...existing };
-    next[item.code] = {
-      ...item,
-      elements: item.elements ? [...item.elements] : [],
-    };
+    const elements = item.elements ? item.elements.slice() : [];
+    next[item.code] = { ...item, elements } as T;
   }
   return next ?? existing;
 }
