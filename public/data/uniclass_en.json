@@ -1,0 +1,2834 @@
+[
+  {
+    "code": "En_20",
+    "name": "Administrative, commercial and protective service entities",
+    "color": "#81b222",
+    "elements": []
+  },
+  {
+    "code": "En_20_10",
+    "name": "Legislative entities",
+    "color": "#97db18",
+    "elements": []
+  },
+  {
+    "code": "En_20_10_45",
+    "name": "Governmental buildings",
+    "color": "#ca23de",
+    "elements": []
+  },
+  {
+    "code": "En_20_15",
+    "name": "Administrative office entities",
+    "color": "#8b15d3",
+    "elements": []
+  },
+  {
+    "code": "En_20_15_10",
+    "name": "Multiple occupation office buildings",
+    "color": "#9d4e1f",
+    "elements": []
+  },
+  {
+    "code": "En_20_15_70",
+    "name": "Single occupation office buildings",
+    "color": "#46aac4",
+    "elements": []
+  },
+  {
+    "code": "En_20_20",
+    "name": "Secular representative entities",
+    "color": "#98eb39",
+    "elements": []
+  },
+  {
+    "code": "En_20_20_10",
+    "name": "Buildings for representatives of nation states abroad",
+    "color": "#40e654",
+    "elements": []
+  },
+  {
+    "code": "En_20_20_40",
+    "name": "Local government buildings",
+    "color": "#3538c9",
+    "elements": []
+  },
+  {
+    "code": "En_20_20_50",
+    "name": "National government buildings",
+    "color": "#38b66b",
+    "elements": []
+  },
+  {
+    "code": "En_20_20_70",
+    "name": "Regional government buildings",
+    "color": "#19aa9d",
+    "elements": []
+  },
+  {
+    "code": "En_20_45",
+    "name": "Motor vehicle maintenance and fuelling entities",
+    "color": "#50a627",
+    "elements": []
+  },
+  {
+    "code": "En_20_45_50",
+    "name": "Motor vehicle fuelling and charging entities",
+    "color": "#c13041",
+    "elements": []
+  },
+  {
+    "code": "En_20_45_54",
+    "name": "Motor vehicle servicing and repair entities",
+    "color": "#e22c7f",
+    "elements": []
+  },
+  {
+    "code": "En_20_50",
+    "name": "Commercial entities",
+    "color": "#37d614",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_05",
+    "name": "Auction buildings",
+    "color": "#a12687",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_22",
+    "name": "Department stores",
+    "color": "#1a35b1",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_29",
+    "name": "Financial and professional services buildings",
+    "color": "#1cbdcc",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_50",
+    "name": "Markets",
+    "color": "#75239a",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_53",
+    "name": "Mixed use buildings",
+    "color": "#b1267f",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_55",
+    "name": "Motor vehicle sales entities",
+    "color": "#c84819",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_80",
+    "name": "Shop units",
+    "color": "#81e32a",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_85",
+    "name": "Supermarkets",
+    "color": "#ec4667",
+    "elements": []
+  },
+  {
+    "code": "En_20_50_97",
+    "name": "Wholesale buildings",
+    "color": "#51e064",
+    "elements": []
+  },
+  {
+    "code": "En_20_55",
+    "name": "Postal communications entities",
+    "color": "#acd547",
+    "elements": []
+  },
+  {
+    "code": "En_20_55_65",
+    "name": "Post office buildings",
+    "color": "#7533d1",
+    "elements": []
+  },
+  {
+    "code": "En_20_55_80",
+    "name": "Sorting office buildings",
+    "color": "#bec621",
+    "elements": []
+  },
+  {
+    "code": "En_20_60",
+    "name": "Military entities",
+    "color": "#3ae1ef",
+    "elements": []
+  },
+  {
+    "code": "En_20_60_02",
+    "name": "Air force buildings",
+    "color": "#27b9bb",
+    "elements": []
+  },
+  {
+    "code": "En_20_60_10",
+    "name": "Army buildings",
+    "color": "#a01395",
+    "elements": []
+  },
+  {
+    "code": "En_20_60_56",
+    "name": "Navy buildings",
+    "color": "#a72297",
+    "elements": []
+  },
+  {
+    "code": "En_20_65",
+    "name": "Law enforcement operational entities",
+    "color": "#3654d9",
+    "elements": []
+  },
+  {
+    "code": "En_20_65_09",
+    "name": "Police buildings",
+    "color": "#c8131b",
+    "elements": []
+  },
+  {
+    "code": "En_20_70",
+    "name": "Judicial entities",
+    "color": "#a63aaf",
+    "elements": []
+  },
+  {
+    "code": "En_20_70_40",
+    "name": "Law court buildings",
+    "color": "#699724",
+    "elements": []
+  },
+  {
+    "code": "En_20_75",
+    "name": "Detention entities",
+    "color": "#aebc20",
+    "elements": []
+  },
+  {
+    "code": "En_20_75_10",
+    "name": "Detention buildings",
+    "color": "#55ce8a",
+    "elements": []
+  },
+  {
+    "code": "En_20_80",
+    "name": "Weapons training ranges",
+    "color": "#3dba34",
+    "elements": []
+  },
+  {
+    "code": "En_20_80_29",
+    "name": "Firing range buildings",
+    "color": "#a929dc",
+    "elements": []
+  },
+  {
+    "code": "En_20_80_30",
+    "name": "Exterior firing ranges",
+    "color": "#aeb436",
+    "elements": []
+  },
+  {
+    "code": "En_20_85",
+    "name": "Security entities",
+    "color": "#34a88e",
+    "elements": []
+  },
+  {
+    "code": "En_20_85_15",
+    "name": "Security control buildings",
+    "color": "#16b4c7",
+    "elements": []
+  },
+  {
+    "code": "En_20_85_30",
+    "name": "Security fences",
+    "color": "#b9163c",
+    "elements": []
+  },
+  {
+    "code": "En_20_90",
+    "name": "Incident support entities",
+    "color": "#2f33c2",
+    "elements": []
+  },
+  {
+    "code": "En_20_90_10",
+    "name": "Fire and rescue training buildings",
+    "color": "#9daa19",
+    "elements": []
+  },
+  {
+    "code": "En_20_90_15",
+    "name": "Fire station buildings",
+    "color": "#dd4356",
+    "elements": []
+  },
+  {
+    "code": "En_25",
+    "name": "Cultural, educational, scientific and information entities",
+    "color": "#53ddd2",
+    "elements": []
+  },
+  {
+    "code": "En_25_05",
+    "name": "Commemoration entities",
+    "color": "#b928dc",
+    "elements": []
+  },
+  {
+    "code": "En_25_05_35",
+    "name": "Gardens of remembrance",
+    "color": "#50d790",
+    "elements": []
+  },
+  {
+    "code": "En_25_05_50",
+    "name": "Memorials",
+    "color": "#2fdba1",
+    "elements": []
+  },
+  {
+    "code": "En_25_05_55",
+    "name": "Monuments",
+    "color": "#339ac4",
+    "elements": []
+  },
+  {
+    "code": "En_25_10",
+    "name": "Educational entities",
+    "color": "#842c99",
+    "elements": []
+  },
+  {
+    "code": "En_25_10_10",
+    "name": "Preschool educational buildings",
+    "color": "#2ea867",
+    "elements": []
+  },
+  {
+    "code": "En_25_10_20",
+    "name": "Infant educational buildings",
+    "color": "#b9b432",
+    "elements": []
+  },
+  {
+    "code": "En_25_10_30",
+    "name": "Primary educational buildings",
+    "color": "#4bdcc4",
+    "elements": []
+  },
+  {
+    "code": "En_25_10_40",
+    "name": "Secondary educational buildings",
+    "color": "#219f48",
+    "elements": []
+  },
+  {
+    "code": "En_25_10_50",
+    "name": "Pre-tertiary educational buildings",
+    "color": "#c132eb",
+    "elements": []
+  },
+  {
+    "code": "En_25_10_60",
+    "name": "Tertiary educational buildings",
+    "color": "#5fd71a",
+    "elements": []
+  },
+  {
+    "code": "En_25_10_70",
+    "name": "Adult educational buildings",
+    "color": "#944ac3",
+    "elements": []
+  },
+  {
+    "code": "En_25_30",
+    "name": "Scientific and laboratory entities",
+    "color": "#30cf20",
+    "elements": []
+  },
+  {
+    "code": "En_25_30_40",
+    "name": "Laboratory buildings",
+    "color": "#de3283",
+    "elements": []
+  },
+  {
+    "code": "En_25_30_50",
+    "name": "Meteorological stations",
+    "color": "#2ae1c9",
+    "elements": []
+  },
+  {
+    "code": "En_25_30_60",
+    "name": "Observatory buildings",
+    "color": "#31b4a9",
+    "elements": []
+  },
+  {
+    "code": "En_25_30_66",
+    "name": "Observatory antennas",
+    "color": "#e72ec8",
+    "elements": []
+  },
+  {
+    "code": "En_25_30_70",
+    "name": "Research buildings",
+    "color": "#4233d2",
+    "elements": []
+  },
+  {
+    "code": "En_25_30_77",
+    "name": "Seed banks",
+    "color": "#97d314",
+    "elements": []
+  },
+  {
+    "code": "En_25_30_90",
+    "name": "Triangulation pillars",
+    "color": "#2b26b6",
+    "elements": []
+  },
+  {
+    "code": "En_25_50",
+    "name": "Exhibition entities",
+    "color": "#5db935",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_02",
+    "name": "Art exhibition buildings",
+    "color": "#a03fe3",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_04",
+    "name": "Art installations",
+    "color": "#be7b28",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_15",
+    "name": "Collection exhibition buildings",
+    "color": "#5edc20",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_29",
+    "name": "Fauna exhibition buildings",
+    "color": "#5fb210",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_30",
+    "name": "Fauna exhibition grounds",
+    "color": "#908927",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_31",
+    "name": "Flora exhibition buildings",
+    "color": "#c1279b",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_32",
+    "name": "Flora exhibition grounds",
+    "color": "#16b4c2",
+    "elements": []
+  },
+  {
+    "code": "En_25_50_54",
+    "name": "Multipurpose exhibition buildings",
+    "color": "#b4ec38",
+    "elements": []
+  },
+  {
+    "code": "En_25_70",
+    "name": "Information entities",
+    "color": "#c49415",
+    "elements": []
+  },
+  {
+    "code": "En_25_70_02",
+    "name": "Archive buildings",
+    "color": "#37ae93",
+    "elements": []
+  },
+  {
+    "code": "En_25_70_13",
+    "name": "Conference buildings",
+    "color": "#62d229",
+    "elements": []
+  },
+  {
+    "code": "En_25_70_42",
+    "name": "Information kiosks",
+    "color": "#e0a31f",
+    "elements": []
+  },
+  {
+    "code": "En_25_70_47",
+    "name": "Library buildings",
+    "color": "#16a59d",
+    "elements": []
+  },
+  {
+    "code": "En_25_90",
+    "name": "Worship entities",
+    "color": "#e02d2c",
+    "elements": []
+  },
+  {
+    "code": "En_25_90_30",
+    "name": "Faith worship buildings",
+    "color": "#28d467",
+    "elements": []
+  },
+  {
+    "code": "En_30",
+    "name": "Industrial entities",
+    "color": "#238ed5",
+    "elements": []
+  },
+  {
+    "code": "En_30_10",
+    "name": "Mineral extraction entities",
+    "color": "#ea7c3b",
+    "elements": []
+  },
+  {
+    "code": "En_30_10_57",
+    "name": "Offshore oil and gas extraction platforms",
+    "color": "#e03be0",
+    "elements": []
+  },
+  {
+    "code": "En_30_10_80",
+    "name": "Spoil heaps",
+    "color": "#7bc21f",
+    "elements": []
+  },
+  {
+    "code": "En_30_10_85",
+    "name": "Surface mining structures",
+    "color": "#659c20",
+    "elements": []
+  },
+  {
+    "code": "En_30_10_86",
+    "name": "Surface mining cuttings",
+    "color": "#3cd5c9",
+    "elements": []
+  },
+  {
+    "code": "En_30_10_90",
+    "name": "Underground mining structures",
+    "color": "#79af37",
+    "elements": []
+  },
+  {
+    "code": "En_30_20",
+    "name": "Nuclear and chemical management entities",
+    "color": "#a5e63d",
+    "elements": []
+  },
+  {
+    "code": "En_30_20_15",
+    "name": "Radioactivity waste management control buildings",
+    "color": "#3b13a6",
+    "elements": []
+  },
+  {
+    "code": "En_30_20_30",
+    "name": "High heat generating radioactive waste management tunnel",
+    "color": "#d9354e",
+    "elements": []
+  },
+  {
+    "code": "En_30_20_35",
+    "name": "High heat radioactive waste package transfer buildings",
+    "color": "#952f2e",
+    "elements": []
+  },
+  {
+    "code": "En_30_20_45",
+    "name": "Low heat radioactive waste package transfer buildings",
+    "color": "#1e989a",
+    "elements": []
+  },
+  {
+    "code": "En_30_20_60",
+    "name": "Low heat generating radioactive waste management vault",
+    "color": "#83ab20",
+    "elements": []
+  },
+  {
+    "code": "En_30_20_70",
+    "name": "Radioactivity decontamination buildings",
+    "color": "#993293",
+    "elements": []
+  },
+  {
+    "code": "En_30_20_75",
+    "name": "Radioactivity effluent management buildings",
+    "color": "#2168bc",
+    "elements": []
+  },
+  {
+    "code": "En_30_30",
+    "name": "Mineral processing entities",
+    "color": "#bc38d3",
+    "elements": []
+  },
+  {
+    "code": "En_30_30_33",
+    "name": "Gas processing structures",
+    "color": "#b81f3f",
+    "elements": []
+  },
+  {
+    "code": "En_30_30_58",
+    "name": "Oil processing structures",
+    "color": "#97204d",
+    "elements": []
+  },
+  {
+    "code": "En_30_30_59",
+    "name": "Ore processing structures",
+    "color": "#d44012",
+    "elements": []
+  },
+  {
+    "code": "En_30_40",
+    "name": "Animal and plant products processing entities",
+    "color": "#82e62a",
+    "elements": []
+  },
+  {
+    "code": "En_30_40_01",
+    "name": "Animal processing buildings",
+    "color": "#a1982a",
+    "elements": []
+  },
+  {
+    "code": "En_30_40_20",
+    "name": "Crop processing buildings",
+    "color": "#a2b820",
+    "elements": []
+  },
+  {
+    "code": "En_30_40_30",
+    "name": "Fish processing buildings",
+    "color": "#9f3920",
+    "elements": []
+  },
+  {
+    "code": "En_30_40_40",
+    "name": "Horticultural processing buildings",
+    "color": "#96da41",
+    "elements": []
+  },
+  {
+    "code": "En_30_40_90",
+    "name": "Timber processing buildings",
+    "color": "#bc5a1b",
+    "elements": []
+  },
+  {
+    "code": "En_30_50",
+    "name": "Manufacturing entities",
+    "color": "#3f298d",
+    "elements": []
+  },
+  {
+    "code": "En_30_50_15",
+    "name": "Cranes",
+    "color": "#9027e0",
+    "elements": []
+  },
+  {
+    "code": "En_30_50_50",
+    "name": "Manufacturing buildings",
+    "color": "#26a0ac",
+    "elements": []
+  },
+  {
+    "code": "En_30_60",
+    "name": "Cleaning and maintenance entities",
+    "color": "#b0d323",
+    "elements": []
+  },
+  {
+    "code": "En_30_60_20",
+    "name": "Decontamination laundry buildings",
+    "color": "#178a9e",
+    "elements": []
+  },
+  {
+    "code": "En_30_60_40",
+    "name": "Laundry buildings",
+    "color": "#704ae2",
+    "elements": []
+  },
+  {
+    "code": "En_30_60_50",
+    "name": "Maintenance buildings",
+    "color": "#29ea34",
+    "elements": []
+  },
+  {
+    "code": "En_30_60_94",
+    "name": "Vehicle cleaning buildings",
+    "color": "#62cb8b",
+    "elements": []
+  },
+  {
+    "code": "En_30_70",
+    "name": "Process entities",
+    "color": "#209b51",
+    "elements": []
+  },
+  {
+    "code": "En_30_70_13",
+    "name": "Chimney stacks",
+    "color": "#ae3082",
+    "elements": []
+  },
+  {
+    "code": "En_30_70_15",
+    "name": "Conveyors",
+    "color": "#7532c1",
+    "elements": []
+  },
+  {
+    "code": "En_30_70_17",
+    "name": "Cooling towers",
+    "color": "#e79043",
+    "elements": []
+  },
+  {
+    "code": "En_30_70_28",
+    "name": "Equipment gantries",
+    "color": "#ddbe55",
+    "elements": []
+  },
+  {
+    "code": "En_30_80",
+    "name": "Mechanical power generation",
+    "color": "#79d062",
+    "elements": []
+  },
+  {
+    "code": "En_30_80_96",
+    "name": "Watermills",
+    "color": "#46ac2b",
+    "elements": []
+  },
+  {
+    "code": "En_30_80_97",
+    "name": "Windmills",
+    "color": "#d13bdc",
+    "elements": []
+  },
+  {
+    "code": "En_30_85",
+    "name": "Marine and water entities",
+    "color": "#c631dc",
+    "elements": []
+  },
+  {
+    "code": "En_30_85_07",
+    "name": "Boathouse buildings",
+    "color": "#2cd449",
+    "elements": []
+  },
+  {
+    "code": "En_30_85_08",
+    "name": "Boatyard buildings",
+    "color": "#a27134",
+    "elements": []
+  },
+  {
+    "code": "En_30_85_24",
+    "name": "Dry docks",
+    "color": "#2ea79d",
+    "elements": []
+  },
+  {
+    "code": "En_30_85_80",
+    "name": "Shipyard buildings",
+    "color": "#742cc0",
+    "elements": []
+  },
+  {
+    "code": "En_30_90",
+    "name": "Warehousing and distribution entities",
+    "color": "#352e8f",
+    "elements": []
+  },
+  {
+    "code": "En_30_90_33",
+    "name": "Goods warehousing buildings",
+    "color": "#1b48ca",
+    "elements": []
+  },
+  {
+    "code": "En_30_90_35",
+    "name": "Goods distribution buildings",
+    "color": "#c2df2b",
+    "elements": []
+  },
+  {
+    "code": "En_32",
+    "name": "Water and land management entities",
+    "color": "#b0692c",
+    "elements": []
+  },
+  {
+    "code": "En_32_10",
+    "name": "Agricultural and horticultural entities",
+    "color": "#912c5e",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_02",
+    "name": "Arable buildings",
+    "color": "#35df62",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_04",
+    "name": "Arable land",
+    "color": "#3aea9a",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_20",
+    "name": "Coppices",
+    "color": "#15c64c",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_28",
+    "name": "Fishing buildings",
+    "color": "#a9d135",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_29",
+    "name": "Fishing cages",
+    "color": "#1782b3",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_30",
+    "name": "Forestry buildings",
+    "color": "#b83140",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_31",
+    "name": "Forestry plantations",
+    "color": "#5a29d3",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_37",
+    "name": "Hedges",
+    "color": "#2a7299",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_39",
+    "name": "Horticultural buildings",
+    "color": "#10bab0",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_40",
+    "name": "Horticultural land",
+    "color": "#ab4818",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_46",
+    "name": "Livestock buildings",
+    "color": "#1d9838",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_47",
+    "name": "Livestock paddocks and fields",
+    "color": "#2f6bb4",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_93",
+    "name": "Vineyard and winery buildings",
+    "color": "#247ae7",
+    "elements": []
+  },
+  {
+    "code": "En_32_10_94",
+    "name": "Vineyard plantations",
+    "color": "#9b5fce",
+    "elements": []
+  },
+  {
+    "code": "En_32_35",
+    "name": "Grounds",
+    "color": "#6a14cf",
+    "elements": []
+  },
+  {
+    "code": "En_32_35_05",
+    "name": "Arboretums",
+    "color": "#30dcec",
+    "elements": []
+  },
+  {
+    "code": "En_32_35_15",
+    "name": "Community gardens",
+    "color": "#a33121",
+    "elements": []
+  },
+  {
+    "code": "En_32_35_33",
+    "name": "Gardens",
+    "color": "#4a23c4",
+    "elements": []
+  },
+  {
+    "code": "En_32_35_36",
+    "name": "Hard landscapes",
+    "color": "#d52c21",
+    "elements": []
+  },
+  {
+    "code": "En_32_35_80",
+    "name": "Soft landscapes",
+    "color": "#38ccd8",
+    "elements": []
+  },
+  {
+    "code": "En_32_40",
+    "name": "Land managed entities",
+    "color": "#254cb7",
+    "elements": []
+  },
+  {
+    "code": "En_32_40_20",
+    "name": "Cuttings",
+    "color": "#b839e3",
+    "elements": []
+  },
+  {
+    "code": "En_32_40_26",
+    "name": "Embankments",
+    "color": "#3d3ad4",
+    "elements": []
+  },
+  {
+    "code": "En_32_40_30",
+    "name": "False cuttings",
+    "color": "#9841d4",
+    "elements": []
+  },
+  {
+    "code": "En_32_40_90",
+    "name": "Trenches",
+    "color": "#b22254",
+    "elements": []
+  },
+  {
+    "code": "En_32_50",
+    "name": "Marine and water side entities",
+    "color": "#3fda55",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_20",
+    "name": "Degaussing and acoustic ranges",
+    "color": "#7deb29",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_22",
+    "name": "Dock buildings",
+    "color": "#3be651",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_44",
+    "name": "Jetties",
+    "color": "#ad1d24",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_46",
+    "name": "Landing stages",
+    "color": "#a81a13",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_58",
+    "name": "Offshore anchorages",
+    "color": "#2bab8b",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_63",
+    "name": "Piers",
+    "color": "#70b428",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_69",
+    "name": "Quays",
+    "color": "#95d759",
+    "elements": []
+  },
+  {
+    "code": "En_32_50_98",
+    "name": "Wharfs",
+    "color": "#d728a2",
+    "elements": []
+  },
+  {
+    "code": "En_32_60",
+    "name": "Pollution control entities",
+    "color": "#9b23bc",
+    "elements": []
+  },
+  {
+    "code": "En_32_60_60",
+    "name": "Permeable reactive barriers",
+    "color": "#386edc",
+    "elements": []
+  },
+  {
+    "code": "En_32_85",
+    "name": "Water control and retaining entities",
+    "color": "#2cd2e4",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_06",
+    "name": "Barrier beaches",
+    "color": "#ad9116",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_10",
+    "name": "Breakwaters",
+    "color": "#1a8ac3",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_15",
+    "name": "Control gates",
+    "color": "#50d56f",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_21",
+    "name": "Dams",
+    "color": "#7c2b92",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_23",
+    "name": "Debris screens",
+    "color": "#43c47c",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_24",
+    "name": "Dolphins",
+    "color": "#d0c231",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_25",
+    "name": "Draw-off towers",
+    "color": "#25e01e",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_30",
+    "name": "Flood prevention structures",
+    "color": "#ed2534",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_31",
+    "name": "Flumes",
+    "color": "#ab3639",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_35",
+    "name": "Groynes",
+    "color": "#4fc676",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_37",
+    "name": "High ground",
+    "color": "#913723",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_45",
+    "name": "Levees",
+    "color": "#7ae546",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_59",
+    "name": "Outfalls",
+    "color": "#e2b344",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_72",
+    "name": "Revetments",
+    "color": "#26e07f",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_77",
+    "name": "Sea dikes",
+    "color": "#b6303c",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_80",
+    "name": "Sluices",
+    "color": "#55d163",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_82",
+    "name": "Spillways",
+    "color": "#ab3d32",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_84",
+    "name": "Stilling basins",
+    "color": "#2a29ba",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_96",
+    "name": "Water retaining structures",
+    "color": "#d0cf4e",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_97",
+    "name": "Weirs",
+    "color": "#312ad0",
+    "elements": []
+  },
+  {
+    "code": "En_32_85_98",
+    "name": "Wells",
+    "color": "#2ba882",
+    "elements": []
+  },
+  {
+    "code": "En_32_95",
+    "name": "Waterways",
+    "color": "#9e266a",
+    "elements": []
+  },
+  {
+    "code": "En_32_95_14",
+    "name": "Channels",
+    "color": "#ba2f9a",
+    "elements": []
+  },
+  {
+    "code": "En_32_95_16",
+    "name": "Complex culverts",
+    "color": "#7aab34",
+    "elements": []
+  },
+  {
+    "code": "En_32_95_23",
+    "name": "Ditches",
+    "color": "#5736b6",
+    "elements": []
+  },
+  {
+    "code": "En_32_95_59",
+    "name": "Open channels",
+    "color": "#8b1cd3",
+    "elements": []
+  },
+  {
+    "code": "En_32_95_80",
+    "name": "Simple culverts",
+    "color": "#d155a8",
+    "elements": []
+  },
+  {
+    "code": "En_32_95_85",
+    "name": "Surface water channels",
+    "color": "#39bd72",
+    "elements": []
+  },
+  {
+    "code": "En_32_95_86",
+    "name": "Swales",
+    "color": "#1ea122",
+    "elements": []
+  },
+  {
+    "code": "En_35",
+    "name": "Medical, health, welfare and sanitary entities",
+    "color": "#12c690",
+    "elements": []
+  },
+  {
+    "code": "En_35_10",
+    "name": "Medical entities",
+    "color": "#b2133f",
+    "elements": []
+  },
+  {
+    "code": "En_35_10_10",
+    "name": "Medical buildings",
+    "color": "#de4412",
+    "elements": []
+  },
+  {
+    "code": "En_35_50",
+    "name": "Welfare entities",
+    "color": "#8542e8",
+    "elements": []
+  },
+  {
+    "code": "En_35_50_21",
+    "name": "Day welfare buildings",
+    "color": "#20b851",
+    "elements": []
+  },
+  {
+    "code": "En_35_50_70",
+    "name": "Residential welfare buildings",
+    "color": "#21c658",
+    "elements": []
+  },
+  {
+    "code": "En_35_50_94",
+    "name": "Visitor welfare buildings",
+    "color": "#c12cda",
+    "elements": []
+  },
+  {
+    "code": "En_35_70",
+    "name": "Funerary entities",
+    "color": "#d02b58",
+    "elements": []
+  },
+  {
+    "code": "En_35_70_06",
+    "name": "Body storage buildings",
+    "color": "#d93eb8",
+    "elements": []
+  },
+  {
+    "code": "En_35_70_10",
+    "name": "Burial buildings",
+    "color": "#b921e3",
+    "elements": []
+  },
+  {
+    "code": "En_35_70_11",
+    "name": "Burial grounds",
+    "color": "#8cd959",
+    "elements": []
+  },
+  {
+    "code": "En_35_70_30",
+    "name": "Funeral buildings",
+    "color": "#2aa09b",
+    "elements": []
+  },
+  {
+    "code": "En_35_70_60",
+    "name": "Medical chimney stacks",
+    "color": "#c138bd",
+    "elements": []
+  },
+  {
+    "code": "En_35_80",
+    "name": "Sanitary entities",
+    "color": "#6bcb5e",
+    "elements": []
+  },
+  {
+    "code": "En_35_80_10",
+    "name": "Bathing buildings",
+    "color": "#5863d5",
+    "elements": []
+  },
+  {
+    "code": "En_35_80_90",
+    "name": "Toilet buildings",
+    "color": "#45e98c",
+    "elements": []
+  },
+  {
+    "code": "En_35_85",
+    "name": "Animal entities",
+    "color": "#692adc",
+    "elements": []
+  },
+  {
+    "code": "En_35_85_02",
+    "name": "Animal cage buildings",
+    "color": "#cdb244",
+    "elements": []
+  },
+  {
+    "code": "En_35_85_03",
+    "name": "Animal pen buildings",
+    "color": "#75a328",
+    "elements": []
+  },
+  {
+    "code": "En_35_85_84",
+    "name": "Stable buildings",
+    "color": "#933183",
+    "elements": []
+  },
+  {
+    "code": "En_35_90",
+    "name": "Animal medical, health, welfare and funerary entities",
+    "color": "#b6283d",
+    "elements": []
+  },
+  {
+    "code": "En_35_90_10",
+    "name": "Animal cemeteries",
+    "color": "#b0ec3f",
+    "elements": []
+  },
+  {
+    "code": "En_35_90_30",
+    "name": "Animal funerary buildings",
+    "color": "#bc22d2",
+    "elements": []
+  },
+  {
+    "code": "En_35_90_50",
+    "name": "Animal medical buildings",
+    "color": "#a21a9a",
+    "elements": []
+  },
+  {
+    "code": "En_40",
+    "name": "Recreational entities",
+    "color": "#de811b",
+    "elements": []
+  },
+  {
+    "code": "En_40_05",
+    "name": "Amusement entities",
+    "color": "#26a123",
+    "elements": []
+  },
+  {
+    "code": "En_40_05_03",
+    "name": "Amusement buildings",
+    "color": "#d83555",
+    "elements": []
+  },
+  {
+    "code": "En_40_05_13",
+    "name": "Casinos",
+    "color": "#9f2bed",
+    "elements": []
+  },
+  {
+    "code": "En_40_05_27",
+    "name": "E-sport buildings",
+    "color": "#c05a3b",
+    "elements": []
+  },
+  {
+    "code": "En_40_05_42",
+    "name": "Indoor fairgrounds",
+    "color": "#7562cc",
+    "elements": []
+  },
+  {
+    "code": "En_40_05_60",
+    "name": "Outdoor fairgrounds",
+    "color": "#7f32b4",
+    "elements": []
+  },
+  {
+    "code": "En_40_05_68",
+    "name": "Public amenities",
+    "color": "#d0bd3a",
+    "elements": []
+  },
+  {
+    "code": "En_40_20",
+    "name": "Dining entities",
+    "color": "#b8c112",
+    "elements": []
+  },
+  {
+    "code": "En_40_20_23",
+    "name": "Dining buildings",
+    "color": "#b7e226",
+    "elements": []
+  },
+  {
+    "code": "En_40_35",
+    "name": "Historic entities",
+    "color": "#bd193b",
+    "elements": []
+  },
+  {
+    "code": "En_40_35_10",
+    "name": "Buildings of historic interest",
+    "color": "#3fd3da",
+    "elements": []
+  },
+  {
+    "code": "En_40_35_36",
+    "name": "Historic buildings",
+    "color": "#5db5cd",
+    "elements": []
+  },
+  {
+    "code": "En_40_60",
+    "name": "Performing arts entities",
+    "color": "#c72618",
+    "elements": []
+  },
+  {
+    "code": "En_40_60_10",
+    "name": "Multiple performing arts buildings",
+    "color": "#9226df",
+    "elements": []
+  },
+  {
+    "code": "En_40_60_70",
+    "name": "Single performing arts buildings",
+    "color": "#1128c9",
+    "elements": []
+  },
+  {
+    "code": "En_40_75",
+    "name": "Social recreation entities",
+    "color": "#5dcbc6",
+    "elements": []
+  },
+  {
+    "code": "En_40_75_10",
+    "name": "Multiple social recreation buildings",
+    "color": "#a0732c",
+    "elements": []
+  },
+  {
+    "code": "En_40_75_15",
+    "name": "Club houses",
+    "color": "#47e49a",
+    "elements": []
+  },
+  {
+    "code": "En_40_75_70",
+    "name": "Single social recreation buildings",
+    "color": "#c139af",
+    "elements": []
+  },
+  {
+    "code": "En_40_75_94",
+    "name": "Visitor centres",
+    "color": "#c25f1e",
+    "elements": []
+  },
+  {
+    "code": "En_42",
+    "name": "Sport and activity entities",
+    "color": "#612b8a",
+    "elements": []
+  },
+  {
+    "code": "En_42_15",
+    "name": "Courts, pitches and field sports entities",
+    "color": "#a22dbb",
+    "elements": []
+  },
+  {
+    "code": "En_42_15_06",
+    "name": "Ball courts",
+    "color": "#c64540",
+    "elements": []
+  },
+  {
+    "code": "En_42_15_81",
+    "name": "Sports grounds",
+    "color": "#ec4280",
+    "elements": []
+  },
+  {
+    "code": "En_42_15_82",
+    "name": "Sports pitches",
+    "color": "#2b10af",
+    "elements": []
+  },
+  {
+    "code": "En_42_40",
+    "name": "Indoor activity entities",
+    "color": "#ab3563",
+    "elements": []
+  },
+  {
+    "code": "En_42_40_80",
+    "name": "Sports buildings",
+    "color": "#189d3c",
+    "elements": []
+  },
+  {
+    "code": "En_42_55",
+    "name": "Outdoor activity entities",
+    "color": "#d43f4b",
+    "elements": []
+  },
+  {
+    "code": "En_42_55_01",
+    "name": "Activity grounds",
+    "color": "#2e9c88",
+    "elements": []
+  },
+  {
+    "code": "En_42_55_34",
+    "name": "Golf driving ranges",
+    "color": "#5830a4",
+    "elements": []
+  },
+  {
+    "code": "En_42_85",
+    "name": "Swimming entities",
+    "color": "#4cbb30",
+    "elements": []
+  },
+  {
+    "code": "En_42_85_60",
+    "name": "Outdoor swimming pools",
+    "color": "#4ed491",
+    "elements": []
+  },
+  {
+    "code": "En_42_85_83",
+    "name": "Swimming pool buildings",
+    "color": "#c551b0",
+    "elements": []
+  },
+  {
+    "code": "En_42_90",
+    "name": "Water activity entities",
+    "color": "#2cb46f",
+    "elements": []
+  },
+  {
+    "code": "En_42_95",
+    "name": "Winter sports entities",
+    "color": "#3fd546",
+    "elements": []
+  },
+  {
+    "code": "En_42_95_40",
+    "name": "Ice rink buildings",
+    "color": "#50cec2",
+    "elements": []
+  },
+  {
+    "code": "En_42_95_80",
+    "name": "Ski resort buildings",
+    "color": "#2914a0",
+    "elements": []
+  },
+  {
+    "code": "En_45",
+    "name": "Residential entities",
+    "color": "#9e13a5",
+    "elements": []
+  },
+  {
+    "code": "En_45_10",
+    "name": "Residential buildings",
+    "color": "#bb359d",
+    "elements": []
+  },
+  {
+    "code": "En_45_10_39",
+    "name": "Houses",
+    "color": "#ae2a5c",
+    "elements": []
+  },
+  {
+    "code": "En_45_10_47",
+    "name": "Long-term residential buildings",
+    "color": "#62a22d",
+    "elements": []
+  },
+  {
+    "code": "En_45_10_70",
+    "name": "Short-term residential buildings",
+    "color": "#d0d51d",
+    "elements": []
+  },
+  {
+    "code": "En_45_10_90",
+    "name": "Temporary residential buildings",
+    "color": "#49e37b",
+    "elements": []
+  },
+  {
+    "code": "En_50",
+    "name": "Waste disposal entities",
+    "color": "#dc4595",
+    "elements": []
+  },
+  {
+    "code": "En_50_10",
+    "name": "Gas waste collection entities",
+    "color": "#5bcfac",
+    "elements": []
+  },
+  {
+    "code": "En_50_20",
+    "name": "Wet waste collection entities",
+    "color": "#36bfd4",
+    "elements": []
+  },
+  {
+    "code": "En_50_20_10",
+    "name": "Wet waste collection tanks",
+    "color": "#14c336",
+    "elements": []
+  },
+  {
+    "code": "En_50_30",
+    "name": "Drainage and wastewater collection",
+    "color": "#92db15",
+    "elements": []
+  },
+  {
+    "code": "En_50_30_25",
+    "name": "Drainage collection pipelines",
+    "color": "#19cc65",
+    "elements": []
+  },
+  {
+    "code": "En_50_30_85",
+    "name": "Surface water collection pipelines",
+    "color": "#41d958",
+    "elements": []
+  },
+  {
+    "code": "En_50_30_98",
+    "name": "Wastewater collection pipelines",
+    "color": "#3087e1",
+    "elements": []
+  },
+  {
+    "code": "En_50_30_99",
+    "name": "Wastewater collection structures",
+    "color": "#1de3a0",
+    "elements": []
+  },
+  {
+    "code": "En_50_40",
+    "name": "Dry waste collection and distribution",
+    "color": "#9512db",
+    "elements": []
+  },
+  {
+    "code": "En_50_40_10",
+    "name": "Dry waste collection structures",
+    "color": "#38cf53",
+    "elements": []
+  },
+  {
+    "code": "En_50_40_11",
+    "name": "Dry waste storage structures",
+    "color": "#43a220",
+    "elements": []
+  },
+  {
+    "code": "En_50_40_12",
+    "name": "Dry waste storage yards",
+    "color": "#981c1d",
+    "elements": []
+  },
+  {
+    "code": "En_50_40_50",
+    "name": "Dry waste distribution structures",
+    "color": "#211c98",
+    "elements": []
+  },
+  {
+    "code": "En_50_50",
+    "name": "Gas waste storage, treatment and disposal",
+    "color": "#a07a16",
+    "elements": []
+  },
+  {
+    "code": "En_50_60",
+    "name": "Wet waste storage, treatment and disposal",
+    "color": "#5b932d",
+    "elements": []
+  },
+  {
+    "code": "En_50_70",
+    "name": "Drainage storage, treatment and disposal",
+    "color": "#6630a0",
+    "elements": []
+  },
+  {
+    "code": "En_50_75",
+    "name": "Wastewater storage, treatment and disposal",
+    "color": "#c13b83",
+    "elements": []
+  },
+  {
+    "code": "En_50_75_15",
+    "name": "Wastewater entities",
+    "color": "#dc2723",
+    "elements": []
+  },
+  {
+    "code": "En_50_75_40",
+    "name": "Wastewater treatment buildings",
+    "color": "#b73651",
+    "elements": []
+  },
+  {
+    "code": "En_50_75_45",
+    "name": "Wastewater treatment entities",
+    "color": "#6f3fdc",
+    "elements": []
+  },
+  {
+    "code": "En_50_75_70",
+    "name": "Wastewater disposal buildings",
+    "color": "#209699",
+    "elements": []
+  },
+  {
+    "code": "En_50_75_96",
+    "name": "Wastewater storage structures",
+    "color": "#309592",
+    "elements": []
+  },
+  {
+    "code": "En_50_80",
+    "name": "Dry waste treatment and disposal",
+    "color": "#3cdcba",
+    "elements": []
+  },
+  {
+    "code": "En_50_80_40",
+    "name": "Dry waste treatment structures",
+    "color": "#57e54b",
+    "elements": []
+  },
+  {
+    "code": "En_50_80_70",
+    "name": "Dry waste disposal structures",
+    "color": "#1c45eb",
+    "elements": []
+  },
+  {
+    "code": "En_55",
+    "name": "Piped supply entities",
+    "color": "#a614a5",
+    "elements": []
+  },
+  {
+    "code": "En_55_05",
+    "name": "Gas extraction, treatment and storage",
+    "color": "#1bbad1",
+    "elements": []
+  },
+  {
+    "code": "En_55_05_30",
+    "name": "Gas extraction structures",
+    "color": "#1c46cb",
+    "elements": []
+  },
+  {
+    "code": "En_55_05_35",
+    "name": "Gas extraction vessels",
+    "color": "#312b95",
+    "elements": []
+  },
+  {
+    "code": "En_55_05_38",
+    "name": "Gas extraction pipelines",
+    "color": "#c63ae4",
+    "elements": []
+  },
+  {
+    "code": "En_55_05_40",
+    "name": "Gas storage tanks",
+    "color": "#8dbc39",
+    "elements": []
+  },
+  {
+    "code": "En_55_05_70",
+    "name": "Gas treatment buildings",
+    "color": "#ac2572",
+    "elements": []
+  },
+  {
+    "code": "En_55_05_75",
+    "name": "Gas treatment plant",
+    "color": "#3d1ece",
+    "elements": []
+  },
+  {
+    "code": "En_55_05_78",
+    "name": "Gas treatment pipelines",
+    "color": "#8f1bdc",
+    "elements": []
+  },
+  {
+    "code": "En_55_10",
+    "name": "Liquid fuel extraction and treatment entities",
+    "color": "#24948c",
+    "elements": []
+  },
+  {
+    "code": "En_55_10_10",
+    "name": "Oil extraction structures",
+    "color": "#2d3891",
+    "elements": []
+  },
+  {
+    "code": "En_55_10_45",
+    "name": "Oil storage tanks",
+    "color": "#259b45",
+    "elements": []
+  },
+  {
+    "code": "En_55_10_50",
+    "name": "Fuel treatment buildings",
+    "color": "#461eea",
+    "elements": []
+  },
+  {
+    "code": "En_55_10_55",
+    "name": "Fuel treatment tanks",
+    "color": "#94276e",
+    "elements": []
+  },
+  {
+    "code": "En_55_10_58",
+    "name": "Fuel treatment pipelines",
+    "color": "#3141a9",
+    "elements": []
+  },
+  {
+    "code": "En_55_15",
+    "name": "Water extraction and treatment entities",
+    "color": "#8c3cc7",
+    "elements": []
+  },
+  {
+    "code": "En_55_15_10",
+    "name": "Water extraction buildings",
+    "color": "#12d5ba",
+    "elements": []
+  },
+  {
+    "code": "En_55_15_15",
+    "name": "Water extraction tanks",
+    "color": "#191dec",
+    "elements": []
+  },
+  {
+    "code": "En_55_15_20",
+    "name": "Water extraction pipelines",
+    "color": "#3f2fb1",
+    "elements": []
+  },
+  {
+    "code": "En_55_15_50",
+    "name": "Water treatment buildings",
+    "color": "#8b34c8",
+    "elements": []
+  },
+  {
+    "code": "En_55_15_55",
+    "name": "Water treatment tanks",
+    "color": "#d61dd3",
+    "elements": []
+  },
+  {
+    "code": "En_55_20",
+    "name": "Gas supply entities",
+    "color": "#7ece55",
+    "elements": []
+  },
+  {
+    "code": "En_55_20_50",
+    "name": "Gas distribution structures",
+    "color": "#cf5cb5",
+    "elements": []
+  },
+  {
+    "code": "En_55_20_60",
+    "name": "Gas distribution pipelines",
+    "color": "#4b1cc2",
+    "elements": []
+  },
+  {
+    "code": "En_55_30",
+    "name": "Fire extinguishing supply entities",
+    "color": "#95331f",
+    "elements": []
+  },
+  {
+    "code": "En_55_40",
+    "name": "Steam supply entities",
+    "color": "#5eccba",
+    "elements": []
+  },
+  {
+    "code": "En_55_50",
+    "name": "Liquid fuel supply entities",
+    "color": "#82b319",
+    "elements": []
+  },
+  {
+    "code": "En_55_50_20",
+    "name": "Fuel distribution pipelines",
+    "color": "#c68e52",
+    "elements": []
+  },
+  {
+    "code": "En_55_50_45",
+    "name": "Liquid fuel distribution buildings",
+    "color": "#4ad972",
+    "elements": []
+  },
+  {
+    "code": "En_55_60",
+    "name": "Process liquid supply entities",
+    "color": "#d76b2c",
+    "elements": []
+  },
+  {
+    "code": "En_55_70",
+    "name": "Water supply entities",
+    "color": "#6168ca",
+    "elements": []
+  },
+  {
+    "code": "En_55_70_10",
+    "name": "Water distribution buildings",
+    "color": "#7d22de",
+    "elements": []
+  },
+  {
+    "code": "En_55_70_18",
+    "name": "Water distribution pipelines",
+    "color": "#26c650",
+    "elements": []
+  },
+  {
+    "code": "En_55_90",
+    "name": "Piped solids supply entities",
+    "color": "#93e941",
+    "elements": []
+  },
+  {
+    "code": "En_60",
+    "name": "Heating, cooling and refrigeration entities",
+    "color": "#9c541f",
+    "elements": []
+  },
+  {
+    "code": "En_60_30",
+    "name": "Rail and paving heating entities",
+    "color": "#3416c0",
+    "elements": []
+  },
+  {
+    "code": "En_60_40",
+    "name": "Space heating and cooling entities",
+    "color": "#a44fcd",
+    "elements": []
+  },
+  {
+    "code": "En_60_40_10",
+    "name": "District heating buildings",
+    "color": "#afe13b",
+    "elements": []
+  },
+  {
+    "code": "En_60_40_20",
+    "name": "District heating pipelines",
+    "color": "#32a0eb",
+    "elements": []
+  },
+  {
+    "code": "En_60_40_50",
+    "name": "District cooling buildings",
+    "color": "#4ba92a",
+    "elements": []
+  },
+  {
+    "code": "En_60_40_60",
+    "name": "District cooling pipelines",
+    "color": "#96bb17",
+    "elements": []
+  },
+  {
+    "code": "En_60_60",
+    "name": "Refrigeration entities",
+    "color": "#e5ad4b",
+    "elements": []
+  },
+  {
+    "code": "En_60_80",
+    "name": "Drying entities",
+    "color": "#8ea90e",
+    "elements": []
+  },
+  {
+    "code": "En_65",
+    "name": "Ventilation and air conditioning entities",
+    "color": "#4084ce",
+    "elements": []
+  },
+  {
+    "code": "En_65_40",
+    "name": "Ventilation entities",
+    "color": "#319956",
+    "elements": []
+  },
+  {
+    "code": "En_65_40_80",
+    "name": "Shaft and tunnel ventilation plant building",
+    "color": "#dad020",
+    "elements": []
+  },
+  {
+    "code": "En_65_80",
+    "name": "Air conditioning entities",
+    "color": "#d9821d",
+    "elements": []
+  },
+  {
+    "code": "En_70",
+    "name": "Electrical power generation and distribution entities",
+    "color": "#b9c53c",
+    "elements": []
+  },
+  {
+    "code": "En_70_10",
+    "name": "Electrical power generation entities",
+    "color": "#3feb81",
+    "elements": []
+  },
+  {
+    "code": "En_70_10_10",
+    "name": "Electrical power generation buildings",
+    "color": "#27ad17",
+    "elements": []
+  },
+  {
+    "code": "En_70_10_80",
+    "name": "Solar panel fields",
+    "color": "#1f95a6",
+    "elements": []
+  },
+  {
+    "code": "En_70_10_90",
+    "name": "Wind turbines",
+    "color": "#e99427",
+    "elements": []
+  },
+  {
+    "code": "En_70_30",
+    "name": "Electricity distribution and transmission entities",
+    "color": "#13d574",
+    "elements": []
+  },
+  {
+    "code": "En_70_30_18",
+    "name": "Electricity transmission pylons and lines",
+    "color": "#298fd0",
+    "elements": []
+  },
+  {
+    "code": "En_70_30_35",
+    "name": "High-voltage electricity substations",
+    "color": "#4047d1",
+    "elements": []
+  },
+  {
+    "code": "En_70_30_45",
+    "name": "Low-voltage electricity substations",
+    "color": "#31a67e",
+    "elements": []
+  },
+  {
+    "code": "En_70_30_90",
+    "name": "Underground electricity transmission lines",
+    "color": "#ab6023",
+    "elements": []
+  },
+  {
+    "code": "En_75",
+    "name": "Communications, security, safety and protection entities",
+    "color": "#48abdc",
+    "elements": []
+  },
+  {
+    "code": "En_75_10",
+    "name": "Communication entities",
+    "color": "#28babc",
+    "elements": []
+  },
+  {
+    "code": "En_75_10_10",
+    "name": "Broadcast communications buildings",
+    "color": "#6538ca",
+    "elements": []
+  },
+  {
+    "code": "En_75_10_16",
+    "name": "Broadcast communications masts and towers",
+    "color": "#e4d343",
+    "elements": []
+  },
+  {
+    "code": "En_75_10_20",
+    "name": "Data centres",
+    "color": "#e83e91",
+    "elements": []
+  },
+  {
+    "code": "En_75_30",
+    "name": "Signalling entities",
+    "color": "#8baf13",
+    "elements": []
+  },
+  {
+    "code": "En_75_30_10",
+    "name": "Peer-to-peer communications buildings",
+    "color": "#3969d8",
+    "elements": []
+  },
+  {
+    "code": "En_75_30_18",
+    "name": "Peer-to-peer communications networks",
+    "color": "#21a0ea",
+    "elements": []
+  },
+  {
+    "code": "En_75_30_78",
+    "name": "Signalling control centres",
+    "color": "#a18418",
+    "elements": []
+  },
+  {
+    "code": "En_75_40",
+    "name": "Security systems entities",
+    "color": "#2d5fa2",
+    "elements": []
+  },
+  {
+    "code": "En_75_50",
+    "name": "Safety and protection entities",
+    "color": "#9f3822",
+    "elements": []
+  },
+  {
+    "code": "En_75_60",
+    "name": "Environmental safety entities",
+    "color": "#8c13aa",
+    "elements": []
+  },
+  {
+    "code": "En_75_70",
+    "name": "Control and management entities",
+    "color": "#2fd554",
+    "elements": []
+  },
+  {
+    "code": "En_75_70_60",
+    "name": "Operational control centres",
+    "color": "#27b8eb",
+    "elements": []
+  },
+  {
+    "code": "En_75_80",
+    "name": "Protection entities",
+    "color": "#1fa72b",
+    "elements": []
+  },
+  {
+    "code": "En_80",
+    "name": "Transport entities",
+    "color": "#272aab",
+    "elements": []
+  },
+  {
+    "code": "En_80_05",
+    "name": "Aerospace entities",
+    "color": "#3de814",
+    "elements": []
+  },
+  {
+    "code": "En_80_05_01",
+    "name": "Air traffic control towers",
+    "color": "#3eb2be",
+    "elements": []
+  },
+  {
+    "code": "En_80_05_02",
+    "name": "Aircraft hangars",
+    "color": "#24aa2c",
+    "elements": []
+  },
+  {
+    "code": "En_80_05_60",
+    "name": "Passenger terminal buildings",
+    "color": "#346da4",
+    "elements": []
+  },
+  {
+    "code": "En_80_20",
+    "name": "Cable transport entities",
+    "color": "#ae3230",
+    "elements": []
+  },
+  {
+    "code": "En_80_20_11",
+    "name": "Cable car entities",
+    "color": "#1cbe96",
+    "elements": []
+  },
+  {
+    "code": "En_80_20_12",
+    "name": "Cable car stations",
+    "color": "#392ee3",
+    "elements": []
+  },
+  {
+    "code": "En_80_20_86",
+    "name": "Suspended cableways",
+    "color": "#2234a1",
+    "elements": []
+  },
+  {
+    "code": "En_80_35",
+    "name": "Road entities",
+    "color": "#c23362",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_01",
+    "name": "Access roads",
+    "color": "#2b9943",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_05",
+    "name": "Bus lanes",
+    "color": "#2a6ce2",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_07",
+    "name": "Bus maintenance depots",
+    "color": "#259d16",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_09",
+    "name": "Bus and coach stations",
+    "color": "#8a2fb9",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_34",
+    "name": "Guided bus lanes",
+    "color": "#43e032",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_35",
+    "name": "Highway maintenance depots",
+    "color": "#852bc0",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_38",
+    "name": "Highway service stations",
+    "color": "#2abc88",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_56",
+    "name": "Motorways",
+    "color": "#2d93c2",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_67",
+    "name": "Private roads",
+    "color": "#91aa1f",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_74",
+    "name": "Roads",
+    "color": "#30d8b3",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_77",
+    "name": "Service area buildings",
+    "color": "#d57937",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_88",
+    "name": "Tollgates",
+    "color": "#e22e76",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_89",
+    "name": "Tracks",
+    "color": "#d32fbc",
+    "elements": []
+  },
+  {
+    "code": "En_80_35_90",
+    "name": "Truck maintenance depots",
+    "color": "#da9220",
+    "elements": []
+  },
+  {
+    "code": "En_80_40",
+    "name": "Pathways",
+    "color": "#4b53c8",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_08",
+    "name": "Bridleways",
+    "color": "#1fdbcb",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_10",
+    "name": "Byways",
+    "color": "#3b8bd8",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_20",
+    "name": "Cycle pathways",
+    "color": "#36a3a2",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_30",
+    "name": "Footpaths",
+    "color": "#a58032",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_37",
+    "name": "Hiking paths",
+    "color": "#db604a",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_66",
+    "name": "Promenades",
+    "color": "#a91b31",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_70",
+    "name": "Rambler ways",
+    "color": "#4f96cf",
+    "elements": []
+  },
+  {
+    "code": "En_80_40_90",
+    "name": "Trails",
+    "color": "#9eb330",
+    "elements": []
+  },
+  {
+    "code": "En_80_45",
+    "name": "Vehicle storage entities",
+    "color": "#16e874",
+    "elements": []
+  },
+  {
+    "code": "En_80_45_08",
+    "name": "Bus parks",
+    "color": "#c330bd",
+    "elements": []
+  },
+  {
+    "code": "En_80_45_11",
+    "name": "Car garaging entities",
+    "color": "#37e9eb",
+    "elements": []
+  },
+  {
+    "code": "En_80_45_17",
+    "name": "Coach parks",
+    "color": "#b338b7",
+    "elements": []
+  },
+  {
+    "code": "En_80_45_55",
+    "name": "Multistorey vehicle parks",
+    "color": "#d34cc0",
+    "elements": []
+  },
+  {
+    "code": "En_80_45_85",
+    "name": "Surface vehicle parks",
+    "color": "#801de0",
+    "elements": []
+  },
+  {
+    "code": "En_80_45_89",
+    "name": "Truck parks",
+    "color": "#9028cc",
+    "elements": []
+  },
+  {
+    "code": "En_80_45_92",
+    "name": "Underground vehicle parks",
+    "color": "#227ae8",
+    "elements": []
+  },
+  {
+    "code": "En_80_50",
+    "name": "Railway entities",
+    "color": "#3c63ba",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_53",
+    "name": "Monorail entities",
+    "color": "#a316bd",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_58",
+    "name": "Platforms",
+    "color": "#7013a0",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_60",
+    "name": "Rack rail maintenance buildings",
+    "color": "#26bc1d",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_62",
+    "name": "Rack railways track entities",
+    "color": "#182db3",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_64",
+    "name": "Rail distribution depots",
+    "color": "#4dca7d",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_68",
+    "name": "Rail marshalling entities",
+    "color": "#d89654",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_71",
+    "name": "Railway corridors",
+    "color": "#bb119a",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_74",
+    "name": "Railway stations",
+    "color": "#bdc214",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_76",
+    "name": "Railway sidings",
+    "color": "#83b615",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_78",
+    "name": "Rolling stock depots",
+    "color": "#4fa3e3",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_83",
+    "name": "Station buildings",
+    "color": "#1818ec",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_86",
+    "name": "Track maintenance depots",
+    "color": "#4fb41a",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_87",
+    "name": "Trackside circuit breaker equipment buildings",
+    "color": "#37c220",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_88",
+    "name": "Train maintenance depots",
+    "color": "#a1261c",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_90",
+    "name": "Tramways",
+    "color": "#a41f77",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_94",
+    "name": "Underground railway stations",
+    "color": "#15e072",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_95",
+    "name": "Wagon decontamination buildings",
+    "color": "#1f9f7b",
+    "elements": []
+  },
+  {
+    "code": "En_80_50_97",
+    "name": "Wagon maintenance buildings",
+    "color": "#7d4ddc",
+    "elements": []
+  },
+  {
+    "code": "En_80_70",
+    "name": "Marine and waterways transport entities",
+    "color": "#d44fb8",
+    "elements": []
+  },
+  {
+    "code": "En_80_70_06",
+    "name": "Barge loading terminals",
+    "color": "#542ed3",
+    "elements": []
+  },
+  {
+    "code": "En_80_70_11",
+    "name": "Canal channels",
+    "color": "#d348e7",
+    "elements": []
+  },
+  {
+    "code": "En_80_70_15",
+    "name": "Canal locks",
+    "color": "#5ab1d3",
+    "elements": []
+  },
+  {
+    "code": "En_80_70_46",
+    "name": "Lake passenger terminals",
+    "color": "#58d047",
+    "elements": []
+  },
+  {
+    "code": "En_80_70_50",
+    "name": "Marinas",
+    "color": "#1244d3",
+    "elements": []
+  },
+  {
+    "code": "En_80_70_71",
+    "name": "River passenger terminals",
+    "color": "#641beb",
+    "elements": []
+  },
+  {
+    "code": "En_80_90",
+    "name": "Transport hub entities",
+    "color": "#c1db54",
+    "elements": []
+  },
+  {
+    "code": "En_80_90_30",
+    "name": "Freight depots",
+    "color": "#dd4f8b",
+    "elements": []
+  },
+  {
+    "code": "En_80_90_66",
+    "name": "Rail freight entities",
+    "color": "#1177bc",
+    "elements": []
+  },
+  {
+    "code": "En_80_90_73",
+    "name": "Road freight depots",
+    "color": "#82b217",
+    "elements": []
+  },
+  {
+    "code": "En_80_90_90",
+    "name": "Transport interchanges",
+    "color": "#41d29a",
+    "elements": []
+  },
+  {
+    "code": "En_80_94",
+    "name": "Bridges",
+    "color": "#b5ed3b",
+    "elements": []
+  },
+  {
+    "code": "En_80_94_30",
+    "name": "Fixed bridges",
+    "color": "#32965e",
+    "elements": []
+  },
+  {
+    "code": "En_80_94_50",
+    "name": "Moveable bridges",
+    "color": "#1a2dbb",
+    "elements": []
+  },
+  {
+    "code": "En_80_96",
+    "name": "Tunnels and shafts",
+    "color": "#37b824",
+    "elements": []
+  },
+  {
+    "code": "En_80_96_20",
+    "name": "Drift tunnels",
+    "color": "#c4331e",
+    "elements": []
+  },
+  {
+    "code": "En_80_96_46",
+    "name": "Lined drift tunnels",
+    "color": "#804cd5",
+    "elements": []
+  },
+  {
+    "code": "En_80_96_49",
+    "name": "Lined tunnels",
+    "color": "#9c1c9e",
+    "elements": []
+  },
+  {
+    "code": "En_80_96_80",
+    "name": "Shafts",
+    "color": "#b52172",
+    "elements": []
+  },
+  {
+    "code": "En_80_96_90",
+    "name": "Tunnels",
+    "color": "#8ad956",
+    "elements": []
+  },
+  {
+    "code": "En_80_96_91",
+    "name": "Tunnel portals",
+    "color": "#9f1db8",
+    "elements": []
+  },
+  {
+    "code": "En_80_96_92",
+    "name": "Underpasses",
+    "color": "#df5429",
+    "elements": []
+  },
+  {
+    "code": "En_90",
+    "name": "Circulation and storage entities",
+    "color": "#1f87ce",
+    "elements": []
+  },
+  {
+    "code": "En_90_10",
+    "name": "Circulation entities",
+    "color": "#6730ab",
+    "elements": []
+  },
+  {
+    "code": "En_90_10_02",
+    "name": "Access stairways and walkways",
+    "color": "#5d9a21",
+    "elements": []
+  },
+  {
+    "code": "En_90_10_62",
+    "name": "Pedestrianized areas",
+    "color": "#161ad2",
+    "elements": []
+  },
+  {
+    "code": "En_90_10_77",
+    "name": "External service areas",
+    "color": "#88d048",
+    "elements": []
+  },
+  {
+    "code": "En_90_50",
+    "name": "Storage entities",
+    "color": "#e2b715",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_02",
+    "name": "Agricultural storage buildings",
+    "color": "#4dd698",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_03",
+    "name": "Agricultural storage silos",
+    "color": "#46a52c",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_28",
+    "name": "Explosives stores",
+    "color": "#d043ce",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_50",
+    "name": "Manufacturing tanks and silos",
+    "color": "#7cc942",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_53",
+    "name": "Mineral storage silos",
+    "color": "#de4694",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_55",
+    "name": "Motor vehicle storage entities",
+    "color": "#16519f",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_68",
+    "name": "Refrigerated container storage entities",
+    "color": "#4d23e6",
+    "elements": []
+  },
+  {
+    "code": "En_90_50_70",
+    "name": "Storage buildings",
+    "color": "#68da20",
+    "elements": []
+  },
+  {
+    "code": "En_90_90",
+    "name": "Plant and control entities",
+    "color": "#17cf58",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_09",
+    "name": "Buried services routes",
+    "color": "#2dd05a",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_11",
+    "name": "Cable routes",
+    "color": "#ba227e",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_33",
+    "name": "Gauge houses",
+    "color": "#912961",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_35",
+    "name": "Gauging station buildings",
+    "color": "#8cc730",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_50",
+    "name": "Mechanical services buildings",
+    "color": "#c0682a",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_64",
+    "name": "Plant and equipment buildings",
+    "color": "#15ac3a",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_68",
+    "name": "Pump houses",
+    "color": "#c530c8",
+    "elements": []
+  },
+  {
+    "code": "En_90_90_80",
+    "name": "Services routes",
+    "color": "#923e2a",
+    "elements": []
+  }
+]

@@ -1,0 +1,1346 @@
+[
+  {
+    "code": "Ro_10",
+    "name": "Management roles",
+    "color": "#e5b042",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10",
+    "name": "Organization roles",
+    "color": "#2287d1",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_05",
+    "name": "Associate",
+    "color": "#a7ec36",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_12",
+    "name": "Chairman",
+    "color": "#7712ae",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_14",
+    "name": "Chief executive officer",
+    "color": "#3de98d",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_16",
+    "name": "Chief financial officer",
+    "color": "#17a019",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_18",
+    "name": "Chief operating officer",
+    "color": "#2b75c5",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_20",
+    "name": "Coordinator",
+    "color": "#c7307e",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_25",
+    "name": "Director",
+    "color": "#c5c52f",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_30",
+    "name": "Executive director",
+    "color": "#79ec2a",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_50",
+    "name": "Manager",
+    "color": "#97772b",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_53",
+    "name": "Managing director",
+    "color": "#b39526",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_58",
+    "name": "Non-executive director",
+    "color": "#cc8142",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_60",
+    "name": "Partner",
+    "color": "#3beee6",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_65",
+    "name": "President",
+    "color": "#a2205d",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_70",
+    "name": "Principal",
+    "color": "#39c0b9",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_88",
+    "name": "Technician",
+    "color": "#cdb11f",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_94",
+    "name": "Vice chairman",
+    "color": "#2caecd",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_10_95",
+    "name": "Vice president",
+    "color": "#26913c",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_20",
+    "name": "Client roles",
+    "color": "#4b27df",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_20_14",
+    "name": "Client (K)",
+    "color": "#3959e7",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_20_15",
+    "name": "Client advisor",
+    "color": "#d75475",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_20_16",
+    "name": "Client representative",
+    "color": "#25738d",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_20_26",
+    "name": "Employer",
+    "color": "#357bdc",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30",
+    "name": "Asset management roles",
+    "color": "#3ed584",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_02",
+    "name": "Asset assurance manager",
+    "color": "#a3d22d",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_10",
+    "name": "Built asset security manager",
+    "color": "#21e83e",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_14",
+    "name": "Chief information officer",
+    "color": "#80a21f",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_21",
+    "name": "Asset data governance manager",
+    "color": "#a44ed4",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_27",
+    "name": "Education consultant",
+    "color": "#582aa6",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_42",
+    "name": "Investment consultant",
+    "color": "#cc3a3d",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_50",
+    "name": "Asset manager",
+    "color": "#9b14a6",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_80",
+    "name": "Asset standards manager",
+    "color": "#2e7799",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_30_88",
+    "name": "Technology consultant",
+    "color": "#a653d9",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40",
+    "name": "Operation management roles",
+    "color": "#6b1ab5",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_01",
+    "name": "Access manager",
+    "color": "#2f3b9d",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_11",
+    "name": "Catering manager",
+    "color": "#2762cc",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_20",
+    "name": "Configuration change manager",
+    "color": "#335499",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_22",
+    "name": "Cost manager",
+    "color": "#e4162b",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_24",
+    "name": "Demand manager",
+    "color": "#cd45e3",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_28",
+    "name": "Energy manager",
+    "color": "#a69d34",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_30",
+    "name": "Facilities manager (F)",
+    "color": "#d541b0",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_32",
+    "name": "Fleet manager",
+    "color": "#9a2a7c",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_36",
+    "name": "Health and safety manager",
+    "color": "#1dd9aa",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_43",
+    "name": "IT business analyst",
+    "color": "#bec64d",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_47",
+    "name": "Legal representative",
+    "color": "#9d7332",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_48",
+    "name": "Logistics manager",
+    "color": "#a0a518",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_49",
+    "name": "Maintenance planner",
+    "color": "#a12476",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_50",
+    "name": "Maintenance provider",
+    "color": "#db21e3",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_52",
+    "name": "Management consultant",
+    "color": "#36bd7f",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_53",
+    "name": "Marketing consultant",
+    "color": "#d63040",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_65",
+    "name": "Procurement consultant",
+    "color": "#59d3aa",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_74",
+    "name": "Safety manager",
+    "color": "#91e347",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_76",
+    "name": "Security consultant",
+    "color": "#4eda6b",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_86",
+    "name": "Timetable assurance coordinator",
+    "color": "#6715b0",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_88",
+    "name": "Traffic consultant",
+    "color": "#cd198c",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_40_90",
+    "name": "Transportation manager",
+    "color": "#26aabb",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_80",
+    "name": "Support roles",
+    "color": "#412196",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_80_25",
+    "name": "Editor",
+    "color": "#a53788",
+    "elements": []
+  },
+  {
+    "code": "Ro_10_80_90",
+    "name": "Technical author",
+    "color": "#2d54a3",
+    "elements": []
+  },
+  {
+    "code": "Ro_30",
+    "name": "Delivery roles",
+    "color": "#3dda84",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10",
+    "name": "Delivery team roles",
+    "color": "#c650da",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_13",
+    "name": "Clerk of works",
+    "color": "#d0202d",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_17",
+    "name": "Commissioning engineer",
+    "color": "#cb274b",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_19",
+    "name": "Contract administrator",
+    "color": "#46e041",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_20",
+    "name": "Contractor (W)",
+    "color": "#1baa56",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_22",
+    "name": "Cost consultant",
+    "color": "#337fd0",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_27",
+    "name": "Employer's agent",
+    "color": "#2d8d7d",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_36",
+    "name": "Health and safety consultant",
+    "color": "#1f38c1",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_42",
+    "name": "Information manager",
+    "color": "#ab20b8",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_43",
+    "name": "Insurance consultant",
+    "color": "#3142ad",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_47",
+    "name": "Legal consultant",
+    "color": "#cc279c",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_67",
+    "name": "Project manager",
+    "color": "#cc1821",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_10_85",
+    "name": "Sub-contractor (X)",
+    "color": "#c33b1a",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30",
+    "name": "Official roles",
+    "color": "#3386cb",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_09",
+    "name": "Building control officer",
+    "color": "#1facd6",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_16",
+    "name": "Conservation officer",
+    "color": "#e22de4",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_20",
+    "name": "Development control officer",
+    "color": "#40ade8",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_22",
+    "name": "Dispute resolution officer",
+    "color": "#12a61d",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_26",
+    "name": "Environmental officer",
+    "color": "#16b27b",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_29",
+    "name": "Flood and coastal risk management officer",
+    "color": "#10be76",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_36",
+    "name": "Heritage officer",
+    "color": "#e71bb7",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_60",
+    "name": "Party wall surveyor",
+    "color": "#3f27a7",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_65",
+    "name": "Planning officer",
+    "color": "#4ce475",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_67",
+    "name": "Principal contractor",
+    "color": "#cd5e77",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_30_68",
+    "name": "Principal designer",
+    "color": "#ccce2c",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_40",
+    "name": "Supplier roles",
+    "color": "#1d62b2",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_40_36",
+    "name": "Hardware vendor",
+    "color": "#5f28b6",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_40_40",
+    "name": "Importer",
+    "color": "#af0f38",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_40_54",
+    "name": "Manufacturer",
+    "color": "#518cda",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_40_56",
+    "name": "Nominated supplier",
+    "color": "#17a322",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_40_79",
+    "name": "Software vendor",
+    "color": "#e049e8",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_40_86",
+    "name": "Supplier",
+    "color": "#759928",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50",
+    "name": "Team lead roles",
+    "color": "#abbd1e",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50_04",
+    "name": "Asset management lead",
+    "color": "#2a8093",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50_19",
+    "name": "Construction lead",
+    "color": "#b72e70",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50_25",
+    "name": "Design lead",
+    "color": "#63ce1f",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50_61",
+    "name": "Operation lead",
+    "color": "#c3d22b",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50_69",
+    "name": "Programme lead",
+    "color": "#27b3a9",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50_70",
+    "name": "Project lead",
+    "color": "#bb249c",
+    "elements": []
+  },
+  {
+    "code": "Ro_30_50_90",
+    "name": "Task team lead",
+    "color": "#be9532",
+    "elements": []
+  },
+  {
+    "code": "Ro_50",
+    "name": "Design roles",
+    "color": "#74bb1f",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10",
+    "name": "Building design roles",
+    "color": "#c41d2e",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_01",
+    "name": "Access consultant",
+    "color": "#4b2cd3",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_03",
+    "name": "Architect (A)",
+    "color": "#69af37",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_04",
+    "name": "Architectural designer",
+    "color": "#c6414a",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_05",
+    "name": "Architectural technologist",
+    "color": "#2c3992",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_10",
+    "name": "Building designer",
+    "color": "#55ca77",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_11",
+    "name": "Catering consultant",
+    "color": "#e63eda",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_14",
+    "name": "Cladding designer",
+    "color": "#3d4cbd",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_43",
+    "name": "Interior designer (I)",
+    "color": "#b614ba",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_50",
+    "name": "Lighting designer",
+    "color": "#2be822",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_10_80",
+    "name": "Signage designer",
+    "color": "#332c8c",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20",
+    "name": "Engineering design roles",
+    "color": "#2d9d9b",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_02",
+    "name": "Acoustic engineer",
+    "color": "#1a68ad",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_06",
+    "name": "Bridge engineer",
+    "color": "#7132d2",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_08",
+    "name": "Building services engineer",
+    "color": "#5b1cb5",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_11",
+    "name": "Civil engineer (C)",
+    "color": "#c96a4e",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_24",
+    "name": "Demolition engineer",
+    "color": "#e53268",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_28",
+    "name": "Drainage engineer (D)",
+    "color": "#d0d020",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_30",
+    "name": "Electrical services engineer (E)",
+    "color": "#3e82d5",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_31",
+    "name": "Electronics engineer",
+    "color": "#6a9820",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_33",
+    "name": "Fire engineer",
+    "color": "#23e8a1",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_37",
+    "name": "Geotechnical engineer",
+    "color": "#14c7a9",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_40",
+    "name": "Heating, ventilation and air conditioning engineer (H)",
+    "color": "#e75948",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_41",
+    "name": "Highways engineer (D)",
+    "color": "#a846e7",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_42",
+    "name": "Hydraulic engineer",
+    "color": "#975d24",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_53",
+    "name": "Mechanical, electrical, instrumentation, control and automation (MEICA) engineer",
+    "color": "#b3cb39",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_54",
+    "name": "Mechanical services engineer (M)",
+    "color": "#24992f",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_59",
+    "name": "Overhead wires engineer",
+    "color": "#a4a121",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_65",
+    "name": "Process engineer",
+    "color": "#11a51c",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_68",
+    "name": "Public health engineer (P)",
+    "color": "#80b122",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_70",
+    "name": "Rail engineer",
+    "color": "#192fca",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_72",
+    "name": "Reliability engineer",
+    "color": "#5922b3",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_74",
+    "name": "Rolling stock engineer",
+    "color": "#42ca2b",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_79",
+    "name": "Signalling engineer",
+    "color": "#9abb3c",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_83",
+    "name": "Structural engineer (S)",
+    "color": "#a5652f",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_86",
+    "name": "Systems engineer",
+    "color": "#b6b621",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_88",
+    "name": "Telecommunication engineer",
+    "color": "#8465cc",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_90",
+    "name": "Traffic engineer",
+    "color": "#bb3a2d",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_91",
+    "name": "Tunnel engineer",
+    "color": "#bcc126",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_20_96",
+    "name": "Water services engineer",
+    "color": "#cd5ab1",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_30",
+    "name": "Environmental design roles",
+    "color": "#a61ed3",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_30_04",
+    "name": "Arboriculturalist",
+    "color": "#922163",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_30_25",
+    "name": "Ecologist",
+    "color": "#337feb",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_30_33",
+    "name": "Garden designer",
+    "color": "#d348b1",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_30_47",
+    "name": "Landscape architect (L)",
+    "color": "#0f35b0",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_30_48",
+    "name": "Landscape designer",
+    "color": "#2abfc8",
+    "elements": []
+  },
+  {
+    "code": "Ro_50_30_94",
+    "name": "Urban designer (T)",
+    "color": "#22b116",
+    "elements": []
+  },
+  {
+    "code": "Ro_70",
+    "name": "Site roles",
+    "color": "#34b758",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10",
+    "name": "Surveyor and planner roles",
+    "color": "#485ece",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_10",
+    "name": "Building inspector",
+    "color": "#cd9652",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_11",
+    "name": "Building surveyor (B)",
+    "color": "#47e51c",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_16",
+    "name": "Conservation surveyor",
+    "color": "#2fed5c",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_33",
+    "name": "Geotechnical surveyor (G)",
+    "color": "#3dea5e",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_36",
+    "name": "Heritage surveyor",
+    "color": "#a46414",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_46",
+    "name": "Land surveyor (G)",
+    "color": "#90ce5e",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_64",
+    "name": "Planning consultant",
+    "color": "#da1acd",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_75",
+    "name": "Quantity surveyor (Q)",
+    "color": "#1f7ec2",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_80",
+    "name": "Site investigation consultant",
+    "color": "#8c1ecb",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_10_93",
+    "name": "Utilities surveyor",
+    "color": "#2174aa",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30",
+    "name": "Environmental and geological roles",
+    "color": "#a0c116",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30_04",
+    "name": "Archaeologist",
+    "color": "#b10f5d",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30_27",
+    "name": "Environmental assessor",
+    "color": "#bfd21b",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30_28",
+    "name": "Environmental consultant",
+    "color": "#9519bf",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30_35",
+    "name": "Geographic information system consultant",
+    "color": "#5553c7",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30_39",
+    "name": "Hydrologist",
+    "color": "#34ba6d",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30_85",
+    "name": "Sustainability consultant",
+    "color": "#2c5ead",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_30_94",
+    "name": "Visual impact assessor",
+    "color": "#58b729",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50",
+    "name": "Building trades",
+    "color": "#a41633",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_02",
+    "name": "Access floor installer",
+    "color": "#2a63df",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_07",
+    "name": "Bricklayer",
+    "color": "#3beacf",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_09",
+    "name": "Builder's labourer",
+    "color": "#5ccd17",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_10",
+    "name": "Building insulation installer",
+    "color": "#922196",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_12",
+    "name": "Carpenter",
+    "color": "#486cc4",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_14",
+    "name": "Carpet fitter",
+    "color": "#22ca44",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_16",
+    "name": "Ceiling installer",
+    "color": "#4fced2",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_17",
+    "name": "Cement renderer",
+    "color": "#85dd30",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_18",
+    "name": "Cladding installer",
+    "color": "#2949b7",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_20",
+    "name": "Construction rigger",
+    "color": "#4fa014",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_22",
+    "name": "Crane operator",
+    "color": "#a942d4",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_26",
+    "name": "Earth moving labourer",
+    "color": "#96d151",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_30",
+    "name": "Fencing installer",
+    "color": "#1375aa",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_32",
+    "name": "Flooring installer",
+    "color": "#e2cd26",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_34",
+    "name": "Glazier",
+    "color": "#22dc4f",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_37",
+    "name": "Hoist operator",
+    "color": "#29e3e2",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_44",
+    "name": "Joiner",
+    "color": "#5ded29",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_45",
+    "name": "Landscape installer",
+    "color": "#db9f30",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_46",
+    "name": "Landscape maintenance operative",
+    "color": "#dd3ee3",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_47",
+    "name": "Lift operator",
+    "color": "#568bcd",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_60",
+    "name": "Painter and decorator",
+    "color": "#bf2958",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_61",
+    "name": "Partition installer",
+    "color": "#cb5675",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_62",
+    "name": "Paving and surfacing installer",
+    "color": "#2314bf",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_65",
+    "name": "Plasterer",
+    "color": "#dc4dcd",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_72",
+    "name": "Roofer",
+    "color": "#2dd6cf",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_76",
+    "name": "Scaffolder",
+    "color": "#1ceb52",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_83",
+    "name": "Steel erector",
+    "color": "#a04cd5",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_84",
+    "name": "Steel fixer",
+    "color": "#6c4fde",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_85",
+    "name": "Stonemason",
+    "color": "#a8e048",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_50_88",
+    "name": "Tiler",
+    "color": "#3235cf",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60",
+    "name": "Services trades",
+    "color": "#985a2e",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_10",
+    "name": "Cable layer",
+    "color": "#bab132",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_12",
+    "name": "CCTV installer",
+    "color": "#20aa78",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_25",
+    "name": "Ductwork installer",
+    "color": "#b34220",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_27",
+    "name": "Electrician",
+    "color": "#c4da24",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_30",
+    "name": "Fire detection and alarm system installer",
+    "color": "#a33dea",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_33",
+    "name": "Gas fitter",
+    "color": "#d35f6a",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_47",
+    "name": "Lift installer",
+    "color": "#4014aa",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_63",
+    "name": "Pipe fitter",
+    "color": "#4420d6",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_66",
+    "name": "Plumber",
+    "color": "#1f9e39",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_77",
+    "name": "Security alarm system installer",
+    "color": "#96a125",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_78",
+    "name": "Services insulation intaller",
+    "color": "#a940c7",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_81",
+    "name": "Sprinkler system installer",
+    "color": "#a6d750",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_87",
+    "name": "Telecommunications installer",
+    "color": "#1330e6",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_60_96",
+    "name": "Welder",
+    "color": "#a25d22",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_65",
+    "name": "Site management roles",
+    "color": "#c6a630",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_65_66",
+    "name": "Protection officer",
+    "color": "#1c90ac",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_65_79",
+    "name": "Signalling technician",
+    "color": "#7e9824",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_70",
+    "name": "Rail and road roles",
+    "color": "#a4117f",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_70_37",
+    "name": "Highways operative",
+    "color": "#de873c",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_70_68",
+    "name": "Rail labourer",
+    "color": "#ddd433",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_70_70",
+    "name": "Rail track layer",
+    "color": "#34e92f",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_70_72",
+    "name": "Rail traction technician",
+    "color": "#eecf43",
+    "elements": []
+  },
+  {
+    "code": "Ro_70_70_85",
+    "name": "Street works operative",
+    "color": "#3cd547",
+    "elements": []
+  }
+]

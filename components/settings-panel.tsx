@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Trash2, Check, Plus, Library } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { updateSavedModels, type ModelSource } from "@/lib/demo-models";
+import { UNICLASS_TABLES } from "@/lib/uniclass";
 
 interface AppSettings {
   defaultClassification: string;
@@ -176,7 +177,11 @@ export function SettingsPanel({ onSettingsChanged }: SettingsPanelProps) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="none">{t("settings.none")}</SelectItem>
-                    <SelectItem value="uniclass">Uniclass Pr</SelectItem>
+                    {UNICLASS_TABLES.map((table) => (
+                      <SelectItem key={table.code} value={table.settingValue}>
+                        Uniclass {table.code} – {table.name}
+                      </SelectItem>
+                    ))}
                     <SelectItem value="ebkph">eBKP-H</SelectItem>
                     <SelectItem value="cfc">CFC</SelectItem>
                     <SelectItem value="eccc_bat">eCCC-Bat</SelectItem>

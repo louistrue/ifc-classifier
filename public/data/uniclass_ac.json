@@ -1,0 +1,5510 @@
+[
+  {
+    "code": "Ac_05",
+    "name": "Project management activities",
+    "color": "#d6a92c",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_00",
+    "name": "Strategy stage activities",
+    "color": "#ab202f",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_00_10",
+    "name": "Business case development",
+    "color": "#e0e013",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_00_80",
+    "name": "Strategic brief preparation",
+    "color": "#91862d",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_00_82",
+    "name": "Strategic brief submission",
+    "color": "#4aa336",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10",
+    "name": "Brief stage activities",
+    "color": "#ca6c2f",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_15",
+    "name": "Cost estimate preparation",
+    "color": "#3b84c1",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_17",
+    "name": "Cost estimate submission",
+    "color": "#830eaa",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_29",
+    "name": "Feasibility study preparation",
+    "color": "#33d6b8",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_31",
+    "name": "Feasibility study submission",
+    "color": "#b02431",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_61",
+    "name": "Preliminary design preparation",
+    "color": "#692bd7",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_63",
+    "name": "Preliminary design submission",
+    "color": "#31278b",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_65",
+    "name": "Project brief and objectives preparation",
+    "color": "#b82c5d",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_10_67",
+    "name": "Project brief and objectives submission",
+    "color": "#c43f10",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_20",
+    "name": "Concept stage activities",
+    "color": "#bf163c",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_20_15",
+    "name": "Concept cost report preparation",
+    "color": "#a845e1",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_20_17",
+    "name": "Concept cost report submission",
+    "color": "#8cde43",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_20_21",
+    "name": "Concept design development",
+    "color": "#6b45d7",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_20_23",
+    "name": "Concept design report preparation",
+    "color": "#ee315c",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_20_25",
+    "name": "Concept design report submission",
+    "color": "#d26342",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30",
+    "name": "Definition stage activities",
+    "color": "#12b112",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_03",
+    "name": "Agreement negotiating",
+    "color": "#d4232b",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_10",
+    "name": "Building regulation assessing",
+    "color": "#bf1f67",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_21",
+    "name": "Definition design cost report preparation",
+    "color": "#1f48c7",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_23",
+    "name": "Definition design cost report submission",
+    "color": "#df412d",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_25",
+    "name": "Definition design development",
+    "color": "#ce7d5d",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_27",
+    "name": "Definition design report preparation",
+    "color": "#923f25",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_28",
+    "name": "Definition design submission",
+    "color": "#a28422",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_29",
+    "name": "Drainage adoption agreeing",
+    "color": "#a08233",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_37",
+    "name": "Highways adoption agreeing",
+    "color": "#1caaa3",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_60",
+    "name": "Party wall notices agreeing",
+    "color": "#675ecc",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_64",
+    "name": "Planning preparation",
+    "color": "#474fdb",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_30_85",
+    "name": "Sustainability assessing",
+    "color": "#4e3ee5",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_40",
+    "name": "Design stage activities",
+    "color": "#3b35a0",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_40_60",
+    "name": "Prototype requesting",
+    "color": "#d055ad",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_40_70",
+    "name": "Sample requesting",
+    "color": "#3ae42b",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_40_85",
+    "name": "Technical design cost report preparation",
+    "color": "#dfbe3f",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_40_87",
+    "name": "Technical design development",
+    "color": "#eb1a17",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_40_89",
+    "name": "Technical design report preparation",
+    "color": "#3f8fe7",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_40_91",
+    "name": "Technical design submission",
+    "color": "#29b4a8",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50",
+    "name": "Build and commission stage activities",
+    "color": "#6f2b8d",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_15",
+    "name": "Contractor mobilizing",
+    "color": "#a52e55",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_41",
+    "name": "Information submitting",
+    "color": "#c3c724",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_43",
+    "name": "Inspecting",
+    "color": "#abcb5a",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_51",
+    "name": "Measuring",
+    "color": "#47d6b8",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_54",
+    "name": "Monitoring",
+    "color": "#18e1cd",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_60",
+    "name": "Prototype submission",
+    "color": "#62ac27",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_70",
+    "name": "Sample submission",
+    "color": "#cb33a9",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_72",
+    "name": "Setting out",
+    "color": "#d4568d",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_75",
+    "name": "Starting on site",
+    "color": "#a0d912",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_85",
+    "name": "Tender analyzing",
+    "color": "#bbd326",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_87",
+    "name": "Tender negotiating",
+    "color": "#d92584",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_89",
+    "name": "Tender recommendation reporting",
+    "color": "#2839e1",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_91",
+    "name": "Timber sourcing",
+    "color": "#6b26d7",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_50_97",
+    "name": "Works commencing",
+    "color": "#3e22e4",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60",
+    "name": "Handover and closeout stage activities",
+    "color": "#b1cb63",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60_10",
+    "name": "Building contract administrating",
+    "color": "#cf39de",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60_15",
+    "name": "Completing",
+    "color": "#da4aaf",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60_30",
+    "name": "Final clean",
+    "color": "#4bcdae",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60_35",
+    "name": "Handing over",
+    "color": "#12d661",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60_60",
+    "name": "Partial handing over",
+    "color": "#9ce126",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60_70",
+    "name": "Rectifying non-compliant items",
+    "color": "#346acc",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_60_80",
+    "name": "Sectional completing",
+    "color": "#38b1da",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_70",
+    "name": "Operation and end of life stage activities",
+    "color": "#afd219",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_70_10",
+    "name": "Building user assisting",
+    "color": "#b01432",
+    "elements": []
+  },
+  {
+    "code": "Ac_05_70_48",
+    "name": "Logistics",
+    "color": "#ba35e7",
+    "elements": []
+  },
+  {
+    "code": "Ac_10",
+    "name": "Preparation, construction and repair",
+    "color": "#568bda",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_10",
+    "name": "Deconstruction and demolition",
+    "color": "#e1462b",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_10_20",
+    "name": "Deconstruction",
+    "color": "#df8f28",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_10_25",
+    "name": "Demolition",
+    "color": "#bfef38",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_20",
+    "name": "Decontamination",
+    "color": "#1b6aac",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_30",
+    "name": "Site clearance",
+    "color": "#605dd0",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_30_10",
+    "name": "Bush and scrub removal",
+    "color": "#28c7cd",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_30_15",
+    "name": "Constructed material clearance",
+    "color": "#61b114",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_30_80",
+    "name": "Soil removal",
+    "color": "#437fe8",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_30_90",
+    "name": "Tree removal",
+    "color": "#7728cf",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40",
+    "name": "Construction",
+    "color": "#40e4c1",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_08",
+    "name": "Bricklaying",
+    "color": "#2d60c2",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_11",
+    "name": "Carpentry and joinery",
+    "color": "#e07550",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_13",
+    "name": "Carpet laying",
+    "color": "#99289e",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_22",
+    "name": "Diamond drilling",
+    "color": "#ac9334",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_25",
+    "name": "Ductwork installing",
+    "color": "#ca1a22",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_27",
+    "name": "Electrical system installing",
+    "color": "#ed2a44",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_30",
+    "name": "Formwork installing",
+    "color": "#1ab0bd",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_41",
+    "name": "Internal fitting out",
+    "color": "#1ad734",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_60",
+    "name": "Painting and decorating",
+    "color": "#744de0",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_63",
+    "name": "Pipe fitting",
+    "color": "#39cc68",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_65",
+    "name": "Plastering and rendering",
+    "color": "#a3b00e",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_67",
+    "name": "Plumbing",
+    "color": "#a05628",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_40_88",
+    "name": "Tiling",
+    "color": "#b94325",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_60",
+    "name": "Protection activities",
+    "color": "#ccb934",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_60_90",
+    "name": "Tree protecting",
+    "color": "#1a38e9",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_70",
+    "name": "Remediation, repair and renovation",
+    "color": "#cfef3f",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_70_65",
+    "name": "Remediation",
+    "color": "#3f31ea",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_70_70",
+    "name": "Renovation",
+    "color": "#69c921",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_70_75",
+    "name": "Repair",
+    "color": "#1291b0",
+    "elements": []
+  },
+  {
+    "code": "Ac_10_80",
+    "name": "Structure moving",
+    "color": "#1ea1cf",
+    "elements": []
+  },
+  {
+    "code": "Ac_15",
+    "name": "Survey activities",
+    "color": "#d5cd55",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05",
+    "name": "Aquatic surveying",
+    "color": "#981feb",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05_11",
+    "name": "Canals surveying",
+    "color": "#9d551a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05_15",
+    "name": "Coastal surveying",
+    "color": "#1ddebf",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05_36",
+    "name": "Hydrological surveying",
+    "color": "#173cce",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05_46",
+    "name": "Lakes and ponds surveying",
+    "color": "#e5c643",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05_70",
+    "name": "Reservoirs surveying",
+    "color": "#7212b5",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05_72",
+    "name": "Rivers and streams surveying",
+    "color": "#c3be2a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_05_73",
+    "name": "River estuary surveying",
+    "color": "#287fae",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10",
+    "name": "Surveying methods",
+    "color": "#a64b2a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_01",
+    "name": "Acoustic surveying",
+    "color": "#21ab32",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_03",
+    "name": "Aerial surveying",
+    "color": "#d4684a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_10",
+    "name": "Borehole surveying",
+    "color": "#44c81c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_14",
+    "name": "Closed-circuit television surveying",
+    "color": "#1e9c27",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_22",
+    "name": "Desk top studying",
+    "color": "#dd478a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_32",
+    "name": "Geophysical surveying",
+    "color": "#bf6b31",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_34",
+    "name": "Ground-penetrating radar surveying",
+    "color": "#49ae34",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_70",
+    "name": "Radio frequency location surveying",
+    "color": "#3cce3c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_80",
+    "name": "Satellite surveying",
+    "color": "#c34fc9",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_10_90",
+    "name": "Trial holes surveying",
+    "color": "#d72d5c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15",
+    "name": "Building services condition surveying",
+    "color": "#43e638",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_06",
+    "name": "Below-ground services surveying",
+    "color": "#a4191e",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_08",
+    "name": "Boilers, heating and hot water systems surveying",
+    "color": "#3334ae",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_11",
+    "name": "Catering equipment surveying",
+    "color": "#205ea3",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_15",
+    "name": "Cold water and water treatment systems surveying",
+    "color": "#35c2e7",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_16",
+    "name": "Control systems surveying",
+    "color": "#17e567",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_28",
+    "name": "Escalator and moving pavement systems surveying",
+    "color": "#116eaf",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_30",
+    "name": "Fire alarm systems surveying",
+    "color": "#d93cd7",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_34",
+    "name": "Generators system surveying",
+    "color": "#1138b2",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_47",
+    "name": "Lift installation surveying",
+    "color": "#d75564",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_48",
+    "name": "Low voltage general power electrical installations surveying",
+    "color": "#5ecd66",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_71",
+    "name": "Refrigeration systems surveying",
+    "color": "#ce546a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_82",
+    "name": "Sprinkler systems surveying",
+    "color": "#4a8acf",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_15_95",
+    "name": "Ventilation and air conditioning systems surveying",
+    "color": "#28b182",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20",
+    "name": "Ecological and environmental surveying",
+    "color": "#8e35ca",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_03",
+    "name": "Animal conservation assessment surveying",
+    "color": "#39c799",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_05",
+    "name": "Arboricultural surveying",
+    "color": "#c64bbb",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_08",
+    "name": "Bird and pest surveying",
+    "color": "#9556cf",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_25",
+    "name": "Ecological building surveying",
+    "color": "#6db81d",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_27",
+    "name": "Ecological site surveying",
+    "color": "#8e9c2e",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_28",
+    "name": "Environmental impact assessment surveying",
+    "color": "#b83827",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_40",
+    "name": "Invasive species surveying",
+    "color": "#da19a4",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_46",
+    "name": "Landscape character assessing",
+    "color": "#2533b4",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_48",
+    "name": "Landscape visual assessing",
+    "color": "#5bcac4",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_56",
+    "name": "Nuisance animal species surveying",
+    "color": "#21cf46",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_58",
+    "name": "Ornithological surveying",
+    "color": "#2f9164",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_20_85",
+    "name": "Strategic environmental assessing",
+    "color": "#7bec25",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_30",
+    "name": "Geometric surveying",
+    "color": "#8142db",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_30_50",
+    "name": "Measured and metric surveying",
+    "color": "#e8411c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_30_90",
+    "name": "Topographical surveying",
+    "color": "#1eadaf",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_40",
+    "name": "Hazardous material surveying",
+    "color": "#661fd2",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_40_05",
+    "name": "Asbestos surveying",
+    "color": "#c6a917",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_40_45",
+    "name": "Lead paint surveying",
+    "color": "#592fc9",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_40_70",
+    "name": "Radon and hazardous ground gases surveying",
+    "color": "#b36322",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_45",
+    "name": "Historic building and site surveying",
+    "color": "#9dd35d",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_45_35",
+    "name": "Historic building surveying",
+    "color": "#b63122",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_45_37",
+    "name": "Historic site surveying",
+    "color": "#1f9a29",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50",
+    "name": "Building fabric surveying",
+    "color": "#39d8de",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_10",
+    "name": "Building surveying",
+    "color": "#29e334",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_15",
+    "name": "Concealed elements surveying",
+    "color": "#349e5c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_17",
+    "name": "Concrete cover surveying",
+    "color": "#25b7ba",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_20",
+    "name": "Damp ingress and excess moisture surveying",
+    "color": "#68c93a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_22",
+    "name": "Dilapidations surveying",
+    "color": "#5aa325",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_25",
+    "name": "Doors, windows and glazing surveying",
+    "color": "#302299",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_50",
+    "name": "Masonry surveying",
+    "color": "#d4a83a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_52",
+    "name": "Metalwork surveying",
+    "color": "#c91d5a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_73",
+    "name": "Roof surveying",
+    "color": "#22cdca",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_85",
+    "name": "Structural surveying",
+    "color": "#23925c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_50_90",
+    "name": "Timber surveying",
+    "color": "#bf4329",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_55",
+    "name": "Performance surveying",
+    "color": "#711aae",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_55_02",
+    "name": "Access auditing",
+    "color": "#a8189e",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_55_04",
+    "name": "Acoustics and noise transfer surveying",
+    "color": "#bf33d9",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_55_06",
+    "name": "Airtightness surveying",
+    "color": "#8f2b24",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_55_26",
+    "name": "Energy assessment surveying",
+    "color": "#a81bc2",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_55_30",
+    "name": "Fire protection surveying",
+    "color": "#27a017",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_55_75",
+    "name": "Security auditing",
+    "color": "#b319ba",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_60",
+    "name": "Rail track surveying",
+    "color": "#943cd8",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_70",
+    "name": "Road and bridge surveying",
+    "color": "#33a94b",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_70_70",
+    "name": "Road safety auditing",
+    "color": "#1789a1",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_70_90",
+    "name": "Traffic surveying",
+    "color": "#5625cb",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75",
+    "name": "Ground investigating",
+    "color": "#aa339f",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_20",
+    "name": "Geochemical surveying",
+    "color": "#2dc92a",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_25",
+    "name": "Geoenvironmental exploratory investigating",
+    "color": "#ed4368",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_30",
+    "name": "Geoenvironmental ground investigating",
+    "color": "#5bceb5",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_35",
+    "name": "Geological boundaries surveying",
+    "color": "#14d748",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_40",
+    "name": "Geological faults surveying",
+    "color": "#2558bc",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_45",
+    "name": "Geological surveying",
+    "color": "#d25c2c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_50",
+    "name": "Geotechnical ground investigating",
+    "color": "#a11935",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_55",
+    "name": "Geotechnical substructure investigating",
+    "color": "#32b9a9",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_60",
+    "name": "Ground levels surveying",
+    "color": "#b32435",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_65",
+    "name": "Ground water table surveying",
+    "color": "#8de229",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_70",
+    "name": "Preliminary site investigating",
+    "color": "#2a9427",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_75_80",
+    "name": "Soil surveying",
+    "color": "#2058be",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_80",
+    "name": "Site surveying",
+    "color": "#981c8c",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_80_65",
+    "name": "Preliminary site surveying",
+    "color": "#d03754",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_80_92",
+    "name": "Utilities surveying",
+    "color": "#c4343b",
+    "elements": []
+  },
+  {
+    "code": "Ac_15_90",
+    "name": "Tunnel surveying",
+    "color": "#1bab75",
+    "elements": []
+  },
+  {
+    "code": "Ac_20",
+    "name": "Administrative, commercial and protective services activities",
+    "color": "#5dcfa8",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_10",
+    "name": "Legislative activities",
+    "color": "#c89d17",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_10_47",
+    "name": "Legislating activities",
+    "color": "#4c2ca5",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_10_66",
+    "name": "Public viewing of legislating activities",
+    "color": "#1fad25",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_15",
+    "name": "Administrative office activities",
+    "color": "#d85645",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_15_15",
+    "name": "Counter service",
+    "color": "#14d699",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_15_22",
+    "name": "Desk-based office tasks",
+    "color": "#c0d34a",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_15_50",
+    "name": "Meetings",
+    "color": "#a09f34",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_15_59",
+    "name": "Office maintenance tasks",
+    "color": "#9eab1d",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_15_71",
+    "name": "Reception tasks",
+    "color": "#cd589c",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_15_73",
+    "name": "Recruitment",
+    "color": "#a52b25",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_45",
+    "name": "Motor vehicle maintenance and fuelling activities",
+    "color": "#3a9dd3",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_45_30",
+    "name": "Fuel station air and water dispensing",
+    "color": "#4012c4",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_45_31",
+    "name": "Fuel station fuel storing",
+    "color": "#db5291",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_45_51",
+    "name": "Motor vehicle fuelling",
+    "color": "#169d84",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_45_53",
+    "name": "Motor vehicle maintaining",
+    "color": "#3e61c2",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50",
+    "name": "Commercial activities",
+    "color": "#d36c53",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_03",
+    "name": "Ambient products wholesale selling",
+    "color": "#c03614",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_05",
+    "name": "Auctioning",
+    "color": "#cb6864",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_12",
+    "name": "Checking out and paying",
+    "color": "#4eba22",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_22",
+    "name": "Department store retail selling",
+    "color": "#9350e1",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_29",
+    "name": "Financial and professional services activity",
+    "color": "#c3582d",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_32",
+    "name": "Food and drink retail selling",
+    "color": "#d83184",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_33",
+    "name": "General retail selling",
+    "color": "#c1e52e",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_36",
+    "name": "Hair and beauty treatment activities",
+    "color": "#e3237c",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_45",
+    "name": "Kiosk retail selling",
+    "color": "#a12655",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_47",
+    "name": "Livestock wholesale selling",
+    "color": "#e28a28",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_50",
+    "name": "Mail order sorting and despatching",
+    "color": "#43bbde",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_51",
+    "name": "Market retail selling",
+    "color": "#51b73b",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_55",
+    "name": "Motor vehicle selling",
+    "color": "#7643c6",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_70",
+    "name": "Refrigerated products wholesale selling",
+    "color": "#c2ba26",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_85",
+    "name": "Supermarket retail selling",
+    "color": "#49e2bd",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_87",
+    "name": "Tattooing and piercing",
+    "color": "#7ad943",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_90",
+    "name": "Trying out goods",
+    "color": "#85bd1e",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_50_96",
+    "name": "Waste and scrap wholesale selling",
+    "color": "#7414b3",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_55",
+    "name": "Postal communications activities",
+    "color": "#2e99b6",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_55_45",
+    "name": "Letter sorting",
+    "color": "#9b2b62",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_55_60",
+    "name": "Parcel sorting",
+    "color": "#cb2eab",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_60",
+    "name": "Military protective activities",
+    "color": "#4cc92f",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_60_08",
+    "name": "Bombardment sheltering",
+    "color": "#c3414d",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_60_70",
+    "name": "Radioactive fallout sheltering",
+    "color": "#269151",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_62",
+    "name": "Parade activities",
+    "color": "#b915b8",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_62_65",
+    "name": "Parading",
+    "color": "#2681b0",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65",
+    "name": "Law enforcement activities",
+    "color": "#3ac05c",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_08",
+    "name": "Breathalyzing",
+    "color": "#7cda2f",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_15",
+    "name": "Counter terrorism activities",
+    "color": "#af2e3d",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_19",
+    "name": "Custody activities",
+    "color": "#6b982d",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_40",
+    "name": "Identification parading",
+    "color": "#8b18b3",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_59",
+    "name": "Operational activities",
+    "color": "#e32da9",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_65",
+    "name": "Police detaining",
+    "color": "#3bdd88",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_87",
+    "name": "Testing for illegal substances",
+    "color": "#34cf73",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_65_94",
+    "name": "Victim examining",
+    "color": "#42ad10",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70",
+    "name": "Judicial activities",
+    "color": "#255bc3",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_15",
+    "name": "Conducting trials and hearings",
+    "color": "#d51a9a",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_23",
+    "name": "Defendant seating",
+    "color": "#73ad33",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_27",
+    "name": "Evidence drying",
+    "color": "#30329b",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_41",
+    "name": "Judicial seating",
+    "color": "#64bc28",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_44",
+    "name": "Jury seating",
+    "color": "#1444c8",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_68",
+    "name": "Public gallery viewing",
+    "color": "#de32c5",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_93",
+    "name": "Victim supporting",
+    "color": "#92298c",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_94",
+    "name": "Vulnerable victim supporting",
+    "color": "#ec287a",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_95",
+    "name": "Vulnerable witness supporting",
+    "color": "#926723",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_97",
+    "name": "Witness standing",
+    "color": "#6dca56",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_70_98",
+    "name": "Witness supporting",
+    "color": "#ca3d51",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75",
+    "name": "Detention activities",
+    "color": "#375bb9",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_12",
+    "name": "Close supervising",
+    "color": "#544ed5",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_15",
+    "name": "Communal inmate day activities",
+    "color": "#eb3555",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_20",
+    "name": "Detainee exercising",
+    "color": "#115fca",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_22",
+    "name": "Detainee processing",
+    "color": "#b92170",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_35",
+    "name": "Guarding detainees",
+    "color": "#d03ab0",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_38",
+    "name": "Holding of prisoners",
+    "color": "#b2b83c",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_41",
+    "name": "Inmate exercising",
+    "color": "#caa62e",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_44",
+    "name": "Juvenile detaining",
+    "color": "#27249f",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_67",
+    "name": "Prison detaining",
+    "color": "#7039c4",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_75",
+    "name": "Secure entering and exiting",
+    "color": "#1d62cd",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_77",
+    "name": "Secure visiting",
+    "color": "#dfa729",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_75_95",
+    "name": "Vehicle impounding",
+    "color": "#1b84c4",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_80",
+    "name": "Weapons training activities",
+    "color": "#b637b2",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_80_29",
+    "name": "Firearms training",
+    "color": "#57bc18",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_80_31",
+    "name": "Firing of weapons",
+    "color": "#23a9a7",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_85",
+    "name": "Security activities",
+    "color": "#91209c",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_85_08",
+    "name": "Biometric identifying",
+    "color": "#8e3025",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_85_63",
+    "name": "Pedestrian security checking",
+    "color": "#ca6c5e",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_85_77",
+    "name": "Secure activities",
+    "color": "#6d2bae",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_85_79",
+    "name": "Sensitive activities",
+    "color": "#6cc840",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_85_95",
+    "name": "Vehicular security checking",
+    "color": "#4266c0",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_90",
+    "name": "Incident support activities",
+    "color": "#7627eb",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_90_31",
+    "name": "Fire training",
+    "color": "#afde54",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_90_41",
+    "name": "Incident prevention",
+    "color": "#2b5a8b",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_90_42",
+    "name": "Incident support",
+    "color": "#21a24a",
+    "elements": []
+  },
+  {
+    "code": "Ac_20_90_78",
+    "name": "Sheltering from fire",
+    "color": "#4a2394",
+    "elements": []
+  },
+  {
+    "code": "Ac_25",
+    "name": "Cultural, educational, scientific and information activities",
+    "color": "#1f94ec",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_05",
+    "name": "Commemoration activities",
+    "color": "#ba5717",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_05_15",
+    "name": "Commemoration events",
+    "color": "#966e27",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10",
+    "name": "Educational activities",
+    "color": "#3a38ab",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_05",
+    "name": "Assembling",
+    "color": "#c143a1",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_15",
+    "name": "Communal educational activities",
+    "color": "#2fb49d",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_26",
+    "name": "Driving tuition",
+    "color": "#6937d1",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_35",
+    "name": "Group work",
+    "color": "#cea82a",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_47",
+    "name": "Lecturing",
+    "color": "#80cd4c",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_71",
+    "name": "Researching",
+    "color": "#ce3692",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_78",
+    "name": "Seminar activities",
+    "color": "#35e54c",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_84",
+    "name": "Studying",
+    "color": "#48bbdd",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_88",
+    "name": "Teaching",
+    "color": "#ed2f99",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_10_90",
+    "name": "Training",
+    "color": "#dc537c",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_20",
+    "name": "Design and craft activities",
+    "color": "#15849f",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_20_13",
+    "name": "Ceramics making",
+    "color": "#d09861",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_20_15",
+    "name": "Craft activities",
+    "color": "#ac5dd2",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_20_21",
+    "name": "Designing",
+    "color": "#efc13f",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_20_24",
+    "name": "Drawing",
+    "color": "#448fd3",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_20_60",
+    "name": "Painting",
+    "color": "#e2d046",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_20_88",
+    "name": "Technical drawing",
+    "color": "#5be046",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30",
+    "name": "Scientific and laboratory activities",
+    "color": "#2de13d",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_02",
+    "name": "Anechoic chamber activities",
+    "color": "#4288d8",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_04",
+    "name": "Astronomy activities",
+    "color": "#d31d97",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_07",
+    "name": "Biology activities",
+    "color": "#a3d22a",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_10",
+    "name": "Bioscience activities",
+    "color": "#5db637",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_13",
+    "name": "Chemistry activities",
+    "color": "#40c327",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_15",
+    "name": "Clinical biochemistry activities",
+    "color": "#bc16a7",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_16",
+    "name": "Clinical microbiology activities",
+    "color": "#9a282d",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_17",
+    "name": "Clinical pathology activities",
+    "color": "#2b4eaa",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_19",
+    "name": "Containment activities",
+    "color": "#17b9d7",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_21",
+    "name": "Dark room activities",
+    "color": "#dfd615",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_22",
+    "name": "Dental laboratory activities",
+    "color": "#d25f81",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_23",
+    "name": "Dissection",
+    "color": "#80bc2e",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_26",
+    "name": "Earth sciences activities",
+    "color": "#29b3e0",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_27",
+    "name": "Engineering activities",
+    "color": "#1582aa",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_28",
+    "name": "Experiment controlling",
+    "color": "#7ca11b",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_29",
+    "name": "Flow cytometry activities",
+    "color": "#a5d15e",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_30",
+    "name": "Food testing",
+    "color": "#c13887",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_31",
+    "name": "Forensic science activities",
+    "color": "#cd3f36",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_33",
+    "name": "Geology activities",
+    "color": "#57cf23",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_36",
+    "name": "Hyperbaric chamber activities",
+    "color": "#e11ac3",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_46",
+    "name": "Laboratory cold activities",
+    "color": "#26b912",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_47",
+    "name": "Laboratory warm activities",
+    "color": "#5342ef",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_50",
+    "name": "Material testing",
+    "color": "#1a51c5",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_66",
+    "name": "Physics activities",
+    "color": "#8b2aca",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_68",
+    "name": "Psychology activities",
+    "color": "#25a084",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_70",
+    "name": "Radiation shielded activities",
+    "color": "#e745a5",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_72",
+    "name": "Results interpreting",
+    "color": "#65c347",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_76",
+    "name": "Scientific instrument activities",
+    "color": "#1ba9c9",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_78",
+    "name": "Seismograph activities",
+    "color": "#9ca528",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_85",
+    "name": "Sterilizing activities",
+    "color": "#d64465",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_89",
+    "name": "Tissue culturing",
+    "color": "#31cd17",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_30_90",
+    "name": "Toxicology activities",
+    "color": "#8f32c5",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50",
+    "name": "Exhibition activities",
+    "color": "#e63fd8",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_04",
+    "name": "Art exhibiting",
+    "color": "#8417d9",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_15",
+    "name": "Collection exhibiting",
+    "color": "#7d5ecf",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_16",
+    "name": "Conservation of art and artefacts",
+    "color": "#dc763e",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_21",
+    "name": "Diorama exhibiting",
+    "color": "#ab3297",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_29",
+    "name": "Fauna exhibiting",
+    "color": "#2da8e4",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_31",
+    "name": "Flora exhibiting",
+    "color": "#cf741c",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_65",
+    "name": "Projecting representations of the night sky",
+    "color": "#304fda",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_73",
+    "name": "Sculpture exhibiting",
+    "color": "#be61ce",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_50_94",
+    "name": "Viewing activities",
+    "color": "#ab3484",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70",
+    "name": "Information activities",
+    "color": "#af112c",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_04",
+    "name": "Archiving",
+    "color": "#2dd6a3",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_05",
+    "name": "Audiovisual studying",
+    "color": "#50d948",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_11",
+    "name": "Cataloguing",
+    "color": "#df267c",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_23",
+    "name": "Domestic book storing and reading",
+    "color": "#a4812d",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_30",
+    "name": "Film storing",
+    "color": "#39d85b",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_47",
+    "name": "Library storing",
+    "color": "#e71d40",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_71",
+    "name": "Reading",
+    "color": "#e15f43",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_72",
+    "name": "Records storing",
+    "color": "#eeea37",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_70_76",
+    "name": "Scanning",
+    "color": "#4dd6cc",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_90",
+    "name": "Worship activities",
+    "color": "#6bd653",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_90_12",
+    "name": "Ceremonial worship activities",
+    "color": "#ea47b2",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_90_15",
+    "name": "Conducting acts of worship",
+    "color": "#c1453b",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_90_60",
+    "name": "Pastoral care",
+    "color": "#a4931d",
+    "elements": []
+  },
+  {
+    "code": "Ac_25_90_67",
+    "name": "Preparing for acts of worship",
+    "color": "#85b938",
+    "elements": []
+  },
+  {
+    "code": "Ac_30",
+    "name": "Industrial activities",
+    "color": "#66a631",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10",
+    "name": "Mineral extraction activities",
+    "color": "#9a29a4",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10_57",
+    "name": "Offshore oil and gas drilling",
+    "color": "#2835a6",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10_59",
+    "name": "Onshore oil and gas drilling",
+    "color": "#37adbd",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10_60",
+    "name": "Opencast mining",
+    "color": "#2d63c5",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10_69",
+    "name": "Quarrying",
+    "color": "#6218a1",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10_91",
+    "name": "Underground mining",
+    "color": "#dc301e",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10_93",
+    "name": "Underground mine accessing",
+    "color": "#3a2bc0",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_10_94",
+    "name": "Underground mine tunnelling",
+    "color": "#bb372d",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20",
+    "name": "Nuclear and chemical management activities",
+    "color": "#408e26",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_30",
+    "name": "High heat highly enriched uranium radioactive waste managing",
+    "color": "#e63183",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_35",
+    "name": "High heat mixed oxide fuel radioactive waste managing",
+    "color": "#14a459",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_40",
+    "name": "High heat plutonium radioactive waste managing",
+    "color": "#42a8d1",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_45",
+    "name": "High heat radioactive waste managing",
+    "color": "#bb3c71",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_50",
+    "name": "High heat spent fuel radioactive waste managing",
+    "color": "#1363e4",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_60",
+    "name": "Low heat depleted natural low enrichment uranium managing",
+    "color": "#a71faa",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_65",
+    "name": "Low heat robust shielded radioactive waste managing",
+    "color": "#6b10bd",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_70",
+    "name": "Low heat shielded radioactive waste managing",
+    "color": "#27a9dd",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_20_75",
+    "name": "Low heat unshielded radioactive waste managing",
+    "color": "#6eb523",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_30",
+    "name": "Mineral processing activities",
+    "color": "#5aaccd",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_30_33",
+    "name": "Gas processing",
+    "color": "#ab2159",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_30_58",
+    "name": "Oil processing",
+    "color": "#ec9833",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_30_59",
+    "name": "Ore processing",
+    "color": "#28429d",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40",
+    "name": "Animal and plant products processing activities",
+    "color": "#d849d8",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_06",
+    "name": "Baking",
+    "color": "#217cd4",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_07",
+    "name": "Bottling",
+    "color": "#309928",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_09",
+    "name": "Brewing",
+    "color": "#a52b30",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_10",
+    "name": "Butter making",
+    "color": "#7c2b90",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_11",
+    "name": "Canning",
+    "color": "#1a9c7f",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_18",
+    "name": "Cheese making",
+    "color": "#2b8a36",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_22",
+    "name": "Distilling",
+    "color": "#5bd42c",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_30",
+    "name": "Fish processing",
+    "color": "#9a431a",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_32",
+    "name": "Fresh fruit and vegetable packing",
+    "color": "#9e35a0",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_44",
+    "name": "Juicing",
+    "color": "#1dde1d",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_52",
+    "name": "Meat processing",
+    "color": "#49ce7c",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_54",
+    "name": "Milk processing",
+    "color": "#80cf61",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_55",
+    "name": "Milling",
+    "color": "#d02933",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_63",
+    "name": "Plant fibre sorting",
+    "color": "#98db56",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_65",
+    "name": "Poultry processing",
+    "color": "#12d3c2",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_80",
+    "name": "Slaughtering",
+    "color": "#e62e2b",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_87",
+    "name": "Tanning",
+    "color": "#37d46e",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_88",
+    "name": "Threshing",
+    "color": "#a0db53",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_89",
+    "name": "Timber sawing",
+    "color": "#4f39bc",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_90",
+    "name": "Tobacco drying",
+    "color": "#4232e3",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_96",
+    "name": "Wine making",
+    "color": "#d85064",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_40_98",
+    "name": "Wool sorting",
+    "color": "#c83d47",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_50",
+    "name": "Manufacturing activities",
+    "color": "#ce1e30",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_50_27",
+    "name": "Electronics clean activities",
+    "color": "#8fa825",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_50_30",
+    "name": "Heavy industrial activities",
+    "color": "#d47455",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_50_53",
+    "name": "Light industrial activities",
+    "color": "#1ae5e5",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_50_60",
+    "name": "Packaging",
+    "color": "#6db22f",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_50_61",
+    "name": "Paint spraying",
+    "color": "#206bc1",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_50_64",
+    "name": "Printing",
+    "color": "#72d154",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60",
+    "name": "Cleaning and maintenance activities",
+    "color": "#632ac5",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_12",
+    "name": "Cleaning",
+    "color": "#2bad9b",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_13",
+    "name": "Clothes drying and airing",
+    "color": "#d3a559",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_15",
+    "name": "Commercial laundering",
+    "color": "#c32c42",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_22",
+    "name": "Decontaminating",
+    "color": "#bf8d26",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_23",
+    "name": "Domestic laundering",
+    "color": "#2f8eb4",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_24",
+    "name": "Dry cleaning",
+    "color": "#11ac3d",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_42",
+    "name": "Ironing",
+    "color": "#ae1dca",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_47",
+    "name": "Laundering",
+    "color": "#df3318",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_75",
+    "name": "Service laundering",
+    "color": "#7fc43f",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_94",
+    "name": "Vehicle washing",
+    "color": "#4f51d8",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_60_96",
+    "name": "Washing up",
+    "color": "#a1cd21",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_80",
+    "name": "Kinetic power generation",
+    "color": "#4dc73c",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_85",
+    "name": "Marine and water storage and maintenance activities",
+    "color": "#eb7938",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_85_08",
+    "name": "Boat repairing",
+    "color": "#45ce72",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_85_24",
+    "name": "Dry dock ship repairing",
+    "color": "#1638e5",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_85_30",
+    "name": "Floating dock ship repairing",
+    "color": "#e15a39",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_85_97",
+    "name": "Wet dock ship repairing",
+    "color": "#428ac1",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_90",
+    "name": "Warehousing and distribution activities",
+    "color": "#22a92c",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_90_33",
+    "name": "Goods delivery",
+    "color": "#31b375",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_90_48",
+    "name": "Loading and unloading",
+    "color": "#163dc0",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_90_80",
+    "name": "Sorting and distributing",
+    "color": "#d57e59",
+    "elements": []
+  },
+  {
+    "code": "Ac_30_90_96",
+    "name": "Warehousing",
+    "color": "#8ac926",
+    "elements": []
+  },
+  {
+    "code": "Ac_32",
+    "name": "Water and land management activities",
+    "color": "#e446ce",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10",
+    "name": "Agricultural and horticultural activities",
+    "color": "#42d31c",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_02",
+    "name": "Agricultural maintenance",
+    "color": "#912c2d",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_26",
+    "name": "Farmyard activities",
+    "color": "#ca6b4c",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_27",
+    "name": "Fertilizing",
+    "color": "#994ce1",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_29",
+    "name": "Fish cultivating",
+    "color": "#3ce234",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_34",
+    "name": "Glasshouse growing",
+    "color": "#a7b027",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_35",
+    "name": "Harvesting",
+    "color": "#16ada5",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_36",
+    "name": "Hedge laying",
+    "color": "#1cda68",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_38",
+    "name": "Horticultural activities",
+    "color": "#a83659",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_42",
+    "name": "Irrigating",
+    "color": "#8445ca",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_47",
+    "name": "Livestock activities",
+    "color": "#20b04a",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_52",
+    "name": "Milking",
+    "color": "#a50f12",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_55",
+    "name": "Mushroom cultivating",
+    "color": "#1b7199",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_61",
+    "name": "Pest management",
+    "color": "#3e91db",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_64",
+    "name": "Ploughing",
+    "color": "#d97b53",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_66",
+    "name": "Poultry rearing",
+    "color": "#8e23ae",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_68",
+    "name": "Propagating",
+    "color": "#6e44cc",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_70",
+    "name": "Pruning",
+    "color": "#d5d833",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_77",
+    "name": "Sheep shearing",
+    "color": "#95cb5e",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_78",
+    "name": "Sheep dipping",
+    "color": "#cd4ac1",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_79",
+    "name": "Silviculture",
+    "color": "#3b31a2",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_80",
+    "name": "Sowing",
+    "color": "#272ccc",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_94",
+    "name": "Viticulture",
+    "color": "#1b3cd2",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_10_96",
+    "name": "Weed management",
+    "color": "#16c865",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_50",
+    "name": "Marine and water activities",
+    "color": "#4c3ccb",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_50_30",
+    "name": "Flood defending",
+    "color": "#47c789",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_50_38",
+    "name": "Harbour protecting",
+    "color": "#5c0fb0",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_50_94",
+    "name": "Vessel berthing",
+    "color": "#36b70f",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_50_95",
+    "name": "Vessel launching",
+    "color": "#91bd17",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_60",
+    "name": "Natural spaces activities",
+    "color": "#37c95b",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_60_27",
+    "name": "Erosion",
+    "color": "#2544ed",
+    "elements": []
+  },
+  {
+    "code": "Ac_32_60_30",
+    "name": "Flooding",
+    "color": "#59b5cd",
+    "elements": []
+  },
+  {
+    "code": "Ac_35",
+    "name": "Medical, health, welfare and sanitary activities",
+    "color": "#41ced0",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10",
+    "name": "Medical activities",
+    "color": "#32ec30",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_08",
+    "name": "Birthing",
+    "color": "#e0e033",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_10",
+    "name": "Burns treating",
+    "color": "#784bc5",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_15",
+    "name": "Consulting",
+    "color": "#58d49c",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_31",
+    "name": "First aiding",
+    "color": "#1dc917",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_36",
+    "name": "Hearing testing",
+    "color": "#77a033",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_39",
+    "name": "Hydrotherapy",
+    "color": "#d04c9e",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_42",
+    "name": "Intensive caring",
+    "color": "#46b92e",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_43",
+    "name": "Isolation caring",
+    "color": "#d69c4e",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_51",
+    "name": "Medical scanning",
+    "color": "#e4b948",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_53",
+    "name": "Midwifery",
+    "color": "#5aaa2f",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_57",
+    "name": "Nursing",
+    "color": "#aa2dc4",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_58",
+    "name": "Occupational therapy",
+    "color": "#d2653d",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_61",
+    "name": "Patient examining",
+    "color": "#ba6212",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_62",
+    "name": "Patient screening",
+    "color": "#18e18d",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_64",
+    "name": "Pharmaceutical dispensing",
+    "color": "#c6992c",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_65",
+    "name": "Phototherapy",
+    "color": "#57d797",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_66",
+    "name": "Physiotherapy",
+    "color": "#481ae9",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_70",
+    "name": "Radiography",
+    "color": "#d139ed",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_71",
+    "name": "Radiotherapy",
+    "color": "#44c5d8",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_74",
+    "name": "Rehabilitating",
+    "color": "#c26042",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_10_85",
+    "name": "Surgical operating",
+    "color": "#4bb729",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_50",
+    "name": "Welfare activities",
+    "color": "#ddaf1f",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_50_21",
+    "name": "Day care",
+    "color": "#bc4427",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_50_42",
+    "name": "Infant caring",
+    "color": "#16c0d8",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_60",
+    "name": "Food management activities",
+    "color": "#9d1b5f",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_60_16",
+    "name": "Cooking",
+    "color": "#c1df33",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_60_30",
+    "name": "Food preparation",
+    "color": "#a5e526",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_60_31",
+    "name": "Food serving",
+    "color": "#62ea46",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_70",
+    "name": "Funerary activities",
+    "color": "#a9ac2a",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_70_04",
+    "name": "Ash urn storing",
+    "color": "#0eaf24",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_70_10",
+    "name": "Burial",
+    "color": "#5029b7",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_70_18",
+    "name": "Cremating",
+    "color": "#489832",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_70_42",
+    "name": "Interment in a vault or tomb",
+    "color": "#d99b54",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_80",
+    "name": "Sanitary activities",
+    "color": "#ea6e20",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_80_06",
+    "name": "Baby changing",
+    "color": "#78dc2a",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_80_07",
+    "name": "Bathing",
+    "color": "#5324be",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_80_80",
+    "name": "Showering",
+    "color": "#21e2b2",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_85",
+    "name": "Animal activities",
+    "color": "#99441d",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_85_02",
+    "name": "Animal care",
+    "color": "#4d339a",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_85_04",
+    "name": "Animal exercising",
+    "color": "#2be3e9",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_85_88",
+    "name": "Tack maintaining",
+    "color": "#4dc587",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_90",
+    "name": "Animal medical, health, welfare, funerary and sanitary activities",
+    "color": "#1086a5",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_90_25",
+    "name": "Animal drug dispensing",
+    "color": "#ed9831",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_90_32",
+    "name": "Animal funerary activities",
+    "color": "#56d867",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_90_34",
+    "name": "Animal grooming",
+    "color": "#21dbe7",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_90_39",
+    "name": "Animal hydrotherapy",
+    "color": "#76e11a",
+    "elements": []
+  },
+  {
+    "code": "Ac_35_90_59",
+    "name": "Veterinary caring",
+    "color": "#e7e826",
+    "elements": []
+  },
+  {
+    "code": "Ac_40",
+    "name": "Recreational activities",
+    "color": "#739d1b",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05",
+    "name": "Amusement activities",
+    "color": "#4725ec",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_03",
+    "name": "Amusement arcade activities",
+    "color": "#49c7e9",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_33",
+    "name": "Gambling",
+    "color": "#c12568",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_35",
+    "name": "Gaming",
+    "color": "#449ae5",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_42",
+    "name": "Indoor fairground riding",
+    "color": "#2a8f5e",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_58",
+    "name": "Observing",
+    "color": "#35309e",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_59",
+    "name": "Outdoor activities",
+    "color": "#4ad285",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_60",
+    "name": "Outdoor fairground riding",
+    "color": "#95d436",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_63",
+    "name": "Playing",
+    "color": "#dc5e50",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_05_89",
+    "name": "Theme park activities",
+    "color": "#c56b4d",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_20",
+    "name": "Dining activities",
+    "color": "#dc1f6a",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_20_09",
+    "name": "Beverage dispensing",
+    "color": "#1ba26c",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_20_27",
+    "name": "Enclosed dining",
+    "color": "#ef4f3b",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_20_28",
+    "name": "Food dispensing",
+    "color": "#16e774",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_20_59",
+    "name": "Outdoor dining",
+    "color": "#26e281",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_35",
+    "name": "Historic recreational activities",
+    "color": "#1ad624",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_35_37",
+    "name": "Historic earthworks exploring",
+    "color": "#d9bf41",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_35_38",
+    "name": "Historic ruins exploring",
+    "color": "#e7cc21",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_35_39",
+    "name": "Historic sites exploring",
+    "color": "#99ae28",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60",
+    "name": "Performing arts performance activities",
+    "color": "#2edfd7",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_13",
+    "name": "Circus performing",
+    "color": "#14bc8b",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_21",
+    "name": "Dancing",
+    "color": "#3961b0",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_29",
+    "name": "Fashion showing",
+    "color": "#ca50af",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_30",
+    "name": "Filming",
+    "color": "#4f2ab8",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_31",
+    "name": "Film screening",
+    "color": "#83a721",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_38",
+    "name": "Indoor music performing",
+    "color": "#c2703a",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_40",
+    "name": "Indoor theatre activities",
+    "color": "#ad7535",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_55",
+    "name": "Music recording",
+    "color": "#1c4098",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_58",
+    "name": "Outdoor music performing",
+    "color": "#c8c230",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_60_59",
+    "name": "Outdoor theatre activities",
+    "color": "#3e71c2",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65",
+    "name": "Performing arts ancillary activities",
+    "color": "#33d177",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_02",
+    "name": "Amphitheatre seating",
+    "color": "#43d0d3",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_03",
+    "name": "Artiste changing and make-up activities",
+    "color": "#a62e36",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_04",
+    "name": "Audience breaking out",
+    "color": "#c41fe0",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_05",
+    "name": "Audience seating",
+    "color": "#18c315",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_06",
+    "name": "Backstage activities",
+    "color": "#ade725",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_55",
+    "name": "Music recording controlling",
+    "color": "#eada14",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_59",
+    "name": "Overhead scenery storing",
+    "color": "#32caa7",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_76",
+    "name": "Scenery controlling",
+    "color": "#339e31",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_79",
+    "name": "Sound controlling",
+    "color": "#e92bea",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_80",
+    "name": "Sound excluding",
+    "color": "#8c2a7c",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_88",
+    "name": "Theatrical lighting controlling",
+    "color": "#2053a7",
+    "elements": []
+  },
+  {
+    "code": "Ac_40_65_89",
+    "name": "Theatrical rehearsing",
+    "color": "#a44ac3",
+    "elements": []
+  },
+  {
+    "code": "Ac_42",
+    "name": "Sports activities",
+    "color": "#4635c8",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_15",
+    "name": "Court, pitch and field sport activities",
+    "color": "#61d81a",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_15_30",
+    "name": "Field athletics",
+    "color": "#a13122",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_15_42",
+    "name": "Indoor court sports",
+    "color": "#b1c027",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_15_58",
+    "name": "Outdoor court sports",
+    "color": "#53decb",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_15_59",
+    "name": "Outdoor field sports",
+    "color": "#17d292",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_15_90",
+    "name": "Track athletics",
+    "color": "#7c40d1",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40",
+    "name": "Indoor sports activities",
+    "color": "#32d452",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40_09",
+    "name": "Bouldering",
+    "color": "#11c877",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40_14",
+    "name": "Climbing wall activities",
+    "color": "#5f66d3",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40_28",
+    "name": "Exercising",
+    "color": "#6fd543",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40_37",
+    "name": "Gymnastics",
+    "color": "#c2a337",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40_79",
+    "name": "Snooker, billiards and pool",
+    "color": "#22c325",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40_90",
+    "name": "Ten pin bowling",
+    "color": "#5ec1cc",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_40_92",
+    "name": "Track cycling",
+    "color": "#4d4de0",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55",
+    "name": "Outdoor sports activities",
+    "color": "#83c317",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_01",
+    "name": "Archery",
+    "color": "#b84ed2",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_07",
+    "name": "BMX cycling",
+    "color": "#32976e",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_08",
+    "name": "Bowling",
+    "color": "#57cbb1",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_18",
+    "name": "Cross-country cycling",
+    "color": "#62cc92",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_19",
+    "name": "Cross-country rallying",
+    "color": "#56a512",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_20",
+    "name": "Cross-country running",
+    "color": "#408dc9",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_23",
+    "name": "Dog racing",
+    "color": "#56c882",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_26",
+    "name": "Equestrian dressage",
+    "color": "#b66e17",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_27",
+    "name": "Equestrian cross country eventing",
+    "color": "#c59d3c",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_28",
+    "name": "Equestrian show jumping",
+    "color": "#32d6a5",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_30",
+    "name": "Fishing",
+    "color": "#2028bb",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_34",
+    "name": "Golfing",
+    "color": "#73d13c",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_39",
+    "name": "Horse racing",
+    "color": "#d4302f",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_40",
+    "name": "Hunting",
+    "color": "#e14e97",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_53",
+    "name": "Motor racing",
+    "color": "#34eddc",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_58",
+    "name": "Orienteering",
+    "color": "#c42e32",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_60",
+    "name": "Parkour",
+    "color": "#d5e04c",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_70",
+    "name": "Recreational cycling",
+    "color": "#7dd12d",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_71",
+    "name": "Recreational walking",
+    "color": "#23819b",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_72",
+    "name": "Riding",
+    "color": "#cc3bd1",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_74",
+    "name": "Running",
+    "color": "#4141e7",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_76",
+    "name": "Skateboarding",
+    "color": "#48d38f",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_55_82",
+    "name": "Speedway racing",
+    "color": "#259969",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_80",
+    "name": "Sports ancillary activities",
+    "color": "#9445c4",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_80_15",
+    "name": "Corporate and VIP spectating",
+    "color": "#b0116b",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_80_50",
+    "name": "Manager and coach seating",
+    "color": "#ca4fd8",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_80_65",
+    "name": "Press spectating",
+    "color": "#a81ec5",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_80_72",
+    "name": "Reserves seating",
+    "color": "#8c2395",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85",
+    "name": "Swimming activities",
+    "color": "#249146",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_15",
+    "name": "Competition swimming",
+    "color": "#2a7995",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_22",
+    "name": "Diving",
+    "color": "#1512c8",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_71",
+    "name": "Recreational swimming",
+    "color": "#c54211",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_80",
+    "name": "Spa activities",
+    "color": "#cd4312",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_92",
+    "name": "Underwater observation",
+    "color": "#b2b431",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_94",
+    "name": "Water flume, slide and tube riding",
+    "color": "#a1d232",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_95",
+    "name": "Water polo",
+    "color": "#9be118",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_97",
+    "name": "Wave riding",
+    "color": "#c42286",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_85_98",
+    "name": "Whirlpool bath activities",
+    "color": "#76e531",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90",
+    "name": "Water activities",
+    "color": "#ba553c",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_11",
+    "name": "Canoe slalom",
+    "color": "#98691d",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_12",
+    "name": "Canoe sprint",
+    "color": "#c2263c",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_50",
+    "name": "Motor-boating",
+    "color": "#ba6429",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_73",
+    "name": "Rowing",
+    "color": "#cf545b",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_75",
+    "name": "Sailing",
+    "color": "#4a29ab",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_97",
+    "name": "Waterskiing",
+    "color": "#a042dd",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_98",
+    "name": "White-water canoeing",
+    "color": "#19acdb",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_90_99",
+    "name": "White-water rafting",
+    "color": "#29879f",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95",
+    "name": "Winter sports activities",
+    "color": "#ba992a",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_02",
+    "name": "Alpine skiing",
+    "color": "#5bc74b",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_08",
+    "name": "Bobsleighing",
+    "color": "#4b9d17",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_19",
+    "name": "Cross-country skiing",
+    "color": "#ddcd4b",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_20",
+    "name": "Curling",
+    "color": "#3fbcce",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_32",
+    "name": "Freestyle skiing",
+    "color": "#c61d96",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_40",
+    "name": "Ice skating",
+    "color": "#2ce6be",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_41",
+    "name": "Ice hockey",
+    "color": "#1a77e5",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_49",
+    "name": "Luge",
+    "color": "#e038a9",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_76",
+    "name": "Short track speed skating",
+    "color": "#23d5e4",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_77",
+    "name": "Skeleton sledding",
+    "color": "#2cae4e",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_78",
+    "name": "Skiing",
+    "color": "#6b3ed7",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_79",
+    "name": "Ski jumping",
+    "color": "#1eb516",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_80",
+    "name": "Snowboarding",
+    "color": "#a17821",
+    "elements": []
+  },
+  {
+    "code": "Ac_42_95_83",
+    "name": "Speed skating",
+    "color": "#2a9686",
+    "elements": []
+  },
+  {
+    "code": "Ac_45",
+    "name": "Residential activities",
+    "color": "#3dbe20",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_30",
+    "name": "External living activities",
+    "color": "#294bc1",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_30_11",
+    "name": "Camping",
+    "color": "#a115d4",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_30_12",
+    "name": "Caravanning",
+    "color": "#b0d14d",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_30_33",
+    "name": "Gardening",
+    "color": "#e14b3b",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_45",
+    "name": "Living activities",
+    "color": "#b54b1c",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_45_14",
+    "name": "Communal socializing",
+    "color": "#bc2d56",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_45_22",
+    "name": "Dining",
+    "color": "#e91e77",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_45_79",
+    "name": "Sleeping",
+    "color": "#b05124",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_70",
+    "name": "Residential support activities",
+    "color": "#26cf53",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_70_16",
+    "name": "Concierge servicing",
+    "color": "#669a1d",
+    "elements": []
+  },
+  {
+    "code": "Ac_45_70_93",
+    "name": "Utility activities",
+    "color": "#2b913e",
+    "elements": []
+  },
+  {
+    "code": "Ac_50",
+    "name": "Waste disposal activities",
+    "color": "#2d3fc4",
+    "elements": []
+  },
+  {
+    "code": "Ac_50_40",
+    "name": "Dry waste collecting",
+    "color": "#179f66",
+    "elements": []
+  },
+  {
+    "code": "Ac_50_40_72",
+    "name": "Refuse storing",
+    "color": "#318bb6",
+    "elements": []
+  },
+  {
+    "code": "Ac_50_40_78",
+    "name": "Scrapping",
+    "color": "#49bd22",
+    "elements": []
+  },
+  {
+    "code": "Ac_55",
+    "name": "Piped supply activities",
+    "color": "#299599",
+    "elements": []
+  },
+  {
+    "code": "Ac_55_60",
+    "name": "Piped supply installations testing",
+    "color": "#c22367",
+    "elements": []
+  },
+  {
+    "code": "Ac_55_60_30",
+    "name": "Fire suppression installation testing",
+    "color": "#e85440",
+    "elements": []
+  },
+  {
+    "code": "Ac_55_60_68",
+    "name": "Public health installation testing",
+    "color": "#4ea51b",
+    "elements": []
+  },
+  {
+    "code": "Ac_55_60_96",
+    "name": "Water supply installation testing",
+    "color": "#a426b1",
+    "elements": []
+  },
+  {
+    "code": "Ac_55_65",
+    "name": "Piped supply systems commissioning",
+    "color": "#948627",
+    "elements": []
+  },
+  {
+    "code": "Ac_55_65_31",
+    "name": "Fire suppression systems commissioning",
+    "color": "#3cdd49",
+    "elements": []
+  },
+  {
+    "code": "Ac_55_65_96",
+    "name": "Water supply systems commissioning",
+    "color": "#2829a3",
+    "elements": []
+  },
+  {
+    "code": "Ac_60",
+    "name": "Heating, cooling and refrigeration activities",
+    "color": "#3710c2",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_60",
+    "name": "Heating and chilled water installations testing",
+    "color": "#16cfb5",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_60_13",
+    "name": "Chilled water installations testing",
+    "color": "#659d2d",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_60_36",
+    "name": "Heating installations testing",
+    "color": "#3cd864",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_60_63",
+    "name": "Heating and cooling plant and equipment testing",
+    "color": "#c2222c",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_60_65",
+    "name": "Pressure testing pipework",
+    "color": "#d43984",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_65",
+    "name": "Heating and cooling systems and plant commissioning",
+    "color": "#187bbe",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_65_06",
+    "name": "Boilers commissioning",
+    "color": "#2436d3",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_65_13",
+    "name": "Chilled water systems commissioning",
+    "color": "#1ea629",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_65_36",
+    "name": "Heating systems commissioning",
+    "color": "#d96827",
+    "elements": []
+  },
+  {
+    "code": "Ac_60_65_70",
+    "name": "Refrigeration plant and equipment commissioning",
+    "color": "#177de4",
+    "elements": []
+  },
+  {
+    "code": "Ac_65",
+    "name": "Ventilation and air conditioning activities",
+    "color": "#3047c9",
+    "elements": []
+  },
+  {
+    "code": "Ac_65_60",
+    "name": "Ventilation and air conditioning installation testing",
+    "color": "#27cc6e",
+    "elements": []
+  },
+  {
+    "code": "Ac_65_60_01",
+    "name": "Air conditioning plant and equipment testing",
+    "color": "#8c1acb",
+    "elements": []
+  },
+  {
+    "code": "Ac_65_60_02",
+    "name": "Air supply installations testing",
+    "color": "#ab5625",
+    "elements": []
+  },
+  {
+    "code": "Ac_65_60_63",
+    "name": "Ventilation plant and equipment testing",
+    "color": "#c8ad2e",
+    "elements": []
+  },
+  {
+    "code": "Ac_65_65",
+    "name": "Ventilation and air conditioning systems commissioning",
+    "color": "#3529a0",
+    "elements": []
+  },
+  {
+    "code": "Ac_65_65_02",
+    "name": "Air systems commissioning",
+    "color": "#1765e2",
+    "elements": []
+  },
+  {
+    "code": "Ac_70",
+    "name": "Electrical activities",
+    "color": "#103eba",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_60",
+    "name": "Electrical installations testing",
+    "color": "#ea214a",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_60_28",
+    "name": "Emergency lighting installations testing",
+    "color": "#29b147",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_60_37",
+    "name": "High voltage electrical installations testing",
+    "color": "#e3185d",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_60_46",
+    "name": "Lighting installations testing",
+    "color": "#213fd4",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_60_47",
+    "name": "Lightning protection installations testing",
+    "color": "#cf3e1a",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_60_49",
+    "name": "Low voltage electrical installation testing and inspecting",
+    "color": "#25e562",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_65",
+    "name": "Electrical systems commissioning",
+    "color": "#e32c81",
+    "elements": []
+  },
+  {
+    "code": "Ac_70_65_46",
+    "name": "Lighting systems commissioning",
+    "color": "#1abf73",
+    "elements": []
+  },
+  {
+    "code": "Ac_75",
+    "name": "Communications, security, safety and protection activities",
+    "color": "#d86d32",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60",
+    "name": "Communications, security, safety and protection installations testing",
+    "color": "#962182",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_01",
+    "name": "Access control systems testing",
+    "color": "#e7346d",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_04",
+    "name": "Audiovisual systems testing",
+    "color": "#a8861f",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_15",
+    "name": "Control systems testing",
+    "color": "#4ac4db",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_30",
+    "name": "Fire protection installation testing",
+    "color": "#4d5ddd",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_42",
+    "name": "Intruder alarm systems testing",
+    "color": "#7aae21",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_47",
+    "name": "Lifts testing",
+    "color": "#37a843",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_80",
+    "name": "Security systems testing",
+    "color": "#c46946",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_85",
+    "name": "Surveillance equipment installations testing",
+    "color": "#c4c721",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_60_92",
+    "name": "Telecommunications systems testing",
+    "color": "#762f91",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65",
+    "name": "Communications, security, safety and protection systems commissioning",
+    "color": "#c72669",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_01",
+    "name": "Access control systems commissioning",
+    "color": "#4fb512",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_04",
+    "name": "Audiovisual systems commissioning",
+    "color": "#2fee6d",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_15",
+    "name": "Control systems commissioning",
+    "color": "#43abe2",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_30",
+    "name": "Fire alarm systems commissioning",
+    "color": "#41c482",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_42",
+    "name": "Intruder alarm systems commissioning",
+    "color": "#97392c",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_47",
+    "name": "Lifts commissioning",
+    "color": "#c39328",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_80",
+    "name": "Security systems commissioning",
+    "color": "#2e9e9d",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_85",
+    "name": "Surveillance systems commissioning",
+    "color": "#c7556b",
+    "elements": []
+  },
+  {
+    "code": "Ac_75_65_92",
+    "name": "Telecommunications systems commissioning",
+    "color": "#1fa493",
+    "elements": []
+  },
+  {
+    "code": "Ac_80",
+    "name": "Transport activities",
+    "color": "#269561",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_00",
+    "name": "Accommodation works activities",
+    "color": "#a639e4",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05",
+    "name": "Aerospace ground activities",
+    "color": "#3fe177",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_02",
+    "name": "Aeroplane landing",
+    "color": "#66d11d",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_03",
+    "name": "Aeroplane take-off",
+    "color": "#6e3cd2",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_05",
+    "name": "Aircraft manoeuvring",
+    "color": "#4c32cb",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_06",
+    "name": "Aircraft manoeuvring buffering",
+    "color": "#3750a8",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_07",
+    "name": "Aircraft standing",
+    "color": "#5ec613",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_09",
+    "name": "Airport controlling",
+    "color": "#ea3dca",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_33",
+    "name": "Glider landing",
+    "color": "#a75731",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_34",
+    "name": "Glider take-off",
+    "color": "#21ebc1",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_36",
+    "name": "Hang gliding landing",
+    "color": "#2cb750",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_37",
+    "name": "Hang gliding take-off",
+    "color": "#834ec5",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_38",
+    "name": "Helicopter landing",
+    "color": "#3450a8",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_39",
+    "name": "Helicopter take-off",
+    "color": "#9b7533",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_82",
+    "name": "Spacecraft landing",
+    "color": "#d98638",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_05_84",
+    "name": "Spacecraft take-off",
+    "color": "#7442e5",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10",
+    "name": "Loading and embarkation activities",
+    "color": "#1521cc",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_04",
+    "name": "Aircraft fuelling",
+    "color": "#a22d71",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_06",
+    "name": "Baggage claiming",
+    "color": "#1a7ad5",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_07",
+    "name": "Baggage handling",
+    "color": "#2fc21b",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_08",
+    "name": "Baggage loading",
+    "color": "#d01a31",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_12",
+    "name": "Cargo handling",
+    "color": "#3cdbcc",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_13",
+    "name": "Cargo loading",
+    "color": "#7aea2b",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_20",
+    "name": "Customs controlling",
+    "color": "#73d543",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_60",
+    "name": "Passenger arriving",
+    "color": "#4c2c9e",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_61",
+    "name": "Passenger departing",
+    "color": "#36cc43",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_62",
+    "name": "Passenger disembarking",
+    "color": "#c76b4d",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_63",
+    "name": "Passenger embarking",
+    "color": "#791f99",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_64",
+    "name": "Passenger gathering",
+    "color": "#982834",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_65",
+    "name": "Passport controlling",
+    "color": "#673fe9",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_10_86",
+    "name": "Ticketing",
+    "color": "#3cbade",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15",
+    "name": "Aerospace maintenance activities",
+    "color": "#4c6cd8",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15_01",
+    "name": "Aircraft cleaning",
+    "color": "#9d226b",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15_02",
+    "name": "Aircraft maintaining",
+    "color": "#4d89c9",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15_04",
+    "name": "Aircraft repairing",
+    "color": "#4c36c3",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15_79",
+    "name": "Spacecraft cleaning",
+    "color": "#832ee9",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15_80",
+    "name": "Spacecraft maintaining",
+    "color": "#872be6",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15_81",
+    "name": "Spacecraft preparing",
+    "color": "#2dd3bb",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_15_82",
+    "name": "Spacecraft repairing",
+    "color": "#bd4a27",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_20",
+    "name": "Cableway activities",
+    "color": "#289772",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_20_13",
+    "name": "Cableway travelling",
+    "color": "#d0508c",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_30",
+    "name": "Cable transport storage and maintenance activities",
+    "color": "#d728e5",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_30_34",
+    "name": "Gondola repair and cleaning",
+    "color": "#ba5228",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_30_35",
+    "name": "Gondola storing",
+    "color": "#3ae8ea",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35",
+    "name": "Highway activities",
+    "color": "#cf2f22",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_08",
+    "name": "Bus manoeuvring",
+    "color": "#4c88ce",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_12",
+    "name": "Car manoeuvring",
+    "color": "#91c934",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_16",
+    "name": "Carriageway separating",
+    "color": "#93db4d",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_24",
+    "name": "Driving",
+    "color": "#af3797",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_46",
+    "name": "Laying-by and passing",
+    "color": "#8dbc1b",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_63",
+    "name": "Pedestrian crossing",
+    "color": "#b53517",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_64",
+    "name": "Pedestrian standing",
+    "color": "#d51a51",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_70",
+    "name": "Railway crossing",
+    "color": "#181ed4",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_73",
+    "name": "Road buffering",
+    "color": "#2fbfae",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_90",
+    "name": "Truck manoeuvring",
+    "color": "#dcbf48",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_35_95",
+    "name": "Vehicle manoeuvring",
+    "color": "#9fce5c",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45",
+    "name": "Highway storage and maintenance activities",
+    "color": "#d7404e",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45_09",
+    "name": "Bus standing",
+    "color": "#ab5914",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45_40",
+    "name": "Indoor vehicle parking",
+    "color": "#1f4fdc",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45_59",
+    "name": "Outdoor vehicle parking",
+    "color": "#6062cf",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45_91",
+    "name": "Truck standing",
+    "color": "#94bc3a",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45_94",
+    "name": "Vehicle fuelling and charging",
+    "color": "#5ec532",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45_95",
+    "name": "Vehicle inspecting",
+    "color": "#4dd050",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_45_96",
+    "name": "Vehicle servicing",
+    "color": "#2644d4",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50",
+    "name": "Railway activities",
+    "color": "#83ca23",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50_50",
+    "name": "Marshalling",
+    "color": "#6ac61d",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50_70",
+    "name": "Rail over passing",
+    "color": "#49ce5b",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50_71",
+    "name": "Rail signal controlling",
+    "color": "#83c730",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50_73",
+    "name": "Railway track buffering",
+    "color": "#26963a",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50_75",
+    "name": "Railway travel",
+    "color": "#d51bcf",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50_76",
+    "name": "Rail under passing",
+    "color": "#4320ea",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_50_90",
+    "name": "Train stopping",
+    "color": "#2f2794",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_60",
+    "name": "Rail storage and maintenance activities",
+    "color": "#21d173",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_60_11",
+    "name": "Carriage cleaning",
+    "color": "#7939d6",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_60_26",
+    "name": "Engine fuelling",
+    "color": "#ec8c3d",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_60_27",
+    "name": "Engine inspecting",
+    "color": "#e51f41",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_60_28",
+    "name": "Engine servicing",
+    "color": "#b2dd33",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_60_29",
+    "name": "Engine washing",
+    "color": "#e23818",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_60_70",
+    "name": "Rail repairing",
+    "color": "#dea82c",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_70",
+    "name": "Marine way and waterway activities",
+    "color": "#1828aa",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_70_11",
+    "name": "Canal level changing",
+    "color": "#52c027",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_70_12",
+    "name": "Canal travelling",
+    "color": "#d2124b",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_70_37",
+    "name": "Harbour level changing",
+    "color": "#6d28b7",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_94",
+    "name": "Bridge function",
+    "color": "#9b42ca",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_94_41",
+    "name": "Bridge inspecting",
+    "color": "#46dbcd",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_94_60",
+    "name": "Passing over a bridge",
+    "color": "#3451d2",
+    "elements": []
+  },
+  {
+    "code": "Ac_80_94_90",
+    "name": "Passing under a bridge",
+    "color": "#d55ca3",
+    "elements": []
+  },
+  {
+    "code": "Ac_85",
+    "name": "Operation and maintenance activities",
+    "color": "#15ab94",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_10",
+    "name": "Barrier and fence maintenance activities",
+    "color": "#471ebe",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_10_06",
+    "name": "Barrier maintenance",
+    "color": "#994c20",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_10_30",
+    "name": "Fencing maintenance",
+    "color": "#a39132",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_10_45",
+    "name": "Kerbs and channels maintenance",
+    "color": "#a733b2",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_10_95",
+    "name": "Vehicle restraint systems maintenance",
+    "color": "#75962b",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30",
+    "name": "Flora maintenance activities",
+    "color": "#d43611",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_01",
+    "name": "Amenity grass maintenance",
+    "color": "#ae2fc3",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_02",
+    "name": "Amenity planting maintenance",
+    "color": "#ceb426",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_04",
+    "name": "Aquatic and wetland planting maintenance",
+    "color": "#ce47cb",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_28",
+    "name": "External container planting maintenance",
+    "color": "#db22b9",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_30",
+    "name": "Forestry maintenance",
+    "color": "#aa682f",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_37",
+    "name": "Hedgerow maintenance",
+    "color": "#b8dc55",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_40",
+    "name": "Internal container planting maintenance",
+    "color": "#1669de",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_47",
+    "name": "Living roof maintenance",
+    "color": "#b4162b",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_50",
+    "name": "Meadow grass maintenance",
+    "color": "#2dc31f",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_80",
+    "name": "Sports turf maintenance",
+    "color": "#44a52a",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_95",
+    "name": "Vegetation control maintenance",
+    "color": "#19af7f",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_30_97",
+    "name": "Wildflowers meadow maintenance",
+    "color": "#17d92c",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_50",
+    "name": "Marine maintenance activities",
+    "color": "#25cdb4",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_50_24",
+    "name": "Dredging",
+    "color": "#cec03d",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60",
+    "name": "Paving maintenance activities",
+    "color": "#c31e1f",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_02",
+    "name": "Asphalt paving maintenance",
+    "color": "#932d99",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_04",
+    "name": "Asphalt sports paving maintenance",
+    "color": "#c61069",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_10",
+    "name": "Bound aggregate paving maintenance",
+    "color": "#2e6d91",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_50",
+    "name": "Mat and sheet paving maintenance",
+    "color": "#2c3fbb",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_80",
+    "name": "Sport or play paving maintenance",
+    "color": "#a12b5b",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_82",
+    "name": "Sports or play unbound paving maintenance",
+    "color": "#3b6ac4",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_92",
+    "name": "Unbound paving maintenance",
+    "color": "#e41ac1",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_60_93",
+    "name": "Unit paving maintenance",
+    "color": "#8aa42a",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65",
+    "name": "Plant and controls operating",
+    "color": "#53d8c2",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_08",
+    "name": "Boiler operating",
+    "color": "#8dd137",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_15",
+    "name": "Controlling",
+    "color": "#cd6a40",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_26",
+    "name": "Electrical switching",
+    "color": "#31b3eb",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_27",
+    "name": "Equipment operating",
+    "color": "#1574a3",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_32",
+    "name": "Furnace operating",
+    "color": "#249d4d",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_42",
+    "name": "Incinerating",
+    "color": "#e03a5a",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_48",
+    "name": "Lift machine operating",
+    "color": "#337cbd",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_50",
+    "name": "Meter checking",
+    "color": "#c74966",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_64",
+    "name": "Plant operating",
+    "color": "#d4983d",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_77",
+    "name": "Server operating",
+    "color": "#629426",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_65_90",
+    "name": "Transformer operating",
+    "color": "#68a319",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_70",
+    "name": "Retrospective application activities",
+    "color": "#43d8c1",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_70_40",
+    "name": "Insulating and waterproofing retrofitted living roofs",
+    "color": "#23cac0",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_70_70",
+    "name": "Retrospective applying of fire retardant treatment",
+    "color": "#2d53a2",
+    "elements": []
+  },
+  {
+    "code": "Ac_85_70_75",
+    "name": "Retrospective applying of preservative treatment",
+    "color": "#37b09b",
+    "elements": []
+  },
+  {
+    "code": "Ac_90",
+    "name": "Circulation and plant activities",
+    "color": "#781adc",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10",
+    "name": "Circulation activities",
+    "color": "#5c199a",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_02",
+    "name": "Air blocking",
+    "color": "#78a615",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_14",
+    "name": "Circulating between rooms",
+    "color": "#1789b0",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_16",
+    "name": "Covered walking",
+    "color": "#be118f",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_24",
+    "name": "Dropping-off and collecting",
+    "color": "#8111af",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_27",
+    "name": "Entering and exiting",
+    "color": "#1a4bca",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_34",
+    "name": "Goods conveying",
+    "color": "#e52829",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_49",
+    "name": "Lift stopping and calling",
+    "color": "#5d872c",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_50",
+    "name": "Lift travelling",
+    "color": "#de257c",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_77",
+    "name": "Sheltering",
+    "color": "#b82a7c",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_78",
+    "name": "Shoppers moving and circulation",
+    "color": "#b4be2f",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_93",
+    "name": "Uncovered walking",
+    "color": "#db4e3c",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_10_96",
+    "name": "Wheelchair travelling",
+    "color": "#6c279e",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20",
+    "name": "Common activities",
+    "color": "#e531bd",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_09",
+    "name": "Briefing",
+    "color": "#6ee533",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_13",
+    "name": "Changing",
+    "color": "#b2e438",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_42",
+    "name": "Interviewing",
+    "color": "#79ce5e",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_69",
+    "name": "Queuing",
+    "color": "#2531dc",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_72",
+    "name": "Resting",
+    "color": "#7dc022",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_82",
+    "name": "Spectator seating",
+    "color": "#3cd535",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_83",
+    "name": "Spectator standing",
+    "color": "#60a8cf",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_20_96",
+    "name": "Waiting",
+    "color": "#5a1eb8",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50",
+    "name": "Storing activities",
+    "color": "#c95930",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_02",
+    "name": "Aircraft storing",
+    "color": "#6811a7",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_04",
+    "name": "Arms storing",
+    "color": "#35ab85",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_06",
+    "name": "Baggage storing",
+    "color": "#1dc8a3",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_07",
+    "name": "Beer storing",
+    "color": "#7030cb",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_09",
+    "name": "Blood storing",
+    "color": "#6629b5",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_10",
+    "name": "Boat storing",
+    "color": "#2d9522",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_11",
+    "name": "Cargo storing",
+    "color": "#3945ad",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_13",
+    "name": "Chemicals storing",
+    "color": "#3777d3",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_14",
+    "name": "Clothes storing",
+    "color": "#c8d624",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_15",
+    "name": "Cold storing",
+    "color": "#c27f47",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_24",
+    "name": "Dry waste storing",
+    "color": "#972070",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_25",
+    "name": "Evidence storing",
+    "color": "#522cd2",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_26",
+    "name": "Explosives storing",
+    "color": "#d83eb5",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_28",
+    "name": "Feed storing",
+    "color": "#28a2c0",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_29",
+    "name": "Flammable chemicals storing",
+    "color": "#b93cab",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_30",
+    "name": "Food storing",
+    "color": "#965f23",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_32",
+    "name": "Fuel storing",
+    "color": "#a84829",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_34",
+    "name": "Gas storing",
+    "color": "#96e23f",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_35",
+    "name": "General storing",
+    "color": "#bad94e",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_36",
+    "name": "Glider storing",
+    "color": "#3047be",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_37",
+    "name": "Goods storing",
+    "color": "#2d50ed",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_39",
+    "name": "Grain storing",
+    "color": "#42c359",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_41",
+    "name": "Hang glider storing",
+    "color": "#22cfba",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_42",
+    "name": "Hazardous waste storing",
+    "color": "#b61d95",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_44",
+    "name": "Helicoptor storing",
+    "color": "#126daf",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_47",
+    "name": "Left luggage storing",
+    "color": "#3cd9ef",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_52",
+    "name": "Medical records storing",
+    "color": "#975526",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_53",
+    "name": "Mineral storing",
+    "color": "#1fe889",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_58",
+    "name": "Oil storing",
+    "color": "#939523",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_59",
+    "name": "Outdoor storing",
+    "color": "#31bc29",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_65",
+    "name": "Pharmacy storing",
+    "color": "#ad5921",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_70",
+    "name": "Raw materials storing",
+    "color": "#e51669",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_75",
+    "name": "Scientific equipment storing",
+    "color": "#7518c0",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_77",
+    "name": "Secure storing",
+    "color": "#a77529",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_80",
+    "name": "Solid fuel storing",
+    "color": "#56b8cd",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_84",
+    "name": "Storage of human remains",
+    "color": "#2f40e6",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_91",
+    "name": "Vehicle storing",
+    "color": "#1d2baa",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_92",
+    "name": "Walk-in clothes storing",
+    "color": "#c759d4",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_93",
+    "name": "Waste gas storing",
+    "color": "#1d20a4",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_94",
+    "name": "Waste liquids storing",
+    "color": "#91532e",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_95",
+    "name": "Waste solids storing",
+    "color": "#dbc336",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_96",
+    "name": "Water storing",
+    "color": "#93c62e",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_97",
+    "name": "Wet waste storing",
+    "color": "#942be2",
+    "elements": []
+  },
+  {
+    "code": "Ac_90_50_98",
+    "name": "Wine storing",
+    "color": "#2f9c9c",
+    "elements": []
+  }
+]

@@ -1,0 +1,566 @@
+[
+  {
+    "code": "FI_10",
+    "name": "Communication",
+    "color": "#87d84a",
+    "elements": []
+  },
+  {
+    "code": "FI_10_03",
+    "name": "Agenda (AG)",
+    "color": "#2a6f9b",
+    "elements": []
+  },
+  {
+    "code": "FI_10_10",
+    "name": "Brochure (BL)",
+    "color": "#2e2ebc",
+    "elements": []
+  },
+  {
+    "code": "FI_10_15",
+    "name": "Comment (CT)",
+    "color": "#db471b",
+    "elements": []
+  },
+  {
+    "code": "FI_10_17",
+    "name": "Conversation record (CD)",
+    "color": "#977828",
+    "elements": []
+  },
+  {
+    "code": "FI_10_20",
+    "name": "Correspondence (CO)",
+    "color": "#da5c29",
+    "elements": []
+  },
+  {
+    "code": "FI_10_27",
+    "name": "Email (EM)",
+    "color": "#3b2cd6",
+    "elements": []
+  },
+  {
+    "code": "FI_10_30",
+    "name": "File note (FN)",
+    "color": "#3e23ab",
+    "elements": []
+  },
+  {
+    "code": "FI_10_45",
+    "name": "Leaflet (LF)",
+    "color": "#3cef5d",
+    "elements": []
+  },
+  {
+    "code": "FI_10_46",
+    "name": "Letter (LT)",
+    "color": "#c2e535",
+    "elements": []
+  },
+  {
+    "code": "FI_10_50",
+    "name": "Memo (ME)",
+    "color": "#418dce",
+    "elements": []
+  },
+  {
+    "code": "FI_10_55",
+    "name": "Minutes (MI)",
+    "color": "#7822ec",
+    "elements": []
+  },
+  {
+    "code": "FI_10_59",
+    "name": "Poster (PO)",
+    "color": "#a22ec6",
+    "elements": []
+  },
+  {
+    "code": "FI_10_60",
+    "name": "Presentation (PP)",
+    "color": "#2ea78a",
+    "elements": []
+  },
+  {
+    "code": "FI_10_65",
+    "name": "Press release (PE)",
+    "color": "#b02a86",
+    "elements": []
+  },
+  {
+    "code": "FI_10_70",
+    "name": "Request (RI)",
+    "color": "#7247c8",
+    "elements": []
+  },
+  {
+    "code": "FI_10_86",
+    "name": "Technical query (TQ)",
+    "color": "#55cadd",
+    "elements": []
+  },
+  {
+    "code": "FI_10_88",
+    "name": "Transfer note (TN)",
+    "color": "#1ed6a9",
+    "elements": []
+  },
+  {
+    "code": "FI_10_90",
+    "name": "Transmittal (TL)",
+    "color": "#d03d8d",
+    "elements": []
+  },
+  {
+    "code": "FI_20",
+    "name": "Contractual",
+    "color": "#ae10cb",
+    "elements": []
+  },
+  {
+    "code": "FI_20_05",
+    "name": "Application (AP)",
+    "color": "#38d2bb",
+    "elements": []
+  },
+  {
+    "code": "FI_20_15",
+    "name": "Contract (CC)",
+    "color": "#e346e6",
+    "elements": []
+  },
+  {
+    "code": "FI_20_25",
+    "name": "Early warning notice (EW)",
+    "color": "#673ce6",
+    "elements": []
+  },
+  {
+    "code": "FI_20_40",
+    "name": "Instruction (IN)",
+    "color": "#32a9d4",
+    "elements": []
+  },
+  {
+    "code": "FI_20_65",
+    "name": "Proposal (PS)",
+    "color": "#2130b1",
+    "elements": []
+  },
+  {
+    "code": "FI_20_70",
+    "name": "Requisition (RQ)",
+    "color": "#b62b3a",
+    "elements": []
+  },
+  {
+    "code": "FI_20_85",
+    "name": "Subcontract order (SO)",
+    "color": "#679623",
+    "elements": []
+  },
+  {
+    "code": "FI_20_95",
+    "name": "Variation (VA)",
+    "color": "#b8b014",
+    "elements": []
+  },
+  {
+    "code": "FI_30",
+    "name": "Data",
+    "color": "#319422",
+    "elements": []
+  },
+  {
+    "code": "FI_30_20",
+    "name": "Database (DB)",
+    "color": "#66c957",
+    "elements": []
+  },
+  {
+    "code": "FI_30_22",
+    "name": "Data set (DS)",
+    "color": "#12b66f",
+    "elements": []
+  },
+  {
+    "code": "FI_30_40",
+    "name": "Information exchange file (IE)",
+    "color": "#ab2e1d",
+    "elements": []
+  },
+  {
+    "code": "FI_30_70",
+    "name": "Room data sheet (RD)",
+    "color": "#7bbb12",
+    "elements": []
+  },
+  {
+    "code": "FI_30_80",
+    "name": "Schedule of accommodation (SA)",
+    "color": "#1bceba",
+    "elements": []
+  },
+  {
+    "code": "FI_40",
+    "name": "Design",
+    "color": "#eb40da",
+    "elements": []
+  },
+  {
+    "code": "FI_40_10",
+    "name": "Calculations (CA)",
+    "color": "#d75067",
+    "elements": []
+  },
+  {
+    "code": "FI_40_78",
+    "name": "Scope of works (SW)",
+    "color": "#6528d9",
+    "elements": []
+  },
+  {
+    "code": "FI_40_80",
+    "name": "Specification (SP)",
+    "color": "#298c66",
+    "elements": []
+  },
+  {
+    "code": "FI_50",
+    "name": "Financial",
+    "color": "#b0339d",
+    "elements": []
+  },
+  {
+    "code": "FI_50_10",
+    "name": "Bill of quantities (BQ)",
+    "color": "#384bcc",
+    "elements": []
+  },
+  {
+    "code": "FI_50_15",
+    "name": "Cost plan (CP)",
+    "color": "#3dec7c",
+    "elements": []
+  },
+  {
+    "code": "FI_50_27",
+    "name": "Estimate (ES)",
+    "color": "#2f5391",
+    "elements": []
+  },
+  {
+    "code": "FI_50_40",
+    "name": "Invoice (IV)",
+    "color": "#5a81c8",
+    "elements": []
+  },
+  {
+    "code": "FI_60",
+    "name": "Graphical",
+    "color": "#35b129",
+    "elements": []
+  },
+  {
+    "code": "FI_60_05",
+    "name": "Animation file (AF)",
+    "color": "#3fef60",
+    "elements": []
+  },
+  {
+    "code": "FI_60_15",
+    "name": "Clash rendition (CR)",
+    "color": "#8d752c",
+    "elements": []
+  },
+  {
+    "code": "FI_60_17",
+    "name": "Combined model (CM)",
+    "color": "#2eac94",
+    "elements": []
+  },
+  {
+    "code": "FI_60_20",
+    "name": "Drawing (DG)",
+    "color": "#19a1c7",
+    "elements": []
+  },
+  {
+    "code": "FI_60_25",
+    "name": "Drawing rendition (DR)",
+    "color": "#b4af3c",
+    "elements": []
+  },
+  {
+    "code": "FI_60_40",
+    "name": "Image (IM)",
+    "color": "#37a2cc",
+    "elements": []
+  },
+  {
+    "code": "FI_60_50",
+    "name": "Model rendition (MR)",
+    "color": "#6844e6",
+    "elements": []
+  },
+  {
+    "code": "FI_60_53",
+    "name": "Model – three-dimensional (M3)",
+    "color": "#4d18aa",
+    "elements": []
+  },
+  {
+    "code": "FI_60_55",
+    "name": "Model – two-dimensional (M2)",
+    "color": "#3f2aa8",
+    "elements": []
+  },
+  {
+    "code": "FI_60_60",
+    "name": "Photograph (PH)",
+    "color": "#e9893d",
+    "elements": []
+  },
+  {
+    "code": "FI_60_76",
+    "name": "Schematic (SC)",
+    "color": "#d4476f",
+    "elements": []
+  },
+  {
+    "code": "FI_60_80",
+    "name": "Sketch (SK)",
+    "color": "#46b429",
+    "elements": []
+  },
+  {
+    "code": "FI_60_95",
+    "name": "Visualization (VS)",
+    "color": "#6ea714",
+    "elements": []
+  },
+  {
+    "code": "FI_70",
+    "name": "Official guidance",
+    "color": "#e93351",
+    "elements": []
+  },
+  {
+    "code": "FI_70_65",
+    "name": "Protocol (PZ)",
+    "color": "#a81c3a",
+    "elements": []
+  },
+  {
+    "code": "FI_70_72",
+    "name": "Regulation (RN)",
+    "color": "#37269e",
+    "elements": []
+  },
+  {
+    "code": "FI_70_85",
+    "name": "Standard (SD)",
+    "color": "#1ac73e",
+    "elements": []
+  },
+  {
+    "code": "FI_80",
+    "name": "Project planning",
+    "color": "#cb3a73",
+    "elements": []
+  },
+  {
+    "code": "FI_80_50",
+    "name": "Method statement (MS)",
+    "color": "#3921e5",
+    "elements": []
+  },
+  {
+    "code": "FI_80_60",
+    "name": "Policy (PY)",
+    "color": "#a454da",
+    "elements": []
+  },
+  {
+    "code": "FI_80_63",
+    "name": "Procedure (PC)",
+    "color": "#4b13bc",
+    "elements": []
+  },
+  {
+    "code": "FI_80_65",
+    "name": "Programme (PR)",
+    "color": "#dc51c5",
+    "elements": []
+  },
+  {
+    "code": "FI_80_85",
+    "name": "Strategy (SY)",
+    "color": "#7565cc",
+    "elements": []
+  },
+  {
+    "code": "FI_90",
+    "name": "Record information",
+    "color": "#43d62b",
+    "elements": []
+  },
+  {
+    "code": "FI_90_13",
+    "name": "Certificate (CE)",
+    "color": "#ce2c95",
+    "elements": []
+  },
+  {
+    "code": "FI_90_15",
+    "name": "Chart (CH)",
+    "color": "#24e15f",
+    "elements": []
+  },
+  {
+    "code": "FI_90_21",
+    "name": "Data sheet (DT)",
+    "color": "#3bc33e",
+    "elements": []
+  },
+  {
+    "code": "FI_90_23",
+    "name": "Diary entry (DE)",
+    "color": "#7b25a8",
+    "elements": []
+  },
+  {
+    "code": "FI_90_24",
+    "name": "Directory (DY)",
+    "color": "#b7ba3e",
+    "elements": []
+  },
+  {
+    "code": "FI_90_30",
+    "name": "Form (FM)",
+    "color": "#d91465",
+    "elements": []
+  },
+  {
+    "code": "FI_90_35",
+    "name": "Guide (GU)",
+    "color": "#d25bd6",
+    "elements": []
+  },
+  {
+    "code": "FI_90_37",
+    "name": "Health and safety (HS)",
+    "color": "#ce1b6a",
+    "elements": []
+  },
+  {
+    "code": "FI_90_45",
+    "name": "List (LI)",
+    "color": "#53d5c6",
+    "elements": []
+  },
+  {
+    "code": "FI_90_47",
+    "name": "Log (LG)",
+    "color": "#5c58d0",
+    "elements": []
+  },
+  {
+    "code": "FI_90_50",
+    "name": "Manual (MA)",
+    "color": "#e81ce9",
+    "elements": []
+  },
+  {
+    "code": "FI_90_52",
+    "name": "Matrix (MX)",
+    "color": "#d0ce2f",
+    "elements": []
+  },
+  {
+    "code": "FI_90_60",
+    "name": "Permit (PT)",
+    "color": "#84d653",
+    "elements": []
+  },
+  {
+    "code": "FI_90_64",
+    "name": "Plan (PL)",
+    "color": "#7b46d9",
+    "elements": []
+  },
+  {
+    "code": "FI_90_66",
+    "name": "Process workflow (PW)",
+    "color": "#8ca62b",
+    "elements": []
+  },
+  {
+    "code": "FI_90_70",
+    "name": "Register (RG)",
+    "color": "#99e819",
+    "elements": []
+  },
+  {
+    "code": "FI_90_72",
+    "name": "Report (RP)",
+    "color": "#ad2a3c",
+    "elements": []
+  },
+  {
+    "code": "FI_90_75",
+    "name": "Schedule or table (SH)",
+    "color": "#2522a3",
+    "elements": []
+  },
+  {
+    "code": "FI_90_80",
+    "name": "Snagging list (SN)",
+    "color": "#27ed9e",
+    "elements": []
+  },
+  {
+    "code": "FI_90_83",
+    "name": "Study (ST)",
+    "color": "#ce6a2c",
+    "elements": []
+  },
+  {
+    "code": "FI_90_85",
+    "name": "Survey (SU)",
+    "color": "#7e38bb",
+    "elements": []
+  },
+  {
+    "code": "FI_90_86",
+    "name": "Technology file (TF)",
+    "color": "#962894",
+    "elements": []
+  },
+  {
+    "code": "FI_90_87",
+    "name": "Test result (TR)",
+    "color": "#ad36ae",
+    "elements": []
+  },
+  {
+    "code": "FI_90_88",
+    "name": "Template (TE)",
+    "color": "#c8924f",
+    "elements": []
+  },
+  {
+    "code": "FI_90_90",
+    "name": "Training record (TG)",
+    "color": "#bc532e",
+    "elements": []
+  },
+  {
+    "code": "FI_90_94",
+    "name": "Valuation (VL)",
+    "color": "#d98426",
+    "elements": []
+  }
+]
