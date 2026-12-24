@@ -1,0 +1,4856 @@
+[
+  {
+    "code": "TE_10",
+    "name": "Formwork",
+    "color": "#df6c21",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10",
+    "name": "Wall and floor formwork systems",
+    "color": "#1572a8",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20",
+    "name": "Face contact material",
+    "color": "#5935b9",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20_07",
+    "name": "Beam boxes",
+    "color": "#9a1fac",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20_24",
+    "name": "Draw forms",
+    "color": "#937c21",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20_30",
+    "name": "Formwork lining",
+    "color": "#b319c3",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20_31",
+    "name": "Formwork panels",
+    "color": "#6da732",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20_46",
+    "name": "Lap plates",
+    "color": "#b0d14b",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20_85",
+    "name": "Stop end forms",
+    "color": "#8d286f",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_20_97",
+    "name": "Wrecking strips",
+    "color": "#1dcc41",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_50",
+    "name": "Structural members",
+    "color": "#1f9a91",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_50_85",
+    "name": "Strongbacks",
+    "color": "#59b1cd",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_50_96",
+    "name": "Walers",
+    "color": "#55dd97",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_70",
+    "name": "Box-outs",
+    "color": "#13cc1a",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_70_16",
+    "name": "Core forms",
+    "color": "#e9af1b",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_70_23",
+    "name": "Door formers",
+    "color": "#5e59cc",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_70_94",
+    "name": "Void forms",
+    "color": "#32cc9b",
+    "elements": []
+  },
+  {
+    "code": "TE_10_10_70_96",
+    "name": "Window formers",
+    "color": "#3d14ba",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40",
+    "name": "Form laying equipment, sheets and accessories",
+    "color": "#ad3972",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_20",
+    "name": "Clamps",
+    "color": "#5da937",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_20_07",
+    "name": "Beam shutter clamps",
+    "color": "#7cb11b",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_20_16",
+    "name": "Column shutter clamps",
+    "color": "#3095c5",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_20_60",
+    "name": "Panel clamps",
+    "color": "#7d14ba",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_20_96",
+    "name": "Wall shutter clamps",
+    "color": "#3e58bf",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30",
+    "name": "Formwork ties",
+    "color": "#e51bad",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_16",
+    "name": "Coil ties",
+    "color": "#1ccdea",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_36",
+    "name": "Hanger ties",
+    "color": "#ceec29",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_64",
+    "name": "Pigtail ties",
+    "color": "#531ba6",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_80",
+    "name": "Snap ties",
+    "color": "#86ea34",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_87",
+    "name": "Taper ties",
+    "color": "#2ec79d",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_89",
+    "name": "Tie sleeves",
+    "color": "#7d2c90",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_90",
+    "name": "Through ties",
+    "color": "#58ac37",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_30_96",
+    "name": "Water bar ties",
+    "color": "#612790",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_55",
+    "name": "Formwork",
+    "color": "#57d1d0",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_55_72",
+    "name": "Road forms",
+    "color": "#c53e2c",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_55_77",
+    "name": "Sheeting",
+    "color": "#b43ca0",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_55_79",
+    "name": "Shutters",
+    "color": "#2ac27b",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_55_96",
+    "name": "Wrot",
+    "color": "#34ae93",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_75",
+    "name": "Formwork supports",
+    "color": "#b94d2b",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_75_87",
+    "name": "Telescopic floor centres",
+    "color": "#d22047",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_75_89",
+    "name": "Telescopic props",
+    "color": "#1170a4",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_85",
+    "name": "Formwork accessories",
+    "color": "#3adc66",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_85_01",
+    "name": "Access doors",
+    "color": "#b93b62",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_85_03",
+    "name": "Access traps",
+    "color": "#9dd64f",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_85_45",
+    "name": "Keys",
+    "color": "#e04c47",
+    "elements": []
+  },
+  {
+    "code": "TE_10_40_85_96",
+    "name": "Formwork wedges",
+    "color": "#9519a7",
+    "elements": []
+  },
+  {
+    "code": "TE_20",
+    "name": "Scaffolding, access, shoring and screening",
+    "color": "#d27b52",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10",
+    "name": "Complete scaffolding",
+    "color": "#54d580",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_10",
+    "name": "Access towers and platforms",
+    "color": "#c339b1",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_10_46",
+    "name": "Ladder towers",
+    "color": "#ee2d7b",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_10_52",
+    "name": "Mobile working towers",
+    "color": "#5fcd64",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_10_54",
+    "name": "Mobile elevating work platform",
+    "color": "#187db1",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_10_85",
+    "name": "Stair towers",
+    "color": "#4d30c5",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_10_86",
+    "name": "Suspended work platforms",
+    "color": "#9f2c49",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_50",
+    "name": "Prefabricated scaffold",
+    "color": "#40e819",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_50_31",
+    "name": "Frame scaffold",
+    "color": "#42e58a",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_50_86",
+    "name": "System scaffold",
+    "color": "#ab59cd",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60",
+    "name": "Scaffolding",
+    "color": "#13a221",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_08",
+    "name": "Bracket scaffold",
+    "color": "#ad1290",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_11",
+    "name": "Cantilevered scaffold",
+    "color": "#952444",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_29",
+    "name": "Facade scaffold",
+    "color": "#3552e6",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_31",
+    "name": "Free-standing scaffold",
+    "color": "#6c1cb1",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_68",
+    "name": "Putlog scaffold",
+    "color": "#7cd25c",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_85",
+    "name": "Suspended scaffold",
+    "color": "#623aae",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_88",
+    "name": "Timber scaffold",
+    "color": "#2e22b2",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_90",
+    "name": "Trestle scaffold",
+    "color": "#21c87a",
+    "elements": []
+  },
+  {
+    "code": "TE_20_10_60_91",
+    "name": "Tube and coupler scaffold",
+    "color": "#7f9f2e",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30",
+    "name": "Scaffolding parts",
+    "color": "#aec835",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_10",
+    "name": "Access ways",
+    "color": "#1dabd5",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_20",
+    "name": "Cages",
+    "color": "#1ab78d",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_30",
+    "name": "Guardrails",
+    "color": "#36b9a1",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_30_35",
+    "name": "Guardboards",
+    "color": "#218bb0",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_30_41",
+    "name": "Intermediate guardrails",
+    "color": "#1ecb49",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_30_89",
+    "name": "Toe boards",
+    "color": "#377acd",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40",
+    "name": "Frames and framing members",
+    "color": "#e34e4f",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40_46",
+    "name": "Lateral braces",
+    "color": "#45cc77",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40_48",
+    "name": "Longitudinal braces",
+    "color": "#3d13b7",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40_59",
+    "name": "Outriggers",
+    "color": "#a97231",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40_64",
+    "name": "Plan braces",
+    "color": "#2d25c8",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40_68",
+    "name": "Putlogs",
+    "color": "#d66142",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40_85",
+    "name": "Standards",
+    "color": "#b29e36",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_40_90",
+    "name": "Transoms",
+    "color": "#2b80ad",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50",
+    "name": "Scaffold fittings",
+    "color": "#5abc1a",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_03",
+    "name": "Anchorages",
+    "color": "#951e22",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_06",
+    "name": "Baseplates",
+    "color": "#e4d23e",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_28",
+    "name": "Expanding spigots",
+    "color": "#b53a18",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_48",
+    "name": "Loose spigots",
+    "color": "#8c9e26",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_60",
+    "name": "Parallel couplers",
+    "color": "#53c028",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_68",
+    "name": "Putlog clips",
+    "color": "#54dd90",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_72",
+    "name": "Right angle couplers",
+    "color": "#ed31b9",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_80",
+    "name": "Sleeve couplers",
+    "color": "#dedb52",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_86",
+    "name": "Swivel couplers",
+    "color": "#76df1f",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_50_88",
+    "name": "Tie members",
+    "color": "#cf735a",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_60",
+    "name": "Stabilizers",
+    "color": "#43d38b",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_60_06",
+    "name": "Ballast",
+    "color": "#352a8e",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_70",
+    "name": "Protection screens",
+    "color": "#76d023",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_70_78",
+    "name": "Sheeting",
+    "color": "#392dd5",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_80",
+    "name": "Work platforms",
+    "color": "#a86e1f",
+    "elements": []
+  },
+  {
+    "code": "TE_20_30_80_01",
+    "name": "Adjustable platforms",
+    "color": "#26dbbb",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40",
+    "name": "Access equipment",
+    "color": "#963145",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10",
+    "name": "Ladders and steps",
+    "color": "#e03775",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10_03",
+    "name": "A-frame ladders",
+    "color": "#ea38d8",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10_28",
+    "name": "Extension ladders",
+    "color": "#5aae11",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10_38",
+    "name": "Hop-up steps",
+    "color": "#49cf1b",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10_64",
+    "name": "Platform step ladders",
+    "color": "#8a42cb",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10_66",
+    "name": "Podium ladders",
+    "color": "#158d9f",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10_85",
+    "name": "Swing-back step ladders",
+    "color": "#c0bf12",
+    "elements": []
+  },
+  {
+    "code": "TE_20_40_10_88",
+    "name": "Telescopic ladders",
+    "color": "#93342b",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50",
+    "name": "Shoring, planking and strutting",
+    "color": "#ca3895",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65",
+    "name": "Shoring and planking",
+    "color": "#d9506d",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_06",
+    "name": "Baulk timbers",
+    "color": "#64e628",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_15",
+    "name": "Cleats",
+    "color": "#234796",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_23",
+    "name": "Dogs",
+    "color": "#3d6dce",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_30",
+    "name": "Folding wedges",
+    "color": "#351cdc",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_37",
+    "name": "Horizontal shores",
+    "color": "#25ec83",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_56",
+    "name": "Needles",
+    "color": "#952f20",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_65",
+    "name": "Planking timbers",
+    "color": "#c7d753",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_81",
+    "name": "Shoring wedges",
+    "color": "#199de6",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_83",
+    "name": "Sole plates",
+    "color": "#a81b17",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_85",
+    "name": "Straining pieces",
+    "color": "#9ce923",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_65_96",
+    "name": "Wall plates",
+    "color": "#3cbeb0",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_75",
+    "name": "Struts",
+    "color": "#18b616",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_75_02",
+    "name": "Adjustable struts",
+    "color": "#741fd7",
+    "elements": []
+  },
+  {
+    "code": "TE_20_50_75_75",
+    "name": "Strutting timbers",
+    "color": "#c71ae1",
+    "elements": []
+  },
+  {
+    "code": "TE_20_80",
+    "name": "Temporary screening structures",
+    "color": "#a3c957",
+    "elements": []
+  },
+  {
+    "code": "TE_20_80_80",
+    "name": "Temporary hoardings",
+    "color": "#44ddd7",
+    "elements": []
+  },
+  {
+    "code": "TE_20_80_80_28",
+    "name": "External temporary hoardings",
+    "color": "#d06c61",
+    "elements": []
+  },
+  {
+    "code": "TE_20_80_80_41",
+    "name": "Internal temporary hoardings",
+    "color": "#2b469e",
+    "elements": []
+  },
+  {
+    "code": "TE_20_90",
+    "name": "Tube straightening equipment",
+    "color": "#19c257",
+    "elements": []
+  },
+  {
+    "code": "TE_30",
+    "name": "Lifting appliances and conveyors",
+    "color": "#a8440f",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10",
+    "name": "Cranes",
+    "color": "#a1c837",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10",
+    "name": "Crane structures",
+    "color": "#23b940",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_01",
+    "name": "Aerial cranes",
+    "color": "#1c9e24",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_03",
+    "name": "All-terrain (AT) cranes",
+    "color": "#9cce24",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_18",
+    "name": "Crawler cranes",
+    "color": "#1a17a9",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_30",
+    "name": "Floating cranes",
+    "color": "#a634ba",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_44",
+    "name": "Jib cranes",
+    "color": "#492de0",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_47",
+    "name": "Level luffing cranes",
+    "color": "#5747cd",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_52",
+    "name": "Mounted cranes",
+    "color": "#1ca11d",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_70",
+    "name": "Railroad cranes",
+    "color": "#cd545f",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_74",
+    "name": "Rough terrain (RT) cranes",
+    "color": "#2c49a2",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_76",
+    "name": "Self-erecting cranes",
+    "color": "#2aa91f",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_78",
+    "name": "Sidelift cranes",
+    "color": "#a32b36",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_88",
+    "name": "Telescopic cranes",
+    "color": "#942328",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_89",
+    "name": "Tower cranes",
+    "color": "#df5078",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_10_91",
+    "name": "Turret cranes",
+    "color": "#ed352c",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50",
+    "name": "Crane equipment",
+    "color": "#32409f",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50_15",
+    "name": "Concrete skips",
+    "color": "#3dbc53",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50_22",
+    "name": "Demolition balls",
+    "color": "#3db010",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50_28",
+    "name": "Excavating crane grabs",
+    "color": "#3357d8",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50_71",
+    "name": "Rehandling crane grabs",
+    "color": "#9d1964",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50_74",
+    "name": "Rubbish crane buckets",
+    "color": "#962a34",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50_88",
+    "name": "Tipping buckets",
+    "color": "#7ed434",
+    "elements": []
+  },
+  {
+    "code": "TE_30_10_50_89",
+    "name": "Tower crane track",
+    "color": "#1c4ce1",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30",
+    "name": "Lifts, hoists and winches",
+    "color": "#9de114",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_10",
+    "name": "Construction lifts",
+    "color": "#2fbf5b",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_10_10",
+    "name": "Lift bottom and landing gates",
+    "color": "#11aa25",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_10_40",
+    "name": "Lift cages",
+    "color": "#659c27",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_10_50",
+    "name": "Lifting mechanisms",
+    "color": "#6b2d94",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_10_60",
+    "name": "Lift platforms",
+    "color": "#1cbaaf",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_10_80",
+    "name": "Lift safety limiters",
+    "color": "#df752e",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_40",
+    "name": "Hoists",
+    "color": "#16aa29",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_40_10",
+    "name": "Lorry loaders",
+    "color": "#6952c7",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_40_40",
+    "name": "Mobile hoists",
+    "color": "#3da735",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_40_60",
+    "name": "Rack and pinion dual-use hoists",
+    "color": "#c51591",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_40_70",
+    "name": "Rack and pinion single-use hoists",
+    "color": "#869a1b",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_40_80",
+    "name": "Scaffold hoists",
+    "color": "#6728e8",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_60",
+    "name": "Lifting platforms",
+    "color": "#29b5c1",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_60_40",
+    "name": "Portable platforms",
+    "color": "#c01f5c",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_60_50",
+    "name": "Self-propelled platforms",
+    "color": "#5ecfcf",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_60_60",
+    "name": "Scissor lifts",
+    "color": "#5874c9",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_60_70",
+    "name": "Telescopic platforms",
+    "color": "#386fbb",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_60_80",
+    "name": "Trailer mounted platforms",
+    "color": "#b1d633",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_60_90",
+    "name": "Vehicle mounted platforms",
+    "color": "#3734c9",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_80",
+    "name": "Lifting trucks",
+    "color": "#3521a6",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_80_30",
+    "name": "Lift trucks",
+    "color": "#be2ce3",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_80_50",
+    "name": "Manual lift trucks",
+    "color": "#becc36",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_80_70",
+    "name": "Portal lift trucks",
+    "color": "#abda1f",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_90",
+    "name": "Winches",
+    "color": "#e81f61",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_90_10",
+    "name": "Double drum friction winches",
+    "color": "#61c43e",
+    "elements": []
+  },
+  {
+    "code": "TE_30_30_90_70",
+    "name": "Single drum winches",
+    "color": "#5439e4",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50",
+    "name": "Conveying equipment",
+    "color": "#b33513",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10",
+    "name": "Conveyors",
+    "color": "#1c2da7",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_03",
+    "name": "Apron conveyors",
+    "color": "#cf3f78",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_05",
+    "name": "Auger conveyors",
+    "color": "#c93ada",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_10",
+    "name": "Bucket conveyors",
+    "color": "#ee9a37",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_15",
+    "name": "Conveyor belts",
+    "color": "#a31f75",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_29",
+    "name": "Factory conveyors",
+    "color": "#97ae32",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_47",
+    "name": "Link conveyors",
+    "color": "#8522aa",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_85",
+    "name": "Steep incline conveyors",
+    "color": "#285eda",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_94",
+    "name": "Vibrators for material conveying",
+    "color": "#c229b3",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_10_96",
+    "name": "Weighing conveyors",
+    "color": "#a77435",
+    "elements": []
+  },
+  {
+    "code": "TE_30_50_20",
+    "name": "Bucket railways",
+    "color": "#c17f3f",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70",
+    "name": "Lifting and jacking gear",
+    "color": "#1758a0",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_10",
+    "name": "Pipe winches",
+    "color": "#ac2fa1",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_10_33",
+    "name": "Gantry pipe winches",
+    "color": "#3abd9e",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_10_78",
+    "name": "Shear legs pipe winches",
+    "color": "#2eab1a",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_40",
+    "name": "Jacks",
+    "color": "#cf7451",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_40_11",
+    "name": "Cable drum jacks",
+    "color": "#7338d9",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_40_39",
+    "name": "Hydraulic jacks",
+    "color": "#43d9c7",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_40_60",
+    "name": "Pallet jacks",
+    "color": "#475cc3",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_40_70",
+    "name": "Ratchet jacks",
+    "color": "#2b8e68",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50",
+    "name": "Lifting mechanisms",
+    "color": "#bd8625",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50_12",
+    "name": "Chain blocks",
+    "color": "#56da86",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50_14",
+    "name": "Lifting chains",
+    "color": "#2c20c6",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50_45",
+    "name": "Lifting levers",
+    "color": "#269f3b",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50_60",
+    "name": "Pull lifts",
+    "color": "#de3940",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50_70",
+    "name": "Lifting ropes",
+    "color": "#3bb31e",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50_80",
+    "name": "Slings and brothers",
+    "color": "#3cd05d",
+    "elements": []
+  },
+  {
+    "code": "TE_30_70_50_95",
+    "name": "Lifting wires",
+    "color": "#97eb3b",
+    "elements": []
+  },
+  {
+    "code": "TE_40",
+    "name": "Construction vehicles",
+    "color": "#18d6c6",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10",
+    "name": "Lorries and trucks",
+    "color": "#8f2735",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_10",
+    "name": "Dumper trucks",
+    "color": "#3067aa",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_10_04",
+    "name": "Articulated dumpers",
+    "color": "#36b667",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_10_71",
+    "name": "Rigid dumpers",
+    "color": "#be4b3f",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_50",
+    "name": "Lorries",
+    "color": "#e68f3a",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_50_04",
+    "name": "Articulated lorries",
+    "color": "#d537a4",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_50_30",
+    "name": "Fixed body lorries",
+    "color": "#9b43d9",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_50_36",
+    "name": "Haulers",
+    "color": "#df4437",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_50_63",
+    "name": "Pickup trucks",
+    "color": "#d222c5",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70",
+    "name": "Tipper lorries",
+    "color": "#44b9c2",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_31",
+    "name": "Front tippers",
+    "color": "#16c88a",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_34",
+    "name": "Gravity tippers",
+    "color": "#a232eb",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_39",
+    "name": "Hydraulic tippers",
+    "color": "#176ea3",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_55",
+    "name": "Multi-bucket tippers",
+    "color": "#271da7",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_71",
+    "name": "Rear tippers",
+    "color": "#299699",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_73",
+    "name": "Rolling tippers",
+    "color": "#ebaf23",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_78",
+    "name": "Side tippers",
+    "color": "#90ec19",
+    "elements": []
+  },
+  {
+    "code": "TE_40_10_70_88",
+    "name": "Three-way tippers",
+    "color": "#9d46c3",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30",
+    "name": "Tractors and equipment",
+    "color": "#3cb894",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_10",
+    "name": "Tractors",
+    "color": "#bc300f",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_10_03",
+    "name": "Agricultural-type tractors",
+    "color": "#1c9a84",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_10_87",
+    "name": "Tractors with angle dozer",
+    "color": "#bd26dc",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_10_88",
+    "name": "Tractors with bull dozer",
+    "color": "#db8b1b",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_10_89",
+    "name": "Tractors with dozer and ripper attachment",
+    "color": "#2cc7d6",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_30",
+    "name": "Tractor equipment",
+    "color": "#2960a8",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_30_30",
+    "name": "Four-in-one attachments",
+    "color": "#9d1e80",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_70",
+    "name": "Vehicle superstructures and trailers",
+    "color": "#13a629",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_70_37",
+    "name": "Heavy-duty trailers",
+    "color": "#c56327",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_70_47",
+    "name": "Low loaders",
+    "color": "#dc3116",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_70_78",
+    "name": "Semi-trailers",
+    "color": "#2d42e5",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_70_79",
+    "name": "Silo vehicles",
+    "color": "#5cc947",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_70_88",
+    "name": "Tipping trailers",
+    "color": "#67e623",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_80",
+    "name": "Vehicle equipment",
+    "color": "#6e3ce2",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_80_79",
+    "name": "Shuttle trains",
+    "color": "#7e58d1",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_80_88",
+    "name": "Tipper chassis",
+    "color": "#93802f",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_80_90",
+    "name": "Truck chassis for vehicle superstructures",
+    "color": "#e3aa42",
+    "elements": []
+  },
+  {
+    "code": "TE_40_30_80_91",
+    "name": "Turntable skips",
+    "color": "#6dc31e",
+    "elements": []
+  },
+  {
+    "code": "TE_40_50",
+    "name": "Service vehicles",
+    "color": "#b2194e",
+    "elements": []
+  },
+  {
+    "code": "TE_40_50_50",
+    "name": "Water supply vehicles and equipment",
+    "color": "#a7ab25",
+    "elements": []
+  },
+  {
+    "code": "TE_40_50_50_77",
+    "name": "Self-propelled water tankers",
+    "color": "#ad27b0",
+    "elements": []
+  },
+  {
+    "code": "TE_40_50_50_96",
+    "name": "Water storage tank trailers",
+    "color": "#d5a14c",
+    "elements": []
+  },
+  {
+    "code": "TE_40_50_60",
+    "name": "Fuel supply vehicles and equipment",
+    "color": "#6036c3",
+    "elements": []
+  },
+  {
+    "code": "TE_40_50_60_32",
+    "name": "Fuel storage tank trailers",
+    "color": "#863ce3",
+    "elements": []
+  },
+  {
+    "code": "TE_40_50_60_77",
+    "name": "Self-propelled fuel tankers",
+    "color": "#ac2938",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70",
+    "name": "Excavators, loaders and dredgers",
+    "color": "#922751",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10",
+    "name": "Dozers and graders",
+    "color": "#a33154",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10_03",
+    "name": "Angling dozers",
+    "color": "#ea36c6",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10_18",
+    "name": "Crawler dozers",
+    "color": "#c5c92f",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10_52",
+    "name": "Motor graders",
+    "color": "#33ea8e",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10_73",
+    "name": "Road graders",
+    "color": "#35b52b",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10_85",
+    "name": "Straight dozers",
+    "color": "#8c6c2c",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10_90",
+    "name": "Tracked dozers",
+    "color": "#9ba936",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_10_96",
+    "name": "Wheeled dozers",
+    "color": "#cc1429",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_20",
+    "name": "Dredging boats and equipment",
+    "color": "#933ee2",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_20_04",
+    "name": "Armoured pumps",
+    "color": "#a9223b",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_20_09",
+    "name": "Bucket chain dredgers",
+    "color": "#61d014",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_20_10",
+    "name": "Backhoe dredgers",
+    "color": "#252e93",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_20_19",
+    "name": "Cutter dredgers",
+    "color": "#8924d9",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_20_34",
+    "name": "Grab-type dredgers",
+    "color": "#b31366",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_20_84",
+    "name": "Suction dredgers",
+    "color": "#25e756",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30",
+    "name": "Excavators",
+    "color": "#2e4790",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_07",
+    "name": "Boom-type trenching machines",
+    "color": "#ea4475",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_09",
+    "name": "Bucket trenchers",
+    "color": "#18dbdf",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_10",
+    "name": "Bucket wheel excavators",
+    "color": "#2d8a75",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_11",
+    "name": "Cable mobile excavators",
+    "color": "#8421ae",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_12",
+    "name": "Cable track excavators",
+    "color": "#c69f44",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_32",
+    "name": "Full circle slew excavators",
+    "color": "#ee3d77",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_36",
+    "name": "Highway trenchers",
+    "color": "#44de49",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_38",
+    "name": "Hydraulic mobile excavators",
+    "color": "#acdd35",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_39",
+    "name": "Hydraulic track-laying excavators",
+    "color": "#cf5f25",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_52",
+    "name": "Mini excavators",
+    "color": "#802daa",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_64",
+    "name": "Pipe layers",
+    "color": "#8cd224",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_72",
+    "name": "Rope operated excavators",
+    "color": "#16de14",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_30_88",
+    "name": "Telescopic excavators",
+    "color": "#ac2343",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_40",
+    "name": "Loaders",
+    "color": "#2e52c7",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_40_07",
+    "name": "Backhoe loaders",
+    "color": "#eba726",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_40_18",
+    "name": "Crawler loaders",
+    "color": "#b2c83d",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_40_22",
+    "name": "Digging arm loaders",
+    "color": "#2a34c8",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_40_79",
+    "name": "Skid steer loaders",
+    "color": "#971d96",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_40_90",
+    "name": "Track-laying loaders",
+    "color": "#c64443",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_40_97",
+    "name": "Wheel loaders",
+    "color": "#981cd6",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_50",
+    "name": "Scrapers",
+    "color": "#3742eb",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_50_24",
+    "name": "Drag scrapers",
+    "color": "#a623ae",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_50_27",
+    "name": "Elevating scrapers",
+    "color": "#18b1b0",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_50_30",
+    "name": "Four-wheeled scrapers",
+    "color": "#39ac89",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_50_52",
+    "name": "Motorized scrapers",
+    "color": "#d735d8",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_50_53",
+    "name": "Motorized elevating scrapers",
+    "color": "#d855c2",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_50_90",
+    "name": "Track-laying scrapers",
+    "color": "#69a423",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90",
+    "name": "Attachments for excavators, loaders, dozers and scrapers",
+    "color": "#a21c46",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_06",
+    "name": "Back actors",
+    "color": "#227c91",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_24",
+    "name": "Draglines",
+    "color": "#8f27a6",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_28",
+    "name": "Excavator mats",
+    "color": "#a6e01e",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_29",
+    "name": "Face shovels",
+    "color": "#34a39a",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_37",
+    "name": "Hinge-type rippers",
+    "color": "#2e99a1",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_60",
+    "name": "Parallelogram-type rippers",
+    "color": "#b333ac",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_63",
+    "name": "Percussion breakers",
+    "color": "#a66428",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_90",
+    "name": "Trenchers",
+    "color": "#e9486c",
+    "elements": []
+  },
+  {
+    "code": "TE_40_70_90_94",
+    "name": "Variable geometry rippers",
+    "color": "#0fa978",
+    "elements": []
+  },
+  {
+    "code": "TE_50",
+    "name": "Tunnelling, drilling and compaction equipment",
+    "color": "#442ac5",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10",
+    "name": "Tunnelling and shaft machines",
+    "color": "#52e73d",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_10",
+    "name": "Blasting equipment",
+    "color": "#e517d4",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_10_23",
+    "name": "Detonators",
+    "color": "#8b2739",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_10_28",
+    "name": "Explosives",
+    "color": "#33c038",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_20",
+    "name": "Cutting machines",
+    "color": "#ce5f15",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_20_60",
+    "name": "Partial cutting machines",
+    "color": "#39b3b8",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_20_88",
+    "name": "Thrust boring equipment",
+    "color": "#c4e02c",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_30",
+    "name": "Drilling vehicles",
+    "color": "#cdc01d",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_40",
+    "name": "Explosives vehicles",
+    "color": "#4acd9f",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_70",
+    "name": "Rough press equipment",
+    "color": "#9f4ddb",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_80",
+    "name": "Shields",
+    "color": "#35b59b",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_80_20",
+    "name": "Cutter shields",
+    "color": "#90792c",
+    "elements": []
+  },
+  {
+    "code": "TE_50_10_80_91",
+    "name": "Tunnel shields",
+    "color": "#d94128",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20",
+    "name": "Drilling, piling and canal trimming equipment",
+    "color": "#e2584f",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10",
+    "name": "Drilling machines and plant",
+    "color": "#1cb496",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_15",
+    "name": "Core cutting machines",
+    "color": "#e0e831",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_36",
+    "name": "Hammer-action drills",
+    "color": "#d028de",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_63",
+    "name": "Pile drilling machines",
+    "color": "#e126af",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_65",
+    "name": "Post and mast hole drilling machines",
+    "color": "#2434d2",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_66",
+    "name": "Pressure drilling machines",
+    "color": "#8de029",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_80",
+    "name": "Soil exploration drilling machines",
+    "color": "#de2836",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_86",
+    "name": "Suction drilling systems",
+    "color": "#e82061",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_10_97",
+    "name": "Well drilling systems",
+    "color": "#91ae1f",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20",
+    "name": "Pile drivers and pulling tools",
+    "color": "#5c54dc",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_21",
+    "name": "Diesel hammers",
+    "color": "#78339d",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_22",
+    "name": "Double-acting piling hammers",
+    "color": "#ef38e2",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_23",
+    "name": "Drop hammers",
+    "color": "#2b76cc",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_28",
+    "name": "Extractors",
+    "color": "#d04814",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_42",
+    "name": "Impulse hammers",
+    "color": "#952e5f",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_43",
+    "name": "Internal drop hammers",
+    "color": "#3d70ce",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_94",
+    "name": "Vibrating extractors",
+    "color": "#d54932",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_20_95",
+    "name": "Vibrating hammers",
+    "color": "#38e5ee",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_30",
+    "name": "Auger piling plant",
+    "color": "#0fab8c",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_30_15",
+    "name": "Continuous flight augers",
+    "color": "#ec19a2",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_30_23",
+    "name": "Displacement augers",
+    "color": "#b21534",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_40",
+    "name": "Piling accessories",
+    "color": "#45e8aa",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_40_23",
+    "name": "Dollies",
+    "color": "#947630",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_40_36",
+    "name": "Hanging leaders",
+    "color": "#7c42c9",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_40_64",
+    "name": "Pile helmets",
+    "color": "#2da075",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60",
+    "name": "Canal sheeting equipment",
+    "color": "#c24779",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60_02",
+    "name": "Adjustable steel trench struts",
+    "color": "#43afd7",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60_11",
+    "name": "Canal sheeting",
+    "color": "#239c8a",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60_12",
+    "name": "Canal shoring",
+    "color": "#1a68b1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60_80",
+    "name": "Sliding-blade sheeting",
+    "color": "#c425b4",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60_85",
+    "name": "Steel trench sheets",
+    "color": "#e28b28",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60_90",
+    "name": "Trench ring lifters",
+    "color": "#ea30a3",
+    "elements": []
+  },
+  {
+    "code": "TE_50_20_60_91",
+    "name": "Trench struts and sheets",
+    "color": "#70cb4e",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30",
+    "name": "Compaction equipment",
+    "color": "#1ca54e",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10",
+    "name": "Rollers",
+    "color": "#e03e2f",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_15",
+    "name": "Combination vibration rollers",
+    "color": "#4d35e5",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_23",
+    "name": "Double vibrating rollers",
+    "color": "#ec7916",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_60",
+    "name": "Pavement rollers",
+    "color": "#ea41e6",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_65",
+    "name": "Pneumatic tyre rollers",
+    "color": "#2caaa1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_72",
+    "name": "Roller trains",
+    "color": "#534fc8",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_77",
+    "name": "Sheepsfoot rollers",
+    "color": "#d96655",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_79",
+    "name": "Single rollers",
+    "color": "#bd1bc8",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_85",
+    "name": "Static three-wheeled and tandem rollers",
+    "color": "#65d854",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_87",
+    "name": "Tandem vibrating rollers",
+    "color": "#941dd5",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_89",
+    "name": "Trailer vibration rollers",
+    "color": "#371f9a",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_10_91",
+    "name": "Twin rollers with seat and steering wheel",
+    "color": "#30e2cd",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_40",
+    "name": "Rammers",
+    "color": "#37db5a",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_40_44",
+    "name": "Jumping rammers",
+    "color": "#24b930",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_40_94",
+    "name": "Vibration rammers",
+    "color": "#338f2e",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_60",
+    "name": "Soil compactors",
+    "color": "#71e046",
+    "elements": []
+  },
+  {
+    "code": "TE_50_30_60_77",
+    "name": "Sheepsfoot compactors",
+    "color": "#7b57cb",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40",
+    "name": "Road construction equipment",
+    "color": "#1175b1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_10",
+    "name": "Soil stabilization machines",
+    "color": "#45bdcb",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_20",
+    "name": "Concrete road finishers and spreaders",
+    "color": "#911fb4",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_30",
+    "name": "Asphalt, mastic and tar preparation equipment",
+    "color": "#89ce44",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_30_04",
+    "name": "Asphalt road finishers",
+    "color": "#ccd63a",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_30_37",
+    "name": "Heatable bitumen storage tanks",
+    "color": "#1e2bed",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_30_50",
+    "name": "Mastic finishers",
+    "color": "#9adc52",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_30_87",
+    "name": "Tar and mastic heaters",
+    "color": "#6d4ed4",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_30_88",
+    "name": "Tar sprayers",
+    "color": "#1add6d",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_40",
+    "name": "Spreaders",
+    "color": "#52bfca",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_40_04",
+    "name": "Asphalt spreaders",
+    "color": "#8e2590",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_40_15",
+    "name": "Coated asphalt spreaders",
+    "color": "#119fbe",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_40_80",
+    "name": "Spreaders for soil stabilization",
+    "color": "#49d9b1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_40_85",
+    "name": "Stone spreaders",
+    "color": "#8514a6",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_50",
+    "name": "Joint cutters",
+    "color": "#c0cc59",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_50_44",
+    "name": "Joint formers",
+    "color": "#2f72cb",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_50_45",
+    "name": "Joint matchers",
+    "color": "#1fa391",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_60",
+    "name": "Road milling cutters",
+    "color": "#6e5ad6",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_70",
+    "name": "Road drying equipment",
+    "color": "#43e3a1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_70_33",
+    "name": "Gas infrared road-drying equipment",
+    "color": "#1966ad",
+    "elements": []
+  },
+  {
+    "code": "TE_50_40_80",
+    "name": "Paving stone laying machines",
+    "color": "#1670b6",
+    "elements": []
+  },
+  {
+    "code": "TE_50_50",
+    "name": "Canal bank grading, compacting, concreting and asphalting machinery, canal bed cleaning machines",
+    "color": "#3e9ee6",
+    "elements": []
+  },
+  {
+    "code": "TE_50_60",
+    "name": "Track-laying machines",
+    "color": "#16b3e1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70",
+    "name": "Machines for road repair and maintenance",
+    "color": "#20b677",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_10",
+    "name": "Asphalt pavement equipment",
+    "color": "#7215b1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_10_04",
+    "name": "Asphalt pavement recycling machines",
+    "color": "#a48a17",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_10_05",
+    "name": "Asphalt pavement reshapers",
+    "color": "#df3b75",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_10_15",
+    "name": "Cold planers",
+    "color": "#3daae1",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_10_72",
+    "name": "Road surface rippers",
+    "color": "#d47753",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_20",
+    "name": "Joint cleaning and filling machines",
+    "color": "#629d32",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_30",
+    "name": "Repair kits",
+    "color": "#38e7d2",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_30_03",
+    "name": "Asphalt repair kits",
+    "color": "#aa9b1f",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_30_65",
+    "name": "Pothole repair kits",
+    "color": "#319294",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_40",
+    "name": "Stone and sand spreaders",
+    "color": "#94d23a",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_50",
+    "name": "Road marking machines",
+    "color": "#c5d81c",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_60",
+    "name": "Sweeping machines",
+    "color": "#1a81d4",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_60_72",
+    "name": "Road sweepers with gully emptiers",
+    "color": "#8a2e9f",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_60_77",
+    "name": "Self-propelled road cleaners",
+    "color": "#c03037",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_60_79",
+    "name": "Self-propelled road sweepers",
+    "color": "#4d19c2",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_70",
+    "name": "Slope mowing machines",
+    "color": "#8fc641",
+    "elements": []
+  },
+  {
+    "code": "TE_50_70_80",
+    "name": "Scarifiers",
+    "color": "#d43f4e",
+    "elements": []
+  },
+  {
+    "code": "TE_60",
+    "name": "Concrete and stone production",
+    "color": "#d4515c",
+    "elements": []
+  },
+  {
+    "code": "TE_60_10",
+    "name": "Complete plant",
+    "color": "#b12013",
+    "elements": []
+  },
+  {
+    "code": "TE_60_10_10",
+    "name": "Complete plant for the cement, lime, gypsum, trass and chalk industry",
+    "color": "#b53abf",
+    "elements": []
+  },
+  {
+    "code": "TE_60_10_50",
+    "name": "Complete plant for the sand, clay, gravel and broken stone industry",
+    "color": "#27a475",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20",
+    "name": "Breakers, crushers and mills",
+    "color": "#5c8ed2",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_15",
+    "name": "Breakers and crushers",
+    "color": "#229a68",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_15_08",
+    "name": "Brick crushers",
+    "color": "#52e931",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_15_35",
+    "name": "Gyratory crushers",
+    "color": "#b67e34",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_15_36",
+    "name": "Hammer crushers",
+    "color": "#cf4760",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_15_42",
+    "name": "Impact-type crushers",
+    "color": "#b74a16",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_15_72",
+    "name": "Roller crushers",
+    "color": "#58d77e",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_15_84",
+    "name": "Stone breakers",
+    "color": "#3ab565",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_80",
+    "name": "Grinding mills",
+    "color": "#2ba25b",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_80_36",
+    "name": "Hammer mills",
+    "color": "#3d922b",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_80_42",
+    "name": "Impact mills",
+    "color": "#6cbe20",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_80_72",
+    "name": "Roller mills",
+    "color": "#b13264",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_80_91",
+    "name": "Tube mills",
+    "color": "#e4b01e",
+    "elements": []
+  },
+  {
+    "code": "TE_60_20_80_94",
+    "name": "Vibrating grinding mills",
+    "color": "#3658a7",
+    "elements": []
+  },
+  {
+    "code": "TE_60_30",
+    "name": "Screening and sorting plant",
+    "color": "#c824a0",
+    "elements": []
+  },
+  {
+    "code": "TE_60_30_80",
+    "name": "Vibrating screens",
+    "color": "#ce288d",
+    "elements": []
+  },
+  {
+    "code": "TE_60_30_80_14",
+    "name": "Circular vibratory screens",
+    "color": "#d03b8a",
+    "elements": []
+  },
+  {
+    "code": "TE_60_30_80_26",
+    "name": "Eccentric vibratory screens",
+    "color": "#43eea1",
+    "elements": []
+  },
+  {
+    "code": "TE_60_30_80_46",
+    "name": "Linear vibratory screens",
+    "color": "#862ce9",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40",
+    "name": "Cleaning and storage plant",
+    "color": "#c2981e",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_05",
+    "name": "Aggregate washing machines",
+    "color": "#991f62",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_10",
+    "name": "Drying installations for stone and aggregates",
+    "color": "#bf1019",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_20",
+    "name": "Dust extraction plant",
+    "color": "#954524",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_30",
+    "name": "Recycling plant for construction debris",
+    "color": "#973220",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_40",
+    "name": "Silos",
+    "color": "#ae5b14",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_40_78",
+    "name": "Silos for aggregates",
+    "color": "#5e6bcb",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_40_79",
+    "name": "Silos for cement",
+    "color": "#32db74",
+    "elements": []
+  },
+  {
+    "code": "TE_60_40_50",
+    "name": "Stackers and reclaimers",
+    "color": "#5293d3",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60",
+    "name": "Concrete plant and equipment",
+    "color": "#2dea5b",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10",
+    "name": "Concrete and mortar mixers",
+    "color": "#64e126",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_13",
+    "name": "Closed drum mixers",
+    "color": "#e13bbf",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_15",
+    "name": "Concrete processing systems",
+    "color": "#13b1d3",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_16",
+    "name": "Concrete processing systems with horizontal aggregate feed",
+    "color": "#14c354",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_17",
+    "name": "Concrete processing systems with vertical aggregate feed",
+    "color": "#e927b3",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_36",
+    "name": "Hand scrapers",
+    "color": "#df5f49",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_51",
+    "name": "Metering and weighing equipment",
+    "color": "#7325e7",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_58",
+    "name": "Open drum mixers with hopper",
+    "color": "#254ebb",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_59",
+    "name": "Open drum mixers without hopper",
+    "color": "#cbd73a",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_71",
+    "name": "Reversing drum mixers with hopper, weigher and feed shovel",
+    "color": "#c531ba",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_73",
+    "name": "Rotary mixers",
+    "color": "#d3c333",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_10_88",
+    "name": "Tilting drum mixers",
+    "color": "#4386cf",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20",
+    "name": "Concrete and mortar transportation equipment",
+    "color": "#26e094",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_15",
+    "name": "Concrete agitators",
+    "color": "#60a416",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_16",
+    "name": "Concrete and mortar buckets",
+    "color": "#b03feb",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_17",
+    "name": "Concrete pumps and equipment",
+    "color": "#c8198a",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_18",
+    "name": "Concrete truck mixers",
+    "color": "#a31f28",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_47",
+    "name": "Lorry-mounted concrete pumps with boom",
+    "color": "#6fb429",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_53",
+    "name": "Mobile mixers",
+    "color": "#b91e53",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_54",
+    "name": "Mortar pumps",
+    "color": "#a5cc62",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_20_76",
+    "name": "Screed pumps",
+    "color": "#7a25e0",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_30",
+    "name": "Attachments for concrete and mortar plant",
+    "color": "#dbea2f",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_30_02",
+    "name": "Aggregate feed aprons",
+    "color": "#3faa2c",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_30_65",
+    "name": "Power-driven loading shovels",
+    "color": "#2290ab",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_40",
+    "name": "Concrete piping",
+    "color": "#34a54a",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_40_30",
+    "name": "Flexible distributor hose",
+    "color": "#23939a",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_40_53",
+    "name": "Mortar/ screed pump hoses",
+    "color": "#70e222",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_40_64",
+    "name": "Pipe cleaning equipment",
+    "color": "#9f4426",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_40_78",
+    "name": "Shut-off pipe sections",
+    "color": "#b6512d",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50",
+    "name": "Batching plant",
+    "color": "#24df14",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50_01",
+    "name": "Aerated silos",
+    "color": "#5aaad8",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50_05",
+    "name": "Autofeed equipment",
+    "color": "#c1752d",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50_06",
+    "name": "Batch loaders",
+    "color": "#49c364",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50_27",
+    "name": "Electronic weigh gear",
+    "color": "#3fbd8d",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50_39",
+    "name": "Hydraulic cement weigh gear",
+    "color": "#35ac73",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50_48",
+    "name": "Loading hoppers with weigh gear and loading shovel",
+    "color": "#8c36e6",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_50_76",
+    "name": "Screw discharge gear",
+    "color": "#ce40e4",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_60",
+    "name": "Concrete and mortar application equipment",
+    "color": "#35bdd6",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_60_16",
+    "name": "Concrete guns",
+    "color": "#2091ea",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_60_17",
+    "name": "Concrete injectors",
+    "color": "#9dc544",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_60_19",
+    "name": "Concrete spreaders",
+    "color": "#16b85e",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_60_35",
+    "name": "Gunite equipment",
+    "color": "#b47233",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_60_71",
+    "name": "Rendering machines",
+    "color": "#4c8adc",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70",
+    "name": "Concrete compaction and finishing equipment",
+    "color": "#c9d54b",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_15",
+    "name": "Concrete curing duvets",
+    "color": "#ec6622",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_28",
+    "name": "External vibrators",
+    "color": "#e018c1",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_41",
+    "name": "Immersion vibrators",
+    "color": "#551aa8",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_64",
+    "name": "Power floats",
+    "color": "#da8357",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_65",
+    "name": "Power trowels",
+    "color": "#cc5e14",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_76",
+    "name": "Screed boards",
+    "color": "#972d34",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_85",
+    "name": "Surface vibrators",
+    "color": "#6959d7",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_70_87",
+    "name": "Tamper vibrators",
+    "color": "#669c2e",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_80",
+    "name": "Grouting equipment",
+    "color": "#12d894",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_80_02",
+    "name": "Agitating tanks for use with grout pumps",
+    "color": "#32dcd8",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_80_33",
+    "name": "Grout mixers",
+    "color": "#2198bf",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_80_34",
+    "name": "Grouting machines with pump and hopper",
+    "color": "#b0b523",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_80_35",
+    "name": "Grout pumps",
+    "color": "#47ca42",
+    "elements": []
+  },
+  {
+    "code": "TE_60_60_80_73",
+    "name": "Roller-type grout mixers",
+    "color": "#8828ca",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80",
+    "name": "Stone quarrying and tooling equipment",
+    "color": "#2d946d",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_10",
+    "name": "Stone drilling machines",
+    "color": "#3758ad",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_20",
+    "name": "Stone cleaving machines and equipment",
+    "color": "#cec45e",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_30",
+    "name": "Stone sawing equipment",
+    "color": "#840ea5",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_30_20",
+    "name": "Cutting out saws",
+    "color": "#13a232",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_30_71",
+    "name": "Reciprocating sawing machines",
+    "color": "#5e43eb",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_40",
+    "name": "Abrasive cutting off machines",
+    "color": "#6e24b1",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_50",
+    "name": "Slab cutting machines and equipment",
+    "color": "#66942e",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_60",
+    "name": "Milling machines",
+    "color": "#3758ba",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_70",
+    "name": "Sanding and polishing machines and lines",
+    "color": "#8f5d2c",
+    "elements": []
+  },
+  {
+    "code": "TE_60_80_80",
+    "name": "Grouting machines for cast stone slabs",
+    "color": "#4adb40",
+    "elements": []
+  },
+  {
+    "code": "TE_70",
+    "name": "Equipment and tools",
+    "color": "#60cb30",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10",
+    "name": "Site accommodation and temporary services",
+    "color": "#7714a4",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10",
+    "name": "Site accommodation and fittings",
+    "color": "#b3dc3f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_16",
+    "name": "Containers",
+    "color": "#c94d35",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_51",
+    "name": "Mess room fittings",
+    "color": "#e13332",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_53",
+    "name": "Motor caravans",
+    "color": "#2c688b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_65",
+    "name": "Portable toilet units",
+    "color": "#2d6ae8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_78",
+    "name": "Site huts",
+    "color": "#268c98",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_80",
+    "name": "Site office fittings",
+    "color": "#e22479",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_84",
+    "name": "Static caravans",
+    "color": "#7fdb37",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_85",
+    "name": "Site store fittings",
+    "color": "#e36227",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_10_90",
+    "name": "Toilet vehicles and cabins",
+    "color": "#10c172",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_20",
+    "name": "Installations and equipment for winter construction",
+    "color": "#de29a1",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_20_16",
+    "name": "Construction drying equipment",
+    "color": "#b11daf",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_20_80",
+    "name": "Space heaters",
+    "color": "#cb2081",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_20_96",
+    "name": "Watchman's heaters",
+    "color": "#d76b2b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_20_97",
+    "name": "Water heaters",
+    "color": "#ebd746",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_30",
+    "name": "Site lighting equipment",
+    "color": "#4093ef",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_30_64",
+    "name": "Portable floodlights",
+    "color": "#52d82d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_30_85",
+    "name": "Storm lamps",
+    "color": "#17b540",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_30_96",
+    "name": "Warning lamps",
+    "color": "#6cdd34",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_30_97",
+    "name": "Watchman's lamps",
+    "color": "#d2d621",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_40",
+    "name": "Site electrical equipment",
+    "color": "#22bf93",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_40_12",
+    "name": "Cable laying machines and equipment",
+    "color": "#bd1beb",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_40_14",
+    "name": "Cable stringing rollers",
+    "color": "#2d4ee1",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_40_79",
+    "name": "Site electrical distributors",
+    "color": "#54d7d4",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_50",
+    "name": "Power generating units",
+    "color": "#51d1ca",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_50_50",
+    "name": "Mobile power generating units",
+    "color": "#948d20",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_50_85",
+    "name": "Stationary power generating units",
+    "color": "#32c31e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_60",
+    "name": "Frequency and voltage transformers",
+    "color": "#6b932d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_70",
+    "name": "Drainage equipment",
+    "color": "#8642cf",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_70_24",
+    "name": "Drainage rods",
+    "color": "#1ee2a4",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_70_28",
+    "name": "Expanding drain stoppers",
+    "color": "#11ac81",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_80",
+    "name": "Rubbish collection and disposal equipment",
+    "color": "#96e21c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_80_74",
+    "name": "Rubbish chutes",
+    "color": "#a01f48",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_80_79",
+    "name": "Skips",
+    "color": "#e21dc6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_90",
+    "name": "Site ventilation and air conditioning equipment",
+    "color": "#539c17",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_90_22",
+    "name": "Portable dehumidifiers",
+    "color": "#4fe140",
+    "elements": []
+  },
+  {
+    "code": "TE_70_10_90_32",
+    "name": "Portable fans",
+    "color": "#9f188e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20",
+    "name": "Site equipment",
+    "color": "#b2a518",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10",
+    "name": "Welding equipment",
+    "color": "#db9c3c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_22",
+    "name": "Diesel welding sets",
+    "color": "#35c9ca",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_32",
+    "name": "Fume extract units",
+    "color": "#1a70be",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_37",
+    "name": "Head screens",
+    "color": "#1aa164",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_59",
+    "name": "Oxy-acetylene cutting and welding sets",
+    "color": "#95ad2d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_70",
+    "name": "Rail welding cooling pump units",
+    "color": "#65239e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_88",
+    "name": "Thermic boring equipment",
+    "color": "#2f279c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_92",
+    "name": "Underwater welding equipment",
+    "color": "#97ef39",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_96",
+    "name": "Welding electrodes",
+    "color": "#4cd773",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_97",
+    "name": "Weld shears",
+    "color": "#ce9c50",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_10_98",
+    "name": "Welding helmets",
+    "color": "#caae11",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20",
+    "name": "Protective equipment",
+    "color": "#c16137",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_01",
+    "name": "Acoustic attenuators",
+    "color": "#e24039",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_03",
+    "name": "Acoustic enclosures",
+    "color": "#8cd63a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_05",
+    "name": "Acoustic quilts",
+    "color": "#bb832e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_07",
+    "name": "Acoustic shrouds",
+    "color": "#d0d636",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_10",
+    "name": "Breathing apparatus",
+    "color": "#25c335",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_34",
+    "name": "Goggles",
+    "color": "#43d57b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_37",
+    "name": "Hotsticks",
+    "color": "#8618c6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_62",
+    "name": "Portable safety barriers",
+    "color": "#4834e1",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_20_65",
+    "name": "Protective nets",
+    "color": "#3192c5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25",
+    "name": "Maintenance equipment",
+    "color": "#bfbc3a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_34",
+    "name": "Grease guns",
+    "color": "#269c7e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_37",
+    "name": "Hedge trimmers",
+    "color": "#4f40c6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_46",
+    "name": "Lawnmowers",
+    "color": "#48d4d9",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_55",
+    "name": "Mulching machines",
+    "color": "#403ec6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_65",
+    "name": "Pruning shears",
+    "color": "#ce8f22",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_85",
+    "name": "Strimmers",
+    "color": "#96268a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_90",
+    "name": "Tool sharpeners",
+    "color": "#83a41e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_94",
+    "name": "Vacuum cleaners",
+    "color": "#bc7839",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_25_96",
+    "name": "Wood chippers",
+    "color": "#2ee068",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30",
+    "name": "Roadworks equipment",
+    "color": "#c72236",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_06",
+    "name": "Barrier trestles",
+    "color": "#8ece38",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_18",
+    "name": "Crossing plates",
+    "color": "#c85485",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_21",
+    "name": "Danger lamps",
+    "color": "#267392",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_30",
+    "name": "Flashing bollards",
+    "color": "#9bd32b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_31",
+    "name": "Flashing traffic warning lamps",
+    "color": "#52cd66",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_41",
+    "name": "Illuminated traffic information signs",
+    "color": "#bf7e1a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_80",
+    "name": "Speed deterrents",
+    "color": "#24cce4",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_87",
+    "name": "Traffic control lamps",
+    "color": "#bc247f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_88",
+    "name": "Traffic control signs",
+    "color": "#39efdf",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_89",
+    "name": "Traffic information signs",
+    "color": "#2fdf80",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_90",
+    "name": "Traffic lights",
+    "color": "#85da3d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_30_91",
+    "name": "Traffic warning signs",
+    "color": "#4ab921",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_35",
+    "name": "Rail track equipment",
+    "color": "#5fd123",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_35_70",
+    "name": "Rail tensor kits",
+    "color": "#d830b9",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_35_79",
+    "name": "Spike drivers",
+    "color": "#ba24b0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_35_80",
+    "name": "Spike pullers",
+    "color": "#249074",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_35_90",
+    "name": "Temporary track support",
+    "color": "#1f9527",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_40",
+    "name": "Damp-proof course equipment",
+    "color": "#c958a7",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_40_11",
+    "name": "Caulking gun",
+    "color": "#ebec39",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_40_27",
+    "name": "Electro-osmosis equipment",
+    "color": "#8627a2",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_40_34",
+    "name": "Gravity feed equipment",
+    "color": "#2e82b9",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_40_37",
+    "name": "High-pressure injection equipment",
+    "color": "#952076",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_40_48",
+    "name": "Low-pressure injection equipment",
+    "color": "#b715a8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_50",
+    "name": "Cleaning and surface preparation equipment",
+    "color": "#381cc0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_50_08",
+    "name": "Blasting machines and equipment",
+    "color": "#2de720",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_50_37",
+    "name": "High-pressure and steam jet cleaners",
+    "color": "#9b31d5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_50_48",
+    "name": "Low-pressure cleaning machines",
+    "color": "#cae14d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_50_56",
+    "name": "Needle scalers",
+    "color": "#1728e0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_50_92",
+    "name": "Underwater cleaning equipment",
+    "color": "#9e42d2",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_60",
+    "name": "Compressors",
+    "color": "#9ab01b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_60_47",
+    "name": "Lorry-mounted compressors",
+    "color": "#105cc0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_60_90",
+    "name": "Tractor-mounted compressors",
+    "color": "#ceba3e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_70",
+    "name": "Compressed air machines and equipment",
+    "color": "#d8ce48",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_70_02",
+    "name": "Air hoses",
+    "color": "#d15ebb",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_70_15",
+    "name": "Compressed air receivers",
+    "color": "#2187e8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_70_55",
+    "name": "Mufflers",
+    "color": "#37a83f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_70_89",
+    "name": "Tool silencers",
+    "color": "#84a811",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_80",
+    "name": "Steel reinforcement cutting and bending plant and equipment",
+    "color": "#8313c2",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_80_06",
+    "name": "Bar bending machines",
+    "color": "#c65733",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_80_07",
+    "name": "Bar cropper machines",
+    "color": "#229ab9",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_80_08",
+    "name": "Bar shearing machines",
+    "color": "#10ad1b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_85",
+    "name": "Pipe installation and maintenance equipment",
+    "color": "#7fb115",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_85_40",
+    "name": "Hydraulic pipe pushers",
+    "color": "#12af34",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_85_62",
+    "name": "Pipe benders",
+    "color": "#1a7ae3",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_85_63",
+    "name": "Pipe cutters",
+    "color": "#4da3e3",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_85_66",
+    "name": "Pipe threading equipment",
+    "color": "#8b2cd9",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_90",
+    "name": "Ancillary equipment",
+    "color": "#e92219",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_90_10",
+    "name": "Buckets",
+    "color": "#1627b6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_90_22",
+    "name": "Dehumidifiers",
+    "color": "#e4bf4c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_90_48",
+    "name": "Loading rails",
+    "color": "#1f2f96",
+    "elements": []
+  },
+  {
+    "code": "TE_70_20_90_87",
+    "name": "Tarpaulins",
+    "color": "#d6bd3d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40",
+    "name": "Surveying and measuring equipment",
+    "color": "#42ed43",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10",
+    "name": "Levels",
+    "color": "#3cd21f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_05",
+    "name": "Auto levels",
+    "color": "#80e640",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_25",
+    "name": "Dumpy levels",
+    "color": "#24e3c2",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_27",
+    "name": "Engineers' precise auto levels",
+    "color": "#5318a8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_47",
+    "name": "Levelling staffs",
+    "color": "#1d29a0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_65",
+    "name": "Prism sets",
+    "color": "#b14821",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_80",
+    "name": "Spirit levels",
+    "color": "#8543ee",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_88",
+    "name": "Tilting levels",
+    "color": "#2ec77f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_89",
+    "name": "Theodolites",
+    "color": "#37a940",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_10_96",
+    "name": "Water levels",
+    "color": "#9ae04d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50",
+    "name": "Measuring equipment",
+    "color": "#164ce6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_06",
+    "name": "Binoculars",
+    "color": "#a12474",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_08",
+    "name": "Boning rods",
+    "color": "#1ba143",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_22",
+    "name": "Distance meters",
+    "color": "#af1fe0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_31",
+    "name": "Folding rules",
+    "color": "#9639dd",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_37",
+    "name": "Height sticks",
+    "color": "#0fa778",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_46",
+    "name": "Laser aligners",
+    "color": "#2a5089",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_51",
+    "name": "Measuring rods",
+    "color": "#82c74d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_52",
+    "name": "Measuring tapes",
+    "color": "#80b412",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_53",
+    "name": "Measuring wheels",
+    "color": "#6f19ab",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_54",
+    "name": "Micrometers",
+    "color": "#6adc27",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_64",
+    "name": "Plumb lines",
+    "color": "#cb9715",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_66",
+    "name": "Profile boards",
+    "color": "#11c978",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_79",
+    "name": "Sight rails",
+    "color": "#3b57ea",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_82",
+    "name": "Sound level meters",
+    "color": "#158eb2",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_87",
+    "name": "Tachometers",
+    "color": "#ca24c5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_50_94",
+    "name": "Verniers",
+    "color": "#606dcf",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70",
+    "name": "Surveying equipment",
+    "color": "#de4c95",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_13",
+    "name": "Centring rods",
+    "color": "#2f49eb",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_22",
+    "name": "Direction indicating devices",
+    "color": "#b07c17",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_27",
+    "name": "Electromagnetic distance measuring (EDM) instruments",
+    "color": "#43ec64",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_51",
+    "name": "Measuring telescopes",
+    "color": "#b45724",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_58",
+    "name": "Optical plummets",
+    "color": "#4351e5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_70",
+    "name": "Ranging poles",
+    "color": "#39dbd8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_83",
+    "name": "Staffs",
+    "color": "#3dc082",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_85",
+    "name": "Surface indicating devices",
+    "color": "#8f2297",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_89",
+    "name": "Tribrachs",
+    "color": "#7f51cc",
+    "elements": []
+  },
+  {
+    "code": "TE_70_40_70_90",
+    "name": "Tripods",
+    "color": "#28b32a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50",
+    "name": "Hand tools",
+    "color": "#51df40",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10",
+    "name": "Handsaws",
+    "color": "#3f2499",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_06",
+    "name": "Back saws",
+    "color": "#1c31a6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_08",
+    "name": "Bow saws",
+    "color": "#2c9028",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_14",
+    "name": "Compass saws",
+    "color": "#3fa920",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_16",
+    "name": "Coping saws",
+    "color": "#70df49",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_24",
+    "name": "Drywall saws",
+    "color": "#96722c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_29",
+    "name": "Flooring saws",
+    "color": "#c07113",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_31",
+    "name": "Fretsaws",
+    "color": "#58ca5d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_36",
+    "name": "Hacksaws",
+    "color": "#3d6ad7",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_10_60",
+    "name": "Panel saws",
+    "color": "#42b3d5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15",
+    "name": "Power saws",
+    "color": "#34c0ab",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15_03",
+    "name": "Alligator saws",
+    "color": "#dd5a4b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15_06",
+    "name": "Bandsaws",
+    "color": "#9859d3",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15_09",
+    "name": "Brick saws",
+    "color": "#63bb3f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15_12",
+    "name": "Chainsaws",
+    "color": "#85e43d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15_13",
+    "name": "Circular saws",
+    "color": "#2fb352",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15_44",
+    "name": "Jig saws",
+    "color": "#193bd0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_15_52",
+    "name": "Mitre saws",
+    "color": "#a61f71",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_20",
+    "name": "Pipework equipment",
+    "color": "#992c33",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_20_31",
+    "name": "Flaring tools",
+    "color": "#d3304b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_20_44",
+    "name": "Joint assembly tools",
+    "color": "#411dd5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_20_64",
+    "name": "Pipe defrosting equipment",
+    "color": "#1cc669",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_20_67",
+    "name": "Pipe wrenches",
+    "color": "#63cba3",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_20_70",
+    "name": "Plumber's furnaces",
+    "color": "#e52f61",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30",
+    "name": "Hammers",
+    "color": "#2d41cf",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_07",
+    "name": "Bricklayer's hammers",
+    "color": "#ca3bed",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_09",
+    "name": "Bush hammers",
+    "color": "#9c412e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_11",
+    "name": "Carpenter's hammers",
+    "color": "#3d39af",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_13",
+    "name": "Chipping hammers",
+    "color": "#19b593",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_15",
+    "name": "Club hammers",
+    "color": "#cdec2b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_22",
+    "name": "Demolition hammers",
+    "color": "#31c782",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_71",
+    "name": "Riveting hammers",
+    "color": "#3ae4bb",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_73",
+    "name": "Rotary hammers",
+    "color": "#1f60c7",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_30_80",
+    "name": "Sledgehammers",
+    "color": "#a85017",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40",
+    "name": "Handheld drills and equipment",
+    "color": "#5f2da2",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_05",
+    "name": "Augers",
+    "color": "#179d42",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_21",
+    "name": "Diamond drilling and chasing equipment",
+    "color": "#a51d54",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_22",
+    "name": "Drill bits",
+    "color": "#19cc1b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_23",
+    "name": "Drill rods",
+    "color": "#38d65a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_24",
+    "name": "Drill stands",
+    "color": "#c09c2a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_64",
+    "name": "Pipe drilling tackle",
+    "color": "#99c320",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_70",
+    "name": "Reversible drills",
+    "color": "#78169f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_72",
+    "name": "Rock drills",
+    "color": "#b9e328",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_73",
+    "name": "Rotary drills",
+    "color": "#d2424b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_40_96",
+    "name": "Wheel braces",
+    "color": "#ad2258",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45",
+    "name": "Handheld equipment",
+    "color": "#ca39df",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_02",
+    "name": "Adhesive guns",
+    "color": "#107eba",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_08",
+    "name": "Bolt tensioning tools",
+    "color": "#48deb6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_11",
+    "name": "Cable cutters",
+    "color": "#db219c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_12",
+    "name": "Cable locators",
+    "color": "#3249bf",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_17",
+    "name": "Crimping tools",
+    "color": "#b157cb",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_25",
+    "name": "Dynamometers",
+    "color": "#c515e2",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_27",
+    "name": "Engraver",
+    "color": "#61cc87",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_37",
+    "name": "Heat guns",
+    "color": "#9c1968",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_39",
+    "name": "Hydraulic wrenches",
+    "color": "#2b4ecd",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_42",
+    "name": "Impact wrenches",
+    "color": "#3c922f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_50",
+    "name": "Metal detectors",
+    "color": "#d26c21",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_56",
+    "name": "Nail guns",
+    "color": "#841ca1",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_57",
+    "name": "Nibblers",
+    "color": "#e43746",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_63",
+    "name": "Pipeline locators",
+    "color": "#20d36c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_72",
+    "name": "Rivet guns",
+    "color": "#2ca5a1",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_88",
+    "name": "Torque wrenches",
+    "color": "#87ad12",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_96",
+    "name": "Wire pullers",
+    "color": "#d017c6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_45_97",
+    "name": "Wire tensioners",
+    "color": "#17b3cf",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_50",
+    "name": "Painting and insulation application equipment",
+    "color": "#66d75a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_50_41",
+    "name": "Insulation injection equipment",
+    "color": "#25973d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_50_60",
+    "name": "Paintbrushes",
+    "color": "#b12b9a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_50_62",
+    "name": "Paint kettles",
+    "color": "#ba277e",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_50_64",
+    "name": "Paint metering systems",
+    "color": "#a89b1f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_50_66",
+    "name": "Paint rollers",
+    "color": "#b6c619",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_50_80",
+    "name": "Spraying equipment for paints and insulation",
+    "color": "#7445d8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_60",
+    "name": "Barrows",
+    "color": "#99e73f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_60_36",
+    "name": "Hand barrows",
+    "color": "#1567c9",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_60_65",
+    "name": "Powered barrows",
+    "color": "#a9cf1f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_65",
+    "name": "Excavation tools",
+    "color": "#428cee",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_65_15",
+    "name": "Clay spits",
+    "color": "#2d934d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_65_60",
+    "name": "Picks",
+    "color": "#1c9967",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_65_80",
+    "name": "Spades",
+    "color": "#387cad",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_70",
+    "name": "Levering bars",
+    "color": "#e58733",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_70_20",
+    "name": "Crowbars",
+    "color": "#6763ce",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_70_60",
+    "name": "Pinch bars",
+    "color": "#3e81e0",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80",
+    "name": "Screwdrivers, spanners and bolt cutters",
+    "color": "#12d277",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80_01",
+    "name": "Adjustable spanners",
+    "color": "#1749ab",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80_03",
+    "name": "Allen keys",
+    "color": "#d9a050",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80_08",
+    "name": "Bolt cutters",
+    "color": "#32e729",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80_17",
+    "name": "Cross head screwdrivers",
+    "color": "#a41346",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80_30",
+    "name": "Flathead screwdrivers",
+    "color": "#3edd1c",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80_70",
+    "name": "Ratchet screwdrivers",
+    "color": "#20ac64",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_80_80",
+    "name": "Spanners",
+    "color": "#1bc35d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_85",
+    "name": "Trowels",
+    "color": "#afb33b",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_85_03",
+    "name": "Angle trowels",
+    "color": "#3649c7",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_85_33",
+    "name": "Gauging trowels",
+    "color": "#d22f59",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_85_46",
+    "name": "Laying on trowels",
+    "color": "#6fca58",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_90",
+    "name": "Floats",
+    "color": "#35b775",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_90_18",
+    "name": "Cross-grained floats",
+    "color": "#ba4e18",
+    "elements": []
+  },
+  {
+    "code": "TE_70_50_90_22",
+    "name": "Devil floats",
+    "color": "#a6e539",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60",
+    "name": "Electrical tools",
+    "color": "#a839bd",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_10",
+    "name": "Sanders",
+    "color": "#3bb897",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_10_07",
+    "name": "Belt sanders",
+    "color": "#9e6426",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_10_58",
+    "name": "Orbital sanders",
+    "color": "#40a5e5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_20",
+    "name": "Grinders",
+    "color": "#de1fdb",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_20_03",
+    "name": "Angle grinders",
+    "color": "#5723aa",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_20_07",
+    "name": "Bench grinders",
+    "color": "#9820b6",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_20_84",
+    "name": "Straight grinders",
+    "color": "#81ca1a",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_30",
+    "name": "Polishers",
+    "color": "#90db52",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_30_30",
+    "name": "Floor polishers",
+    "color": "#ba7823",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_40",
+    "name": "Planers",
+    "color": "#93a118",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_50",
+    "name": "Routers",
+    "color": "#227094",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_60",
+    "name": "Scabblers",
+    "color": "#98a234",
+    "elements": []
+  },
+  {
+    "code": "TE_70_60_70",
+    "name": "Breakers",
+    "color": "#2edca8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80",
+    "name": "Testing equipment",
+    "color": "#9ea124",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_10",
+    "name": "Concrete testing equipment",
+    "color": "#20a572",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_20",
+    "name": "Drain testing equipment",
+    "color": "#9c3ab5",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_20_80",
+    "name": "Sewer test and inspection equipment",
+    "color": "#78329f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25",
+    "name": "Electrical testing equipment",
+    "color": "#c4d254",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_11",
+    "name": "Cable fault reflectometers",
+    "color": "#31dd9d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_12",
+    "name": "Cable fault locators",
+    "color": "#982654",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_15",
+    "name": "Clamp meters",
+    "color": "#a09818",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_30",
+    "name": "Frequency selective meters",
+    "color": "#18cb67",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_32",
+    "name": "Fuse finder kits",
+    "color": "#981d8f",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_42",
+    "name": "Illuminance meters",
+    "color": "#a3b214",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_44",
+    "name": "Impedance meters",
+    "color": "#3049e1",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_76",
+    "name": "Scopemeters",
+    "color": "#951de3",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_25_92",
+    "name": "Ultrasonic flaw detectors",
+    "color": "#4297e8",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_40",
+    "name": "Pipe testing equipment",
+    "color": "#4194d9",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_60",
+    "name": "Sampling equipment",
+    "color": "#d2d15d",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_80",
+    "name": "Weighing machines for construction materials",
+    "color": "#43e398",
+    "elements": []
+  },
+  {
+    "code": "TE_70_80_90",
+    "name": "Weighing machines for vehicles",
+    "color": "#52df3a",
+    "elements": []
+  }
+]

@@ -1,0 +1,2294 @@
+[
+  {
+    "code": "Co_20",
+    "name": "Administrative, commercial and protective service complexes",
+    "color": "#36e52e",
+    "elements": []
+  },
+  {
+    "code": "Co_20_10",
+    "name": "Legislative complexes",
+    "color": "#56cfd7",
+    "elements": []
+  },
+  {
+    "code": "Co_20_10_60",
+    "name": "Governmental complexes",
+    "color": "#7b219f",
+    "elements": []
+  },
+  {
+    "code": "Co_20_15",
+    "name": "Administrative complexes",
+    "color": "#6719d6",
+    "elements": []
+  },
+  {
+    "code": "Co_20_15_08",
+    "name": "Business parks",
+    "color": "#2367d1",
+    "elements": []
+  },
+  {
+    "code": "Co_20_15_58",
+    "name": "Office complexes",
+    "color": "#3e209d",
+    "elements": []
+  },
+  {
+    "code": "Co_20_20",
+    "name": "Secular representative complexes",
+    "color": "#4d8e2e",
+    "elements": []
+  },
+  {
+    "code": "Co_20_20_15",
+    "name": "Complexes for representatives of nation states abroad",
+    "color": "#92eb36",
+    "elements": []
+  },
+  {
+    "code": "Co_20_20_40",
+    "name": "Local government complexes",
+    "color": "#8abf40",
+    "elements": []
+  },
+  {
+    "code": "Co_20_20_50",
+    "name": "National government complexes",
+    "color": "#3a74e6",
+    "elements": []
+  },
+  {
+    "code": "Co_20_20_70",
+    "name": "Regional government complexes",
+    "color": "#1b8ed4",
+    "elements": []
+  },
+  {
+    "code": "Co_20_45",
+    "name": "Motor vehicle maintenance and fuelling complexes",
+    "color": "#2b87af",
+    "elements": []
+  },
+  {
+    "code": "Co_20_45_50",
+    "name": "Motor vehicle fuelling and charging stations",
+    "color": "#1b89c3",
+    "elements": []
+  },
+  {
+    "code": "Co_20_45_54",
+    "name": "Motor vehicle servicing complexes",
+    "color": "#7e37eb",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50",
+    "name": "Commercial complexes",
+    "color": "#df8833",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50_05",
+    "name": "Auction complexes",
+    "color": "#4ab534",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50_50",
+    "name": "Market complexes",
+    "color": "#b26e2e",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50_53",
+    "name": "Mixed use complexes",
+    "color": "#46c589",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50_60",
+    "name": "Parade of shops",
+    "color": "#8156d5",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50_71",
+    "name": "Retail parks",
+    "color": "#c049da",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50_78",
+    "name": "Shopping complexes",
+    "color": "#ac2d95",
+    "elements": []
+  },
+  {
+    "code": "Co_20_50_94",
+    "name": "Vehicle sales complexes",
+    "color": "#b9ba3b",
+    "elements": []
+  },
+  {
+    "code": "Co_20_55",
+    "name": "Postal complexes",
+    "color": "#41c047",
+    "elements": []
+  },
+  {
+    "code": "Co_20_55_10",
+    "name": "Postal communications complexes",
+    "color": "#199bc7",
+    "elements": []
+  },
+  {
+    "code": "Co_20_60",
+    "name": "Military complexes",
+    "color": "#d7954f",
+    "elements": []
+  },
+  {
+    "code": "Co_20_60_02",
+    "name": "Air force complexes",
+    "color": "#e7dc1d",
+    "elements": []
+  },
+  {
+    "code": "Co_20_60_10",
+    "name": "Army complexes",
+    "color": "#ba9e2d",
+    "elements": []
+  },
+  {
+    "code": "Co_20_60_56",
+    "name": "Navy complexes",
+    "color": "#5134a7",
+    "elements": []
+  },
+  {
+    "code": "Co_20_65",
+    "name": "Law enforcement complexes",
+    "color": "#2d5e89",
+    "elements": []
+  },
+  {
+    "code": "Co_20_65_56",
+    "name": "Law enforcement agency complexes",
+    "color": "#985fd0",
+    "elements": []
+  },
+  {
+    "code": "Co_20_70",
+    "name": "Judicial complexes",
+    "color": "#48acc6",
+    "elements": []
+  },
+  {
+    "code": "Co_20_70_18",
+    "name": "Court complexes",
+    "color": "#32a1bc",
+    "elements": []
+  },
+  {
+    "code": "Co_20_70_65",
+    "name": "Probation complexes",
+    "color": "#a52e51",
+    "elements": []
+  },
+  {
+    "code": "Co_20_75",
+    "name": "Detention complexes",
+    "color": "#3d2aa6",
+    "elements": []
+  },
+  {
+    "code": "Co_20_75_42",
+    "name": "Immigrant detention complexes",
+    "color": "#34b36c",
+    "elements": []
+  },
+  {
+    "code": "Co_20_75_64",
+    "name": "Prison complexes",
+    "color": "#ab1940",
+    "elements": []
+  },
+  {
+    "code": "Co_20_75_71",
+    "name": "Refugee detention complexes",
+    "color": "#49dc53",
+    "elements": []
+  },
+  {
+    "code": "Co_20_80",
+    "name": "Weapons training complexes",
+    "color": "#1162b0",
+    "elements": []
+  },
+  {
+    "code": "Co_20_80_04",
+    "name": "Artillery firing range complexes",
+    "color": "#df5550",
+    "elements": []
+  },
+  {
+    "code": "Co_20_80_80",
+    "name": "Small arms firing range complexes",
+    "color": "#19e217",
+    "elements": []
+  },
+  {
+    "code": "Co_20_90",
+    "name": "Incident support complexes",
+    "color": "#3188a9",
+    "elements": []
+  },
+  {
+    "code": "Co_20_90_02",
+    "name": "Air and sea rescue complexes",
+    "color": "#4475cd",
+    "elements": []
+  },
+  {
+    "code": "Co_20_90_16",
+    "name": "Coastguard stations",
+    "color": "#56b12b",
+    "elements": []
+  },
+  {
+    "code": "Co_20_90_27",
+    "name": "Fire brigade complexes",
+    "color": "#8e17a3",
+    "elements": []
+  },
+  {
+    "code": "Co_20_90_47",
+    "name": "Lifeboat stations",
+    "color": "#aad65c",
+    "elements": []
+  },
+  {
+    "code": "Co_20_90_53",
+    "name": "Mountain rescue complexes",
+    "color": "#2a68b9",
+    "elements": []
+  },
+  {
+    "code": "Co_25",
+    "name": "Cultural, educational, scientific and information complexes",
+    "color": "#2f9189",
+    "elements": []
+  },
+  {
+    "code": "Co_25_05",
+    "name": "Commemorative complexes",
+    "color": "#1735a9",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10",
+    "name": "Educational complexes",
+    "color": "#3e6dce",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10_32",
+    "name": "Further education colleges",
+    "color": "#1ed72e",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10_41",
+    "name": "Infant schools",
+    "color": "#e34cc6",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10_45",
+    "name": "Kindergartens, nurseries and preschools",
+    "color": "#7538d5",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10_66",
+    "name": "Primary schools",
+    "color": "#b65520",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10_77",
+    "name": "Secondary schools",
+    "color": "#3bcb35",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10_88",
+    "name": "Tertiary colleges",
+    "color": "#d1d313",
+    "elements": []
+  },
+  {
+    "code": "Co_25_10_92",
+    "name": "Universities",
+    "color": "#14b64d",
+    "elements": []
+  },
+  {
+    "code": "Co_25_30",
+    "name": "Scientific complexes",
+    "color": "#3be4ca",
+    "elements": []
+  },
+  {
+    "code": "Co_25_30_04",
+    "name": "Astronomical observatory complexes",
+    "color": "#65d459",
+    "elements": []
+  },
+  {
+    "code": "Co_25_30_08",
+    "name": "Botanical gardens",
+    "color": "#182eb4",
+    "elements": []
+  },
+  {
+    "code": "Co_25_30_45",
+    "name": "Laboratory complexes",
+    "color": "#ce4c5b",
+    "elements": []
+  },
+  {
+    "code": "Co_25_30_70",
+    "name": "Research complexes",
+    "color": "#3654a7",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50",
+    "name": "Exhibition complexes",
+    "color": "#167fa3",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_03",
+    "name": "Art installations",
+    "color": "#14e1b6",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_33",
+    "name": "Galleries",
+    "color": "#ac8c20",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_34",
+    "name": "Gardens and arboretums",
+    "color": "#7cbf10",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_50",
+    "name": "Memorial complexes",
+    "color": "#8eb717",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_52",
+    "name": "Monument complexes",
+    "color": "#c35125",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_54",
+    "name": "Multi-purpose exhibition complexes",
+    "color": "#84be3a",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_55",
+    "name": "Museums",
+    "color": "#30af3f",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_58",
+    "name": "Open-air museums",
+    "color": "#36c2c0",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_59",
+    "name": "Open-air sculpture parks",
+    "color": "#a72262",
+    "elements": []
+  },
+  {
+    "code": "Co_25_50_99",
+    "name": "Zoos",
+    "color": "#36ddad",
+    "elements": []
+  },
+  {
+    "code": "Co_25_70",
+    "name": "Information complexes",
+    "color": "#26609d",
+    "elements": []
+  },
+  {
+    "code": "Co_25_70_16",
+    "name": "Conference complexes",
+    "color": "#d14d3c",
+    "elements": []
+  },
+  {
+    "code": "Co_25_70_23",
+    "name": "Document archives",
+    "color": "#2b20bb",
+    "elements": []
+  },
+  {
+    "code": "Co_25_70_30",
+    "name": "Film archives",
+    "color": "#87259b",
+    "elements": []
+  },
+  {
+    "code": "Co_25_70_41",
+    "name": "Information centres",
+    "color": "#ae24e9",
+    "elements": []
+  },
+  {
+    "code": "Co_25_70_47",
+    "name": "Library complexes",
+    "color": "#ddbd17",
+    "elements": []
+  },
+  {
+    "code": "Co_25_90",
+    "name": "Worship complexes",
+    "color": "#b22239",
+    "elements": []
+  },
+  {
+    "code": "Co_25_90_30",
+    "name": "Faith worship complexes",
+    "color": "#1fa7e1",
+    "elements": []
+  },
+  {
+    "code": "Co_30",
+    "name": "Industrial complexes",
+    "color": "#ac4f1f",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10",
+    "name": "Mineral extraction complexes",
+    "color": "#46c991",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10_22",
+    "name": "Deep mines",
+    "color": "#1e1ca4",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10_24",
+    "name": "Drift mines",
+    "color": "#4fdc5c",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10_51",
+    "name": "Methane hydrates extraction complexes",
+    "color": "#3fc9b0",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10_61",
+    "name": "Opencast mines",
+    "color": "#6c2fd0",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10_69",
+    "name": "Quarries",
+    "color": "#9a20af",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10_77",
+    "name": "Shale gas extraction complexes",
+    "color": "#75d221",
+    "elements": []
+  },
+  {
+    "code": "Co_30_10_78",
+    "name": "Shale oil extraction complexes",
+    "color": "#9f14e1",
+    "elements": []
+  },
+  {
+    "code": "Co_30_20",
+    "name": "Nuclear and chemical management complexes",
+    "color": "#32a17a",
+    "elements": []
+  },
+  {
+    "code": "Co_30_20_80",
+    "name": "Surface radioactive waste management complexes",
+    "color": "#d66c45",
+    "elements": []
+  },
+  {
+    "code": "Co_30_20_95",
+    "name": "Underground radioactive waste management complexes",
+    "color": "#59b4d7",
+    "elements": []
+  },
+  {
+    "code": "Co_30_30",
+    "name": "Mineral processing complexes",
+    "color": "#dd1977",
+    "elements": []
+  },
+  {
+    "code": "Co_30_30_30",
+    "name": "Gas processing complexes",
+    "color": "#1f8ec6",
+    "elements": []
+  },
+  {
+    "code": "Co_30_30_50",
+    "name": "Oil processing complexes",
+    "color": "#4f38c4",
+    "elements": []
+  },
+  {
+    "code": "Co_30_30_55",
+    "name": "Ore processing complexes",
+    "color": "#4cc891",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40",
+    "name": "Animal and plant products processing complexes",
+    "color": "#2cc67d",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_01",
+    "name": "Abattoirs",
+    "color": "#df8d25",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_03",
+    "name": "Animal product processing complexes",
+    "color": "#1629ea",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_04",
+    "name": "Arable crop processing complexes",
+    "color": "#d75e14",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_06",
+    "name": "Bakeries",
+    "color": "#14e560",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_08",
+    "name": "Breweries",
+    "color": "#22b735",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_11",
+    "name": "Canneries",
+    "color": "#bddf2c",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_22",
+    "name": "Distilleries",
+    "color": "#3ea929",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_30",
+    "name": "Fish processing complexes",
+    "color": "#84d63f",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_40",
+    "name": "Horticultural crop processing complexes",
+    "color": "#2ba477",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_55",
+    "name": "Mills",
+    "color": "#c04ddc",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_60",
+    "name": "Livestock processing complexes",
+    "color": "#59eb22",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_90",
+    "name": "Timber processing complexes",
+    "color": "#b91920",
+    "elements": []
+  },
+  {
+    "code": "Co_30_40_96",
+    "name": "Wineries",
+    "color": "#118ec7",
+    "elements": []
+  },
+  {
+    "code": "Co_30_50",
+    "name": "Manufacturing complexes",
+    "color": "#a91161",
+    "elements": []
+  },
+  {
+    "code": "Co_30_50_37",
+    "name": "Heavy manufacturing complexes",
+    "color": "#49db6b",
+    "elements": []
+  },
+  {
+    "code": "Co_30_50_41",
+    "name": "Industrial parks",
+    "color": "#50e143",
+    "elements": []
+  },
+  {
+    "code": "Co_30_50_47",
+    "name": "Light manufacturing complexes",
+    "color": "#cd496b",
+    "elements": []
+  },
+  {
+    "code": "Co_30_50_77",
+    "name": "Ship and boat building yards",
+    "color": "#1ca012",
+    "elements": []
+  },
+  {
+    "code": "Co_30_60",
+    "name": "Cleaning and maintenance complexes",
+    "color": "#ab1eb1",
+    "elements": []
+  },
+  {
+    "code": "Co_30_60_15",
+    "name": "Commercial laundries",
+    "color": "#35bbcb",
+    "elements": []
+  },
+  {
+    "code": "Co_30_60_94",
+    "name": "Vehicle cleaning complexes",
+    "color": "#66d832",
+    "elements": []
+  },
+  {
+    "code": "Co_30_80",
+    "name": "Mechanical power generation complexes",
+    "color": "#44e0ab",
+    "elements": []
+  },
+  {
+    "code": "Co_30_80_10",
+    "name": "Kinetic power generation complexes",
+    "color": "#c75011",
+    "elements": []
+  },
+  {
+    "code": "Co_30_85",
+    "name": "Marine and water maintenance complexes",
+    "color": "#532291",
+    "elements": []
+  },
+  {
+    "code": "Co_30_90",
+    "name": "Warehousing and distribution complexes",
+    "color": "#71952e",
+    "elements": []
+  },
+  {
+    "code": "Co_32",
+    "name": "Water and land management complexes",
+    "color": "#dd416c",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10",
+    "name": "Agricultural and horticultural complexes",
+    "color": "#48d436",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_02",
+    "name": "Arable farms",
+    "color": "#c6a417",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_15",
+    "name": "Crofts",
+    "color": "#2257b6",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_28",
+    "name": "Fish farms",
+    "color": "#c96c1a",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_30",
+    "name": "Fish hatcheries",
+    "color": "#1f6bdf",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_39",
+    "name": "Horticultural nurseries",
+    "color": "#9b642b",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_46",
+    "name": "Livestock farms",
+    "color": "#b647e9",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_50",
+    "name": "Managed forests",
+    "color": "#de4d95",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_58",
+    "name": "Orchards",
+    "color": "#c1a625",
+    "elements": []
+  },
+  {
+    "code": "Co_32_10_94",
+    "name": "Vineyards",
+    "color": "#173ad7",
+    "elements": []
+  },
+  {
+    "code": "Co_32_20",
+    "name": "Designated areas",
+    "color": "#5d2d8e",
+    "elements": []
+  },
+  {
+    "code": "Co_32_20_04",
+    "name": "Areas of special architectural or historical interest",
+    "color": "#13d254",
+    "elements": []
+  },
+  {
+    "code": "Co_32_20_17",
+    "name": "Commons",
+    "color": "#b6802c",
+    "elements": []
+  },
+  {
+    "code": "Co_32_20_22",
+    "name": "Designated archaeological sites",
+    "color": "#3e5aef",
+    "elements": []
+  },
+  {
+    "code": "Co_32_20_23",
+    "name": "Designated nature reserves",
+    "color": "#d51bc7",
+    "elements": []
+  },
+  {
+    "code": "Co_32_20_57",
+    "name": "National parks",
+    "color": "#48c7bb",
+    "elements": []
+  },
+  {
+    "code": "Co_32_50",
+    "name": "Marine ways and waterway complexes",
+    "color": "#8b2986",
+    "elements": []
+  },
+  {
+    "code": "Co_32_50_11",
+    "name": "Causeways",
+    "color": "#ab762a",
+    "elements": []
+  },
+  {
+    "code": "Co_32_50_48",
+    "name": "Lighthouse complexes",
+    "color": "#d730b9",
+    "elements": []
+  },
+  {
+    "code": "Co_32_50_94",
+    "name": "Vessel berthing complexes",
+    "color": "#ed2d35",
+    "elements": []
+  },
+  {
+    "code": "Co_32_50_95",
+    "name": "Vessel launching complexes",
+    "color": "#30e9e5",
+    "elements": []
+  },
+  {
+    "code": "Co_32_55",
+    "name": "Marine and water protection complexes",
+    "color": "#37ece5",
+    "elements": []
+  },
+  {
+    "code": "Co_32_55_20",
+    "name": "Coastal protection complexes",
+    "color": "#3bdb50",
+    "elements": []
+  },
+  {
+    "code": "Co_32_55_27",
+    "name": "Erosion protection complexes",
+    "color": "#80ba14",
+    "elements": []
+  },
+  {
+    "code": "Co_32_55_30",
+    "name": "Flood protection complexes",
+    "color": "#d9134e",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65",
+    "name": "Natural areas",
+    "color": "#b32a81",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_04",
+    "name": "Aquifers",
+    "color": "#b65fd2",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_15",
+    "name": "Cliffs",
+    "color": "#45d7dc",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_16",
+    "name": "Coastal zones",
+    "color": "#19ce99",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_22",
+    "name": "Deserts",
+    "color": "#2fd695",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_27",
+    "name": "Estuaries",
+    "color": "#38b2ab",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_30",
+    "name": "Forests",
+    "color": "#1eac75",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_38",
+    "name": "Hills",
+    "color": "#239b72",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_46",
+    "name": "Lakes",
+    "color": "#7d9832",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_54",
+    "name": "Mountains",
+    "color": "#31e235",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_64",
+    "name": "Ponds",
+    "color": "#70e532",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_72",
+    "name": "Rivers",
+    "color": "#2c74ee",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_75",
+    "name": "Salt marshes",
+    "color": "#b7161a",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_79",
+    "name": "Seasonal wetlands",
+    "color": "#cc2489",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_82",
+    "name": "Springs",
+    "color": "#30987e",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_85",
+    "name": "Streams, brooks and burns",
+    "color": "#1cd5b3",
+    "elements": []
+  },
+  {
+    "code": "Co_32_65_96",
+    "name": "Woodlands",
+    "color": "#2867a3",
+    "elements": []
+  },
+  {
+    "code": "Co_32_85",
+    "name": "Water control and retaining complexes",
+    "color": "#7823cc",
+    "elements": []
+  },
+  {
+    "code": "Co_32_85_50",
+    "name": "Lock complexes",
+    "color": "#ed35eb",
+    "elements": []
+  },
+  {
+    "code": "Co_32_85_70",
+    "name": "Reservoirs",
+    "color": "#43aa34",
+    "elements": []
+  },
+  {
+    "code": "Co_32_85_88",
+    "name": "Tidal barriers",
+    "color": "#d73c89",
+    "elements": []
+  },
+  {
+    "code": "Co_32_85_96",
+    "name": "Water control complexes",
+    "color": "#3dba91",
+    "elements": []
+  },
+  {
+    "code": "Co_32_85_97",
+    "name": "Water level and flow monitoring complexes",
+    "color": "#e56016",
+    "elements": []
+  },
+  {
+    "code": "Co_32_85_98",
+    "name": "Water pumping complexes",
+    "color": "#c9894d",
+    "elements": []
+  },
+  {
+    "code": "Co_35",
+    "name": "Medical, health, welfare and sanitary complexes",
+    "color": "#e3e235",
+    "elements": []
+  },
+  {
+    "code": "Co_35_10",
+    "name": "Medical complexes",
+    "color": "#6c37c7",
+    "elements": []
+  },
+  {
+    "code": "Co_35_10_02",
+    "name": "Air ambulance complexes",
+    "color": "#43c376",
+    "elements": []
+  },
+  {
+    "code": "Co_35_10_03",
+    "name": "Ambulance complexes",
+    "color": "#651ccb",
+    "elements": []
+  },
+  {
+    "code": "Co_35_10_15",
+    "name": "Clinical complexes",
+    "color": "#42df1c",
+    "elements": []
+  },
+  {
+    "code": "Co_35_10_37",
+    "name": "Hospital complexes",
+    "color": "#4313cc",
+    "elements": []
+  },
+  {
+    "code": "Co_35_50",
+    "name": "Welfare complexes",
+    "color": "#65d454",
+    "elements": []
+  },
+  {
+    "code": "Co_35_50_30",
+    "name": "Fitness and detox complexes",
+    "color": "#26ce70",
+    "elements": []
+  },
+  {
+    "code": "Co_35_50_37",
+    "name": "Hospices",
+    "color": "#c2182a",
+    "elements": []
+  },
+  {
+    "code": "Co_35_50_58",
+    "name": "Nursing homes",
+    "color": "#a4d72d",
+    "elements": []
+  },
+  {
+    "code": "Co_35_50_69",
+    "name": "Quarantine stations",
+    "color": "#912822",
+    "elements": []
+  },
+  {
+    "code": "Co_35_50_82",
+    "name": "Spa complexes",
+    "color": "#29adea",
+    "elements": []
+  },
+  {
+    "code": "Co_35_50_90",
+    "name": "Turkish baths",
+    "color": "#21269b",
+    "elements": []
+  },
+  {
+    "code": "Co_35_70",
+    "name": "Funerary complexes",
+    "color": "#b26731",
+    "elements": []
+  },
+  {
+    "code": "Co_35_70_13",
+    "name": "Cemeteries",
+    "color": "#185cb8",
+    "elements": []
+  },
+  {
+    "code": "Co_35_70_16",
+    "name": "Crematoriums",
+    "color": "#7249e1",
+    "elements": []
+  },
+  {
+    "code": "Co_35_70_32",
+    "name": "Funeral complexes",
+    "color": "#2e34c5",
+    "elements": []
+  },
+  {
+    "code": "Co_35_85",
+    "name": "Animal complexes",
+    "color": "#5c2aa1",
+    "elements": []
+  },
+  {
+    "code": "Co_35_85_02",
+    "name": "Animal cage complexes",
+    "color": "#a836b3",
+    "elements": []
+  },
+  {
+    "code": "Co_35_85_03",
+    "name": "Animal pen complexes",
+    "color": "#cb45da",
+    "elements": []
+  },
+  {
+    "code": "Co_35_85_04",
+    "name": "Aquariums",
+    "color": "#1a73b8",
+    "elements": []
+  },
+  {
+    "code": "Co_35_85_05",
+    "name": "Aviary complexes",
+    "color": "#13d0d7",
+    "elements": []
+  },
+  {
+    "code": "Co_35_85_45",
+    "name": "Kennel complexes",
+    "color": "#c1652b",
+    "elements": []
+  },
+  {
+    "code": "Co_35_85_85",
+    "name": "Stable complexes",
+    "color": "#a1328e",
+    "elements": []
+  },
+  {
+    "code": "Co_35_90",
+    "name": "Animal medical, health, welfare, funerary and sanitary complexes",
+    "color": "#9e236e",
+    "elements": []
+  },
+  {
+    "code": "Co_35_90_02",
+    "name": "Animal funerary complexes",
+    "color": "#3ae627",
+    "elements": []
+  },
+  {
+    "code": "Co_35_90_03",
+    "name": "Animal quarantine stations",
+    "color": "#b51e8a",
+    "elements": []
+  },
+  {
+    "code": "Co_35_90_95",
+    "name": "Veterinary hospitals",
+    "color": "#1ecc7c",
+    "elements": []
+  },
+  {
+    "code": "Co_40",
+    "name": "Recreational complexes",
+    "color": "#aada21",
+    "elements": []
+  },
+  {
+    "code": "Co_40_05",
+    "name": "Amusement complexes",
+    "color": "#9018b7",
+    "elements": []
+  },
+  {
+    "code": "Co_40_05_02",
+    "name": "Amphitheatres",
+    "color": "#ce1e45",
+    "elements": []
+  },
+  {
+    "code": "Co_40_05_03",
+    "name": "Amusement parks",
+    "color": "#859628",
+    "elements": []
+  },
+  {
+    "code": "Co_40_05_27",
+    "name": "E-sport complexes",
+    "color": "#5935ba",
+    "elements": []
+  },
+  {
+    "code": "Co_40_05_30",
+    "name": "Fairground complexes",
+    "color": "#20ebb8",
+    "elements": []
+  },
+  {
+    "code": "Co_40_05_63",
+    "name": "Pleasure piers",
+    "color": "#17a2b1",
+    "elements": []
+  },
+  {
+    "code": "Co_40_05_89",
+    "name": "Theme parks",
+    "color": "#289170",
+    "elements": []
+  },
+  {
+    "code": "Co_40_35",
+    "name": "Historic complexes",
+    "color": "#af2a82",
+    "elements": []
+  },
+  {
+    "code": "Co_40_35_06",
+    "name": "Battle sites",
+    "color": "#b7e03f",
+    "elements": []
+  },
+  {
+    "code": "Co_40_35_39",
+    "name": "Historic sites",
+    "color": "#1a59cb",
+    "elements": []
+  },
+  {
+    "code": "Co_40_35_78",
+    "name": "Sites of antiquity",
+    "color": "#5421b9",
+    "elements": []
+  },
+  {
+    "code": "Co_40_35_94",
+    "name": "Visible earthworks",
+    "color": "#b28516",
+    "elements": []
+  },
+  {
+    "code": "Co_40_60",
+    "name": "Performing arts complexes",
+    "color": "#b253df",
+    "elements": []
+  },
+  {
+    "code": "Co_40_60_13",
+    "name": "Cinema complexes",
+    "color": "#2e96a0",
+    "elements": []
+  },
+  {
+    "code": "Co_40_60_14",
+    "name": "Circuses",
+    "color": "#2ae148",
+    "elements": []
+  },
+  {
+    "code": "Co_40_60_16",
+    "name": "Concert hall complexes",
+    "color": "#28868d",
+    "elements": []
+  },
+  {
+    "code": "Co_40_60_30",
+    "name": "Film and television studio complexes",
+    "color": "#cc7a1a",
+    "elements": []
+  },
+  {
+    "code": "Co_40_60_88",
+    "name": "Theatre complexes",
+    "color": "#33bab7",
+    "elements": []
+  },
+  {
+    "code": "Co_40_75",
+    "name": "Social recreation complexes",
+    "color": "#4cd85c",
+    "elements": []
+  },
+  {
+    "code": "Co_40_75_15",
+    "name": "Community centres",
+    "color": "#72d83f",
+    "elements": []
+  },
+  {
+    "code": "Co_40_75_17",
+    "name": "Country parks",
+    "color": "#cf1b15",
+    "elements": []
+  },
+  {
+    "code": "Co_40_75_68",
+    "name": "Public parks",
+    "color": "#31bc3f",
+    "elements": []
+  },
+  {
+    "code": "Co_40_75_71",
+    "name": "Recreation grounds",
+    "color": "#b81bd0",
+    "elements": []
+  },
+  {
+    "code": "Co_42",
+    "name": "Sport and activity complexes",
+    "color": "#1717b3",
+    "elements": []
+  },
+  {
+    "code": "Co_42_40",
+    "name": "Indoor activity complexes",
+    "color": "#b2cd33",
+    "elements": []
+  },
+  {
+    "code": "Co_42_40_10",
+    "name": "Indoor athletics stadiums",
+    "color": "#0fab37",
+    "elements": []
+  },
+  {
+    "code": "Co_42_40_40",
+    "name": "Indoor sports complexes",
+    "color": "#a92a35",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50",
+    "name": "Outdoor activity complexes",
+    "color": "#7247d2",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50_10",
+    "name": "Outdoor stadiums",
+    "color": "#889321",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50_25",
+    "name": "Equine sports complexes",
+    "color": "#c84c8a",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50_30",
+    "name": "Golf courses",
+    "color": "#3beee7",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50_50",
+    "name": "Motor sports complexes",
+    "color": "#329c6e",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50_60",
+    "name": "Outdoor sports complexes",
+    "color": "#a5e847",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50_70",
+    "name": "Racehorse gallops",
+    "color": "#a43dd7",
+    "elements": []
+  },
+  {
+    "code": "Co_42_50_95",
+    "name": "Winter sport complexes",
+    "color": "#de4967",
+    "elements": []
+  },
+  {
+    "code": "Co_42_85",
+    "name": "Swimming complexes",
+    "color": "#12c47a",
+    "elements": []
+  },
+  {
+    "code": "Co_42_85_40",
+    "name": "Indoor swimming pool complexes",
+    "color": "#1431a5",
+    "elements": []
+  },
+  {
+    "code": "Co_42_85_60",
+    "name": "Outdoor swimming pool complexes",
+    "color": "#3110b5",
+    "elements": []
+  },
+  {
+    "code": "Co_42_85_96",
+    "name": "Water parks",
+    "color": "#b12e7a",
+    "elements": []
+  },
+  {
+    "code": "Co_45",
+    "name": "Residential complexes",
+    "color": "#a55430",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10",
+    "name": "Living complexes",
+    "color": "#1ca1ae",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_11",
+    "name": "Campsites",
+    "color": "#bd2ea8",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_12",
+    "name": "Caravan parks",
+    "color": "#1d74a3",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_15",
+    "name": "Convents and monasteries",
+    "color": "#a532a6",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_27",
+    "name": "Emergency camps",
+    "color": "#549d27",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_35",
+    "name": "Halls of residence",
+    "color": "#2c24d1",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_36",
+    "name": "High-rise residential complexes",
+    "color": "#1d5298",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_37",
+    "name": "Hostels",
+    "color": "#1fca72",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_38",
+    "name": "Hotels",
+    "color": "#305ecd",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_40",
+    "name": "Houses in multiple occupation",
+    "color": "#5cd2c6",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_41",
+    "name": "Housing estates",
+    "color": "#1277c8",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_51",
+    "name": "Military camps",
+    "color": "#3d8ded",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_54",
+    "name": "Motels",
+    "color": "#34e4de",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_72",
+    "name": "Religious retreats",
+    "color": "#356fae",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_74",
+    "name": "Residential properties",
+    "color": "#a94ddd",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_78",
+    "name": "Sheltered housing",
+    "color": "#20369a",
+    "elements": []
+  },
+  {
+    "code": "Co_45_10_98",
+    "name": "Youth group camps",
+    "color": "#d45e7f",
+    "elements": []
+  },
+  {
+    "code": "Co_50",
+    "name": "Waste disposal complexes",
+    "color": "#38af25",
+    "elements": []
+  },
+  {
+    "code": "Co_50_20",
+    "name": "Wet waste collection and distribution complexes",
+    "color": "#46d3a5",
+    "elements": []
+  },
+  {
+    "code": "Co_50_20_10",
+    "name": "Wastewater collection complexes",
+    "color": "#18cc41",
+    "elements": []
+  },
+  {
+    "code": "Co_50_20_20",
+    "name": "Wastewater collection networks",
+    "color": "#1da083",
+    "elements": []
+  },
+  {
+    "code": "Co_50_20_60",
+    "name": "Drainage collection networks",
+    "color": "#3e2fb2",
+    "elements": []
+  },
+  {
+    "code": "Co_50_40",
+    "name": "Dry waste collection and distribution complexes",
+    "color": "#9e1c8f",
+    "elements": []
+  },
+  {
+    "code": "Co_50_40_10",
+    "name": "Dry waste collection complexes",
+    "color": "#ca42d5",
+    "elements": []
+  },
+  {
+    "code": "Co_50_40_50",
+    "name": "Dry waste distribution complexes",
+    "color": "#c213b0",
+    "elements": []
+  },
+  {
+    "code": "Co_50_60",
+    "name": "Wet waste treatment and disposal complexes",
+    "color": "#57b92c",
+    "elements": []
+  },
+  {
+    "code": "Co_50_60_40",
+    "name": "Wastewater treatment complexes",
+    "color": "#4f77d4",
+    "elements": []
+  },
+  {
+    "code": "Co_50_60_80",
+    "name": "Drainage disposal networks",
+    "color": "#1f1dd5",
+    "elements": []
+  },
+  {
+    "code": "Co_50_80",
+    "name": "Dry waste treatment and disposal complexes",
+    "color": "#8c9f18",
+    "elements": []
+  },
+  {
+    "code": "Co_50_80_40",
+    "name": "Dry waste treatment complexes",
+    "color": "#502cad",
+    "elements": []
+  },
+  {
+    "code": "Co_50_80_70",
+    "name": "Dry waste disposal complexes",
+    "color": "#c2167d",
+    "elements": []
+  },
+  {
+    "code": "Co_55",
+    "name": "Piped supply complexes",
+    "color": "#7a24a7",
+    "elements": []
+  },
+  {
+    "code": "Co_55_05",
+    "name": "Gas extraction and treatment complexes",
+    "color": "#a34a1c",
+    "elements": []
+  },
+  {
+    "code": "Co_55_05_30",
+    "name": "Gas extraction complexes",
+    "color": "#d64fb6",
+    "elements": []
+  },
+  {
+    "code": "Co_55_05_70",
+    "name": "Gas treatment complexes",
+    "color": "#a2ce59",
+    "elements": []
+  },
+  {
+    "code": "Co_55_10",
+    "name": "Liquid fuel extraction and treatment complexes",
+    "color": "#32a295",
+    "elements": []
+  },
+  {
+    "code": "Co_55_10_40",
+    "name": "Oil extraction complexes",
+    "color": "#40d51c",
+    "elements": []
+  },
+  {
+    "code": "Co_55_10_80",
+    "name": "Oil treatment complexes",
+    "color": "#6214c1",
+    "elements": []
+  },
+  {
+    "code": "Co_55_15",
+    "name": "Water extraction and treatment complexes",
+    "color": "#2d74bc",
+    "elements": []
+  },
+  {
+    "code": "Co_55_15_10",
+    "name": "Water extraction complexes",
+    "color": "#36ec40",
+    "elements": []
+  },
+  {
+    "code": "Co_55_15_50",
+    "name": "Water treatment complexes",
+    "color": "#682ce8",
+    "elements": []
+  },
+  {
+    "code": "Co_55_20",
+    "name": "Gas supply complexes",
+    "color": "#de3cc3",
+    "elements": []
+  },
+  {
+    "code": "Co_55_20_50",
+    "name": "Gas distribution complexes",
+    "color": "#7ae82a",
+    "elements": []
+  },
+  {
+    "code": "Co_55_20_60",
+    "name": "Gas distribution networks",
+    "color": "#b1149a",
+    "elements": []
+  },
+  {
+    "code": "Co_55_50",
+    "name": "Liquid fuel supply complexes",
+    "color": "#dd2751",
+    "elements": []
+  },
+  {
+    "code": "Co_55_50_10",
+    "name": "Liquid fuel distribution complexes",
+    "color": "#d358d4",
+    "elements": []
+  },
+  {
+    "code": "Co_55_50_50",
+    "name": "Liquid fuel distribution networks",
+    "color": "#7635ad",
+    "elements": []
+  },
+  {
+    "code": "Co_55_70",
+    "name": "Water supply complexes",
+    "color": "#ea3dd8",
+    "elements": []
+  },
+  {
+    "code": "Co_55_70_20",
+    "name": "Water distribution complexes",
+    "color": "#65d447",
+    "elements": []
+  },
+  {
+    "code": "Co_55_70_60",
+    "name": "Water distribution networks",
+    "color": "#2cc8e2",
+    "elements": []
+  },
+  {
+    "code": "Co_60",
+    "name": "Heating, cooling and refrigeration complexes",
+    "color": "#e2ef3b",
+    "elements": []
+  },
+  {
+    "code": "Co_60_10",
+    "name": "Heating complexes",
+    "color": "#9d2e90",
+    "elements": []
+  },
+  {
+    "code": "Co_60_10_10",
+    "name": "District heating complexes",
+    "color": "#cb6b55",
+    "elements": []
+  },
+  {
+    "code": "Co_60_40",
+    "name": "Cooling complexes",
+    "color": "#a12fa8",
+    "elements": []
+  },
+  {
+    "code": "Co_60_40_10",
+    "name": "District cooling complexes",
+    "color": "#1dca6c",
+    "elements": []
+  },
+  {
+    "code": "Co_65",
+    "name": "Ventilation and air conditioning complexes",
+    "color": "#364fbe",
+    "elements": []
+  },
+  {
+    "code": "Co_70",
+    "name": "Electrical power generation and distribution complexes",
+    "color": "#b54bce",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10",
+    "name": "Electrical power generation complexes",
+    "color": "#8e49e5",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_08",
+    "name": "Biomass power generation complexes",
+    "color": "#1ed5a9",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_16",
+    "name": "Coal power generation complexes",
+    "color": "#27e2b6",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_17",
+    "name": "Combined heat and power generation complexes",
+    "color": "#c932b6",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_33",
+    "name": "Gas power generation complexes",
+    "color": "#2fdd7d",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_34",
+    "name": "Geothermal power generation complexes",
+    "color": "#87da39",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_38",
+    "name": "Hydroelectric power generation complexes",
+    "color": "#27d5d9",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_57",
+    "name": "Nuclear power generation complexes",
+    "color": "#219b43",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_58",
+    "name": "Offshore wind power generation complexes",
+    "color": "#2137d9",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_59",
+    "name": "Oil-fired power generation complexes",
+    "color": "#a08b2b",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_60",
+    "name": "Onshore wind power generation complexes",
+    "color": "#d78231",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_63",
+    "name": "Photovoltaic power generation complexes",
+    "color": "#16a311",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_81",
+    "name": "Solar reflector power generation complexes",
+    "color": "#e443a9",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_88",
+    "name": "Tidal power generation complexes",
+    "color": "#8f49d1",
+    "elements": []
+  },
+  {
+    "code": "Co_70_10_96",
+    "name": "Wave power generation complexes",
+    "color": "#1c40e8",
+    "elements": []
+  },
+  {
+    "code": "Co_70_30",
+    "name": "Electricity distribution complexes",
+    "color": "#df6d1c",
+    "elements": []
+  },
+  {
+    "code": "Co_70_30_35",
+    "name": "High voltage electricity substation complexes",
+    "color": "#799331",
+    "elements": []
+  },
+  {
+    "code": "Co_70_30_40",
+    "name": "High voltage electricity networks",
+    "color": "#b39818",
+    "elements": []
+  },
+  {
+    "code": "Co_70_30_45",
+    "name": "Low voltage electricity substation complexes",
+    "color": "#7ec853",
+    "elements": []
+  },
+  {
+    "code": "Co_70_30_50",
+    "name": "Low  voltage electricity networks",
+    "color": "#c22448",
+    "elements": []
+  },
+  {
+    "code": "Co_75",
+    "name": "Communications, security, safety and protection complexes",
+    "color": "#b553cd",
+    "elements": []
+  },
+  {
+    "code": "Co_75_10",
+    "name": "Communications complexes",
+    "color": "#9cec3a",
+    "elements": []
+  },
+  {
+    "code": "Co_75_10_10",
+    "name": "Broadcast communications complexes",
+    "color": "#1f9e1d",
+    "elements": []
+  },
+  {
+    "code": "Co_75_10_20",
+    "name": "Broadcast communications networks",
+    "color": "#4a27ec",
+    "elements": []
+  },
+  {
+    "code": "Co_75_10_80",
+    "name": "Telecommunications complexes",
+    "color": "#a12b26",
+    "elements": []
+  },
+  {
+    "code": "Co_75_10_90",
+    "name": "Telecommunications networks",
+    "color": "#8840c2",
+    "elements": []
+  },
+  {
+    "code": "Co_80",
+    "name": "Transport complexes",
+    "color": "#2caeeb",
+    "elements": []
+  },
+  {
+    "code": "Co_80_05",
+    "name": "Aerospace complexes",
+    "color": "#c52fd2",
+    "elements": []
+  },
+  {
+    "code": "Co_80_05_02",
+    "name": "Airports and airfields",
+    "color": "#b815e8",
+    "elements": []
+  },
+  {
+    "code": "Co_80_05_38",
+    "name": "Heliports",
+    "color": "#c43ee9",
+    "elements": []
+  },
+  {
+    "code": "Co_80_05_84",
+    "name": "Spacecraft complexes",
+    "color": "#c6da3c",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20",
+    "name": "Cable transport complexes",
+    "color": "#7f56d1",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20_02",
+    "name": "Aerial tramway complexes",
+    "color": "#ed2773",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20_10",
+    "name": "Cable railway complexes",
+    "color": "#294dc9",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20_13",
+    "name": "Chairlift way complexes",
+    "color": "#2a94b6",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20_32",
+    "name": "Funicular railway complexes",
+    "color": "#e32a49",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20_34",
+    "name": "Gondola lift way complexes",
+    "color": "#2e68c5",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20_84",
+    "name": "Surface lift way complexes",
+    "color": "#a08234",
+    "elements": []
+  },
+  {
+    "code": "Co_80_20_99",
+    "name": "Zip line way complexes",
+    "color": "#2c8a54",
+    "elements": []
+  },
+  {
+    "code": "Co_80_35",
+    "name": "Road complexes",
+    "color": "#9713d3",
+    "elements": []
+  },
+  {
+    "code": "Co_80_35_10",
+    "name": "Bus route networks",
+    "color": "#9041e9",
+    "elements": []
+  },
+  {
+    "code": "Co_80_35_75",
+    "name": "Road networks",
+    "color": "#31db97",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50",
+    "name": "Railway complexes",
+    "color": "#b3207a",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_35",
+    "name": "Heavy rail complexes",
+    "color": "#9b1836",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_37",
+    "name": "High-speed rail complexes",
+    "color": "#2d95ae",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_45",
+    "name": "Light rail complexes",
+    "color": "#dc53da",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_50",
+    "name": "Magnetic levitation ways",
+    "color": "#165fb8",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_53",
+    "name": "Monorail complexes",
+    "color": "#cc44a9",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_56",
+    "name": "Narrow gauge rail complexes",
+    "color": "#e21538",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_69",
+    "name": "Rack rail complexes",
+    "color": "#37b429",
+    "elements": []
+  },
+  {
+    "code": "Co_80_50_76",
+    "name": "Road-based light rail complexes",
+    "color": "#d07b38",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70",
+    "name": "Marine and waterways transport complexes",
+    "color": "#3fb2c4",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_11",
+    "name": "Cable ferry complexes",
+    "color": "#b73138",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_13",
+    "name": "Canal complexes",
+    "color": "#dd27ab",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_17",
+    "name": "Container ports",
+    "color": "#ba9e12",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_23",
+    "name": "Dry bulk ports",
+    "color": "#892b9f",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_30",
+    "name": "Fishing ports",
+    "color": "#30a9bf",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_36",
+    "name": "Harbours",
+    "color": "#376ec0",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_47",
+    "name": "Liquid bulk ports",
+    "color": "#23a822",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_72",
+    "name": "Roll-on/ roll-off ports",
+    "color": "#541cd9",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_77",
+    "name": "Sea cruise ports",
+    "color": "#3a27df",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_78",
+    "name": "Sea ferry ports",
+    "color": "#c54e93",
+    "elements": []
+  },
+  {
+    "code": "Co_80_70_96",
+    "name": "Waterway ferry complexes",
+    "color": "#1acc2a",
+    "elements": []
+  },
+  {
+    "code": "Co_80_90",
+    "name": "Transport interchange complexes",
+    "color": "#2524a2",
+    "elements": []
+  },
+  {
+    "code": "Co_90",
+    "name": "Circulation and storage complexes",
+    "color": "#bdcd43",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50",
+    "name": "Storage complexes",
+    "color": "#1a9896",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_03",
+    "name": "Ambient food storage complexes",
+    "color": "#21e139",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_04",
+    "name": "Arms storage complexes",
+    "color": "#3ad8a4",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_15",
+    "name": "Cold storage complexes",
+    "color": "#a98317",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_16",
+    "name": "Complexes for the storage of human remains",
+    "color": "#8be016",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_24",
+    "name": "Dry waste storage complexes",
+    "color": "#9a2cbd",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_34",
+    "name": "Gas storage complexes",
+    "color": "#a14b1c",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_45",
+    "name": "Liquid fuel storage complexes",
+    "color": "#962ccc",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_51",
+    "name": "Military arsenals",
+    "color": "#61d158",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_52",
+    "name": "Mineral storage complexes",
+    "color": "#7d2199",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_71",
+    "name": "Refrigerated food storage complexes",
+    "color": "#a8d05f",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_77",
+    "name": "Secure storage complexes",
+    "color": "#0fa712",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_78",
+    "name": "Self-storage complexes",
+    "color": "#4742dd",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_80",
+    "name": "Solid fuel storage complexes",
+    "color": "#3114a9",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_94",
+    "name": "Warehouses",
+    "color": "#b77612",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_95",
+    "name": "Wastewater storage complexes",
+    "color": "#e52f77",
+    "elements": []
+  },
+  {
+    "code": "Co_90_50_96",
+    "name": "Water storage complexes",
+    "color": "#1428e6",
+    "elements": []
+  },
+  {
+    "code": "Co_90_90",
+    "name": "Plant and control complexes",
+    "color": "#27a385",
+    "elements": []
+  },
+  {
+    "code": "Co_90_90_50",
+    "name": "Multiple services plant and equipment complexes",
+    "color": "#2f49cb",
+    "elements": []
+  }
+]

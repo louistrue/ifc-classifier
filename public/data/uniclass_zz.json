@@ -1,0 +1,776 @@
+[
+  {
+    "code": "Zz_10",
+    "name": "Title sheet",
+    "color": "#4811cc",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_20",
+    "name": "Drawing frame",
+    "color": "#3ba1ee",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_20_45",
+    "name": "Logo",
+    "color": "#93c74d",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_20_95",
+    "name": "Viewports",
+    "color": "#11b8a2",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_40",
+    "name": "Hold clouds and notation",
+    "color": "#c65d3b",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_70",
+    "name": "Revisions",
+    "color": "#3ab78c",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_70_05",
+    "name": "Annotation",
+    "color": "#272db0",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_70_10",
+    "name": "Blocks and cells",
+    "color": "#93c62b",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_70_20",
+    "name": "Clouds and notations",
+    "color": "#45d7d5",
+    "elements": []
+  },
+  {
+    "code": "Zz_10_80",
+    "name": "Status stamps",
+    "color": "#6fd25a",
+    "elements": []
+  },
+  {
+    "code": "Zz_20",
+    "name": "Textual content",
+    "color": "#bd15b7",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10",
+    "name": "Annotation",
+    "color": "#2abf1f",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10_40",
+    "name": "Keynotes",
+    "color": "#cd3034",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10_45",
+    "name": "Labels",
+    "color": "#1ba0b3",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10_50",
+    "name": "Leaders",
+    "color": "#7cc94d",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10_55",
+    "name": "Notes",
+    "color": "#2667a9",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10_70",
+    "name": "Reference",
+    "color": "#59cc99",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10_85",
+    "name": "Tags",
+    "color": "#bf4711",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_10_90",
+    "name": "Text",
+    "color": "#6d53cf",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_20",
+    "name": "Dimensions",
+    "color": "#4fba28",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_30",
+    "name": "General masking",
+    "color": "#33cb19",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_30_50",
+    "name": "Masks",
+    "color": "#412fa3",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_30_95",
+    "name": "Wipeouts",
+    "color": "#1323d7",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_40",
+    "name": "Hatching",
+    "color": "#21c52b",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_40_05",
+    "name": "Area fill",
+    "color": "#4cdbbc",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_40_35",
+    "name": "Hatch boundaries",
+    "color": "#5bc713",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_40_60",
+    "name": "Pattern",
+    "color": "#28cdc1",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_40_80",
+    "name": "Solid fill",
+    "color": "#45e5a9",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_70",
+    "name": "Redlining",
+    "color": "#4ed462",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_70_20",
+    "name": "Comments",
+    "color": "#2d779d",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_80",
+    "name": "Symbols",
+    "color": "#9a891e",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_80_10",
+    "name": "Barscales",
+    "color": "#319f20",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_80_15",
+    "name": "Cross references",
+    "color": "#b92c6d",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_80_40",
+    "name": "Key plan",
+    "color": "#55dc49",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_80_50",
+    "name": "Legends",
+    "color": "#26e673",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_80_55",
+    "name": "North point",
+    "color": "#704fe2",
+    "elements": []
+  },
+  {
+    "code": "Zz_20_90",
+    "name": "Title annotation",
+    "color": "#83aa37",
+    "elements": []
+  },
+  {
+    "code": "Zz_30",
+    "name": "Insertions",
+    "color": "#bb4cde",
+    "elements": []
+  },
+  {
+    "code": "Zz_30_20",
+    "name": "Blocks and cells",
+    "color": "#4e36b1",
+    "elements": []
+  },
+  {
+    "code": "Zz_30_30",
+    "name": "External references",
+    "color": "#6523c1",
+    "elements": []
+  },
+  {
+    "code": "Zz_30_40",
+    "name": "Images",
+    "color": "#3edc86",
+    "elements": []
+  },
+  {
+    "code": "Zz_30_60",
+    "name": "Objects",
+    "color": "#331db2",
+    "elements": []
+  },
+  {
+    "code": "Zz_30_90",
+    "name": "Tables and schedules",
+    "color": "#e42b3a",
+    "elements": []
+  },
+  {
+    "code": "Zz_35",
+    "name": "Setting out",
+    "color": "#1327dd",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_10",
+    "name": "Alignments and super elevations",
+    "color": "#97c94d",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_10_40",
+    "name": "Horizontal alignment",
+    "color": "#15c883",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_10_80",
+    "name": "Super elevation",
+    "color": "#c2e949",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_10_90",
+    "name": "Vertical alignment",
+    "color": "#24369b",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_20",
+    "name": "Centrelines",
+    "color": "#d645bc",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_30",
+    "name": "Geospatial control points",
+    "color": "#d02d8f",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_40",
+    "name": "Gridlines",
+    "color": "#a81749",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_40_20",
+    "name": "Ceiling grid",
+    "color": "#14a3c4",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_40_80",
+    "name": "Structural grid",
+    "color": "#c53d74",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_60",
+    "name": "Points",
+    "color": "#e44728",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_80",
+    "name": "Survey control points",
+    "color": "#932b9f",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_80_55",
+    "name": "OS bench mark",
+    "color": "#164ae6",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_80_60",
+    "name": "OS trigonometrical station",
+    "color": "#c3a229",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_80_80",
+    "name": "Site bench mark",
+    "color": "#e1a729",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_80_85",
+    "name": "Site survey control station",
+    "color": "#9b2f84",
+    "elements": []
+  },
+  {
+    "code": "Zz_35_80_90",
+    "name": "Temporary bench mark",
+    "color": "#d26457",
+    "elements": []
+  },
+  {
+    "code": "Zz_40",
+    "name": "Topography",
+    "color": "#3ba9b0",
+    "elements": []
+  },
+  {
+    "code": "Zz_40_15",
+    "name": "Contours",
+    "color": "#ac1e7a",
+    "elements": []
+  },
+  {
+    "code": "Zz_40_15_50",
+    "name": "Major contours",
+    "color": "#d441d4",
+    "elements": []
+  },
+  {
+    "code": "Zz_40_15_55",
+    "name": "Minor contours",
+    "color": "#3be285",
+    "elements": []
+  },
+  {
+    "code": "Zz_40_20",
+    "name": "Cuttings and embankment indicators",
+    "color": "#91a430",
+    "elements": []
+  },
+  {
+    "code": "Zz_40_50",
+    "name": "Level indicators",
+    "color": "#ea6330",
+    "elements": []
+  },
+  {
+    "code": "Zz_50",
+    "name": "Zones and boundaries",
+    "color": "#cb9619",
+    "elements": []
+  },
+  {
+    "code": "Zz_50_10",
+    "name": "Boundaries",
+    "color": "#913198",
+    "elements": []
+  },
+  {
+    "code": "Zz_50_10_10",
+    "name": "Blue line boundary (BS 8541-2)",
+    "color": "#e3df1f",
+    "elements": []
+  },
+  {
+    "code": "Zz_50_10_70",
+    "name": "Red line boundary (BS 8541-2)",
+    "color": "#3d5eb8",
+    "elements": []
+  },
+  {
+    "code": "Zz_50_50",
+    "name": "Lots",
+    "color": "#56df4e",
+    "elements": []
+  },
+  {
+    "code": "Zz_50_60",
+    "name": "Parcels",
+    "color": "#14ebe2",
+    "elements": []
+  },
+  {
+    "code": "Zz_50_90",
+    "name": "Volumes",
+    "color": "#ae1816",
+    "elements": []
+  },
+  {
+    "code": "Zz_50_95",
+    "name": "Zones",
+    "color": "#c3101f",
+    "elements": []
+  },
+  {
+    "code": "Zz_60",
+    "name": "Drawing symbols",
+    "color": "#a02bc0",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_20",
+    "name": "Detail call ups",
+    "color": "#6054c8",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_30",
+    "name": "Fall indicators",
+    "color": "#502693",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_40",
+    "name": "Joint lines",
+    "color": "#da1d71",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_40_15",
+    "name": "Construction joints",
+    "color": "#298fce",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_40_20",
+    "name": "Contraction joints",
+    "color": "#96301e",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_40_30",
+    "name": "Expansion joints",
+    "color": "#eb5834",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_45",
+    "name": "Levels",
+    "color": "#b14a11",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_45_20",
+    "name": "Datum",
+    "color": "#1c7a99",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_45_60",
+    "name": "Original ground level",
+    "color": "#bd334e",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_45_70",
+    "name": "Regrade ground level",
+    "color": "#a02e99",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50",
+    "name": "Markers",
+    "color": "#e4e946",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50_10",
+    "name": "Break marks",
+    "color": "#e6479c",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50_20",
+    "name": "Callout marks",
+    "color": "#17e94a",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50_30",
+    "name": "Elevation marks",
+    "color": "#33b878",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50_60",
+    "name": "Plan",
+    "color": "#c3c84e",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50_80",
+    "name": "Section marks",
+    "color": "#47a6e5",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50_85",
+    "name": "Span direction markers",
+    "color": "#3f31bf",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_50_90",
+    "name": "Void and opening markers",
+    "color": "#80e92f",
+    "elements": []
+  },
+  {
+    "code": "Zz_60_55",
+    "name": "Match lines",
+    "color": "#2b5d96",
+    "elements": []
+  },
+  {
+    "code": "Zz_70",
+    "name": "Views",
+    "color": "#d02e28",
+    "elements": []
+  },
+  {
+    "code": "Zz_70_05",
+    "name": "3D views",
+    "color": "#c95785",
+    "elements": []
+  },
+  {
+    "code": "Zz_70_20",
+    "name": "Details",
+    "color": "#32339e",
+    "elements": []
+  },
+  {
+    "code": "Zz_70_30",
+    "name": "Elevations",
+    "color": "#b21e32",
+    "elements": []
+  },
+  {
+    "code": "Zz_70_60",
+    "name": "Plans",
+    "color": "#d12851",
+    "elements": []
+  },
+  {
+    "code": "Zz_70_80",
+    "name": "Sections",
+    "color": "#b97411",
+    "elements": []
+  },
+  {
+    "code": "Zz_70_90",
+    "name": "Visualisations",
+    "color": "#c7385e",
+    "elements": []
+  },
+  {
+    "code": "Zz_80",
+    "name": "Presentation",
+    "color": "#a53b1a",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_30",
+    "name": "Entourage",
+    "color": "#1043a7",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45",
+    "name": "Lines",
+    "color": "#59da20",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_10",
+    "name": "Fine",
+    "color": "#1fc214",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_20",
+    "name": "Thin",
+    "color": "#5bac33",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_30",
+    "name": "Light",
+    "color": "#1c20ab",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_40",
+    "name": "Medium",
+    "color": "#9c2533",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_50",
+    "name": "Heavy",
+    "color": "#dc32ea",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_60",
+    "name": "Wide",
+    "color": "#1eb683",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_70",
+    "name": "Extra-wide",
+    "color": "#bf2fa7",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_80",
+    "name": "XX wide",
+    "color": "#d531e5",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_45_90",
+    "name": "XXX wide",
+    "color": "#49cb29",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_60",
+    "name": "People",
+    "color": "#db4c16",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_85",
+    "name": "Trees and planting",
+    "color": "#865fd1",
+    "elements": []
+  },
+  {
+    "code": "Zz_80_90",
+    "name": "Vehicles",
+    "color": "#33b5a9",
+    "elements": []
+  },
+  {
+    "code": "Zz_85",
+    "name": "Generic 3D",
+    "color": "#a215d8",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_05",
+    "name": "3D solids",
+    "color": "#be57cc",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_05_60",
+    "name": "Paths",
+    "color": "#a8e518",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_05_80",
+    "name": "Solids",
+    "color": "#1fb17e",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_05_85",
+    "name": "Solid voids",
+    "color": "#2ee71b",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_20",
+    "name": "Concept",
+    "color": "#2bd6b4",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_20_20",
+    "name": "Concept massing",
+    "color": "#43962e",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_20_50",
+    "name": "Mass group",
+    "color": "#af3c1a",
+    "elements": []
+  },
+  {
+    "code": "Zz_85_20_55",
+    "name": "Mass slice",
+    "color": "#26259f",
+    "elements": []
+  },
+  {
+    "code": "Zz_90",
+    "name": "Readme and plotting lines",
+    "color": "#5c8b2d",
+    "elements": []
+  },
+  {
+    "code": "Zz_90_20",
+    "name": "Construction lines",
+    "color": "#a5ae38",
+    "elements": []
+  },
+  {
+    "code": "Zz_90_30",
+    "name": "External reference information",
+    "color": "#de53d8",
+    "elements": []
+  },
+  {
+    "code": "Zz_90_70",
+    "name": "Readme",
+    "color": "#30edb8",
+    "elements": []
+  }
+]

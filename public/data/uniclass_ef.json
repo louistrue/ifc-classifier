@@ -1,0 +1,482 @@
+[
+  {
+    "code": "EF_15",
+    "name": "Site elements",
+    "color": "#24d422",
+    "elements": []
+  },
+  {
+    "code": "EF_15_15",
+    "name": "Construction sites",
+    "color": "#269a7a",
+    "elements": []
+  },
+  {
+    "code": "EF_15_95",
+    "name": "Work areas",
+    "color": "#3953e9",
+    "elements": []
+  },
+  {
+    "code": "EF_20",
+    "name": "Structural elements",
+    "color": "#29e856",
+    "elements": []
+  },
+  {
+    "code": "EF_20_05",
+    "name": "Substructure",
+    "color": "#3a35e6",
+    "elements": []
+  },
+  {
+    "code": "EF_20_10",
+    "name": "Superstructure",
+    "color": "#a4ce1e",
+    "elements": []
+  },
+  {
+    "code": "EF_20_50",
+    "name": "Bridge abutments and piers",
+    "color": "#1aa8c7",
+    "elements": []
+  },
+  {
+    "code": "EF_25",
+    "name": "Wall and barrier elements",
+    "color": "#c83062",
+    "elements": []
+  },
+  {
+    "code": "EF_25_10",
+    "name": "Walls",
+    "color": "#25e376",
+    "elements": []
+  },
+  {
+    "code": "EF_25_30",
+    "name": "Doors and windows",
+    "color": "#ad1de3",
+    "elements": []
+  },
+  {
+    "code": "EF_25_55",
+    "name": "Barriers",
+    "color": "#d7913a",
+    "elements": []
+  },
+  {
+    "code": "EF_30",
+    "name": "Roofs, floor and paving elements",
+    "color": "#139abd",
+    "elements": []
+  },
+  {
+    "code": "EF_30_10",
+    "name": "Roofs",
+    "color": "#1ccb9b",
+    "elements": []
+  },
+  {
+    "code": "EF_30_20",
+    "name": "Floors",
+    "color": "#c72ebf",
+    "elements": []
+  },
+  {
+    "code": "EF_30_60",
+    "name": "Pavements",
+    "color": "#a13381",
+    "elements": []
+  },
+  {
+    "code": "EF_30_70",
+    "name": "Bridge decks",
+    "color": "#23a844",
+    "elements": []
+  },
+  {
+    "code": "EF_35",
+    "name": "Stairs and ramps",
+    "color": "#4813b2",
+    "elements": []
+  },
+  {
+    "code": "EF_35_10",
+    "name": "Stairs",
+    "color": "#143ba6",
+    "elements": []
+  },
+  {
+    "code": "EF_35_20",
+    "name": "Ramps",
+    "color": "#15a825",
+    "elements": []
+  },
+  {
+    "code": "EF_37",
+    "name": "Tunnel, vessel and tower elements",
+    "color": "#78a52e",
+    "elements": []
+  },
+  {
+    "code": "EF_37_16",
+    "name": "Vessels and trenches",
+    "color": "#35af66",
+    "elements": []
+  },
+  {
+    "code": "EF_37_17",
+    "name": "Towers, chimneys and masts",
+    "color": "#c6513d",
+    "elements": []
+  },
+  {
+    "code": "EF_37_50",
+    "name": "Tunnels and shafts",
+    "color": "#6a3fe7",
+    "elements": []
+  },
+  {
+    "code": "EF_40",
+    "name": "Signage, fittings, furnishings and equipment",
+    "color": "#2618a4",
+    "elements": []
+  },
+  {
+    "code": "EF_40_10",
+    "name": "Signage",
+    "color": "#18df23",
+    "elements": []
+  },
+  {
+    "code": "EF_40_20",
+    "name": "Fittings",
+    "color": "#2c917c",
+    "elements": []
+  },
+  {
+    "code": "EF_40_30",
+    "name": "Furnishings",
+    "color": "#3ca5bd",
+    "elements": []
+  },
+  {
+    "code": "EF_40_40",
+    "name": "Equipment",
+    "color": "#59a12a",
+    "elements": []
+  },
+  {
+    "code": "EF_45",
+    "name": "Flora and fauna elements",
+    "color": "#dbdc27",
+    "elements": []
+  },
+  {
+    "code": "EF_45_10",
+    "name": "Planted elements",
+    "color": "#c1e144",
+    "elements": []
+  },
+  {
+    "code": "EF_45_20",
+    "name": "Grassed elements",
+    "color": "#8235a1",
+    "elements": []
+  },
+  {
+    "code": "EF_45_30",
+    "name": "Fauna elements",
+    "color": "#1967b1",
+    "elements": []
+  },
+  {
+    "code": "EF_45_75",
+    "name": "Fish and eel pass elements",
+    "color": "#2776cb",
+    "elements": []
+  },
+  {
+    "code": "EF_50",
+    "name": "Waste disposal functions",
+    "color": "#a21b63",
+    "elements": []
+  },
+  {
+    "code": "EF_50_10",
+    "name": "Gas waste collection",
+    "color": "#7d50dc",
+    "elements": []
+  },
+  {
+    "code": "EF_50_20",
+    "name": "Wet waste collection",
+    "color": "#5428e1",
+    "elements": []
+  },
+  {
+    "code": "EF_50_30",
+    "name": "Drainage collection",
+    "color": "#2bc92a",
+    "elements": []
+  },
+  {
+    "code": "EF_50_40",
+    "name": "Dry waste collection",
+    "color": "#2c5f94",
+    "elements": []
+  },
+  {
+    "code": "EF_50_50",
+    "name": "Gas waste treatment and disposal",
+    "color": "#3cc266",
+    "elements": []
+  },
+  {
+    "code": "EF_50_60",
+    "name": "Wet waste treatment and disposal",
+    "color": "#22cbdb",
+    "elements": []
+  },
+  {
+    "code": "EF_50_70",
+    "name": "Drainage treatment and disposal",
+    "color": "#b72e7c",
+    "elements": []
+  },
+  {
+    "code": "EF_50_75",
+    "name": "Wastewater treatment and disposal",
+    "color": "#1ee38e",
+    "elements": []
+  },
+  {
+    "code": "EF_50_80",
+    "name": "Dry waste treatment and disposal",
+    "color": "#32c37f",
+    "elements": []
+  },
+  {
+    "code": "EF_55",
+    "name": "Piped supply functions",
+    "color": "#ab0e17",
+    "elements": []
+  },
+  {
+    "code": "EF_55_05",
+    "name": "Gas extraction and treatment",
+    "color": "#b82f0f",
+    "elements": []
+  },
+  {
+    "code": "EF_55_10",
+    "name": "Liquid fuel extraction and treatment",
+    "color": "#b77217",
+    "elements": []
+  },
+  {
+    "code": "EF_55_15",
+    "name": "Water extraction and treatment",
+    "color": "#85c741",
+    "elements": []
+  },
+  {
+    "code": "EF_55_20",
+    "name": "Gas supply",
+    "color": "#b0c41c",
+    "elements": []
+  },
+  {
+    "code": "EF_55_30",
+    "name": "Fire extinguishing supply",
+    "color": "#18e363",
+    "elements": []
+  },
+  {
+    "code": "EF_55_40",
+    "name": "Steam supply",
+    "color": "#95219d",
+    "elements": []
+  },
+  {
+    "code": "EF_55_50",
+    "name": "Liquid fuel supply",
+    "color": "#e2cd3b",
+    "elements": []
+  },
+  {
+    "code": "EF_55_60",
+    "name": "Process liquid supply",
+    "color": "#e8c621",
+    "elements": []
+  },
+  {
+    "code": "EF_55_70",
+    "name": "Water supply",
+    "color": "#d1dd4f",
+    "elements": []
+  },
+  {
+    "code": "EF_55_90",
+    "name": "Piped solids supply",
+    "color": "#2a2aac",
+    "elements": []
+  },
+  {
+    "code": "EF_60",
+    "name": "Heating, cooling and refrigeration functions",
+    "color": "#20de9d",
+    "elements": []
+  },
+  {
+    "code": "EF_60_30",
+    "name": "Rail and paving heating",
+    "color": "#25dbea",
+    "elements": []
+  },
+  {
+    "code": "EF_60_40",
+    "name": "Space heating and cooling",
+    "color": "#37d386",
+    "elements": []
+  },
+  {
+    "code": "EF_60_60",
+    "name": "Refrigeration",
+    "color": "#1ce69c",
+    "elements": []
+  },
+  {
+    "code": "EF_60_80",
+    "name": "Drying",
+    "color": "#373bae",
+    "elements": []
+  },
+  {
+    "code": "EF_65",
+    "name": "Ventilation and air conditioning functions",
+    "color": "#2a9557",
+    "elements": []
+  },
+  {
+    "code": "EF_65_40",
+    "name": "Ventilation",
+    "color": "#31cde6",
+    "elements": []
+  },
+  {
+    "code": "EF_65_80",
+    "name": "Air conditioning",
+    "color": "#42bedf",
+    "elements": []
+  },
+  {
+    "code": "EF_70",
+    "name": "Electrical power and lighting functions",
+    "color": "#47d79d",
+    "elements": []
+  },
+  {
+    "code": "EF_70_10",
+    "name": "Electrical power generation",
+    "color": "#58ae26",
+    "elements": []
+  },
+  {
+    "code": "EF_70_30",
+    "name": "Electricity distribution and transmission",
+    "color": "#b2d957",
+    "elements": []
+  },
+  {
+    "code": "EF_70_80",
+    "name": "Lighting",
+    "color": "#2fb62d",
+    "elements": []
+  },
+  {
+    "code": "EF_75",
+    "name": "Communications, security, safety and protection functions",
+    "color": "#b52be6",
+    "elements": []
+  },
+  {
+    "code": "EF_75_10",
+    "name": "Communication",
+    "color": "#1fd03a",
+    "elements": []
+  },
+  {
+    "code": "EF_75_30",
+    "name": "Signalling",
+    "color": "#b139cf",
+    "elements": []
+  },
+  {
+    "code": "EF_75_40",
+    "name": "Security",
+    "color": "#4d88c7",
+    "elements": []
+  },
+  {
+    "code": "EF_75_50",
+    "name": "Safety and protection",
+    "color": "#51259f",
+    "elements": []
+  },
+  {
+    "code": "EF_75_60",
+    "name": "Environmental safety",
+    "color": "#2066ea",
+    "elements": []
+  },
+  {
+    "code": "EF_75_70",
+    "name": "Control and management",
+    "color": "#1bda5c",
+    "elements": []
+  },
+  {
+    "code": "EF_75_80",
+    "name": "Protection",
+    "color": "#2dc5d6",
+    "elements": []
+  },
+  {
+    "code": "EF_80",
+    "name": "Transport functions",
+    "color": "#5430ce",
+    "elements": []
+  },
+  {
+    "code": "EF_80_10",
+    "name": "Cable transport",
+    "color": "#b11917",
+    "elements": []
+  },
+  {
+    "code": "EF_80_20",
+    "name": "Conveyors",
+    "color": "#2d57b7",
+    "elements": []
+  },
+  {
+    "code": "EF_80_30",
+    "name": "Cranes and hoists",
+    "color": "#c87150",
+    "elements": []
+  },
+  {
+    "code": "EF_80_50",
+    "name": "Lifts",
+    "color": "#bf1dd5",
+    "elements": []
+  },
+  {
+    "code": "EF_80_70",
+    "name": "Rail tracks",
+    "color": "#3596af",
+    "elements": []
+  }
+]
