@@ -779,6 +779,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     bufferedConsole.current.updateProgress("Finalizing...", 95);
 
     await yieldToMainThread();
+    if (run !== latestRuleRun.current) return;
 
     // Update classifications state with new elements, only if changed
     setClassifications((prevClassifications) => {
@@ -874,6 +875,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       console.log(
         "No active rules found, skipping automatic rule application.",
       );
+      // A run that is still going must not store the results of a disabled rule
+      latestRuleRun.current++;
       // Clear any existing rule progress if no active rules
       bufferedConsole.current.clear();
     }
@@ -904,7 +907,9 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       }
       const matchingElements: SelectedElementInfo[] = [];
       const lookups = new Map<number, ModelOccurrenceLookup>();
-      for (const model of loadedModels) {
+      // Rules are only applied once a model is ready, so the preview waits for that too
+      const ready = loadedModels.some((m) => m.modelID != null && m.spatialTree != null);
+      for (const model of ready ? loadedModels : []) {
         if (model.modelID == null) continue;
         const modelID = model.modelID;
         const source = createModelCandidateSource(parser, modelID);

@@ -1601,6 +1601,15 @@ function MaterialsTreePanel({
 
   // Reveal a selected material or occurrence once per selection change
   const revealedElementRef = useRef<SelectedElementInfo | null>(null);
+  // A row clicked in this tree is in view already. The element may also be listed
+  // under another material, which must not open instead.
+  const selectFromTree = useCallback(
+    (selection: SelectedElementInfo) => {
+      revealedElementRef.current = selection;
+      selectElement(selection);
+    },
+    [selectElement],
+  );
   useEffect(() => {
     setLastSelectedElement(selectedElement);
     if (!selectedElement) {
@@ -1675,7 +1684,7 @@ function MaterialsTreePanel({
         parser={parser}
         namesVersion={namesVersion}
         selectedElement={selectedElement}
-        selectElement={selectElement}
+        selectElement={selectFromTree}
         toggleNodeExpansion={toggleNodeExpansion}
         hiddenModelIds={hiddenModelIds}
         toggleModelVisibility={toggleModelVisibility}

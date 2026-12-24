@@ -486,6 +486,16 @@ test("candidatesForRule filters by target while keeping undefined default unchan
     [],
   );
 
+  // elements never include entities that are no objects
+  const point = { expressID: 42, type: "IFCCARTESIANPOINT" };
+  assert.deepEqual(
+    await candidatesForRule(
+      { target: "elements", conditions: [{ property: "Ifc Class", operator: "equals", value: "IfcCartesianPoint" }] },
+      { ...source, elementsOfClasses: async () => [point] },
+    ),
+    [],
+  );
+
   // types = type objects only
   assert.deepEqual(
     (await candidatesForRule({ target: "types", conditions: nameCond }, source)).map((c) => c.expressID),
@@ -730,4 +740,35 @@ test("type object HasPropertySets and material property sets work end-to-end aga
   } finally {
     api.CloseModel(tempModel);
   }
+});
+
+test("conditions that do not exist on the target never match", async () => {
+  const wallType = makeProps({ ifcType: "IFCWALLTYPE" });
+  assert.equal(
+    await matchesRuleConditions(
+      { expressID: 20, type: "IFCWALLTYPE" },
+      [{ property: "ObjectType", operator: "notEquals", value: "x" }],
+      "all",
+      async () => wallType,
+      "types",
+    ),
+    false,
+  );
+
+  const material = materialToParsedProperties({
+    modelID: 0,
+    expressID: 30,
+    name: "Concrete",
+    propertySets: { MaterialOther: { X: "yes" } },
+  });
+  const matches = (property: string) =>
+    matchesRuleConditions(
+      { expressID: 30, type: "IFCMATERIAL" },
+      [{ property, operator: "equals", value: "yes" }],
+      "all",
+      async () => material,
+      "materials",
+    );
+  assert.equal(await matches("Material.X"), false);
+  assert.equal(await matches("MaterialOther.X"), true);
 });

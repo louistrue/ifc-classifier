@@ -118,10 +118,10 @@ export async function candidatesForRule(
   if (rule.target === "types") {
     return base.filter((el) => lookup.types.has(el.expressID));
   }
-  // target === "elements": occurrences only
-  return base.filter(
-    (el) => !lookup.types.has(el.expressID) && !lookup.materials.has(el.expressID),
-  );
+  // target === "elements": occurrences only. A class filter can also name
+  // entities that are no objects, such as IfcCartesianPoint.
+  const objectIDs = new Set((await source.objects()).map((el) => el.expressID));
+  return base.filter((el) => objectIDs.has(el.expressID) && !lookup.types.has(el.expressID));
 }
 
 /** Converts MaterialProperties into ParsedElementProperties for rule evaluation and ModelInfo. */
@@ -172,6 +172,8 @@ export function isInapplicableForTarget(
   property: string,
   target?: RuleTarget,
 ): boolean {
+  // Only occurrences have an ObjectType
+  if (target === "types") return property === "ObjectType";
   if (target !== "materials") return false;
   if (property === "Ifc Class" || property.includes(".")) return false;
   return !MATERIAL_ATTRIBUTES.has(property);
@@ -261,7 +263,7 @@ export function resolveConditionValue(
       }
     }
 
-    if (candidate === undefined) {
+    if (candidate === undefined && target !== "materials") {
       const lowerPset = psetName.toLowerCase();
       if (MATERIAL_GROUPS.includes(lowerPset)) {
         for (const [groupName, groupProps] of Object.entries(propertySets)) {
