@@ -4,14 +4,20 @@ import { after, before, test } from "node:test";
 import { IfcAPI, IFCWALL, IFCWINDOW } from "web-ifc";
 import {
   candidateClassesForRule,
+  candidatesForRule,
   evaluateConditionOperator,
   matchesRuleConditions,
+  materialMetaToParsedProperties,
+  materialToParsedProperties,
   resolveConditionValue,
+  type RuleCandidateSource,
 } from "../lib/rule-matcher";
 import {
   getAllElementProperties,
   type ParsedElementProperties,
 } from "../services/ifc-properties";
+import { readMaterialProperties } from "../services/material-index";
+import { propertyNames } from "../services/property-names";
 
 function makeProps(
   overrides: Partial<ParsedElementProperties> = {},
@@ -426,4 +432,302 @@ test("getAllElementProperties exposes typeName for typed elements and omits it w
   const wallId = api.GetLineIDsWithType(modelID, IFCWALL).get(0);
   const wallProps = await getAllElementProperties(api, modelID, wallId);
   assert.equal(wallProps.typeName, undefined);
+});
+
+test("candidatesForRule filters by target while keeping undefined default unchanged", async () => {
+  const allObjects = [
+    { expressID: 1, type: "IFCWALL" },
+    { expressID: 2, type: "IFCCOLUMN" },
+    { expressID: 10, type: "IFCWALLTYPE" },
+    { expressID: 11, type: "IFCCOLUMNTYPE" },
+  ];
+  const materials = [
+    { expressID: 30, name: "Concrete", category: "concrete", occurrences: Uint32Array.from([1]) },
+    { expressID: 31, name: "Steel", category: "steel", occurrences: Uint32Array.from([2]) },
+  ];
+  const source: RuleCandidateSource = {
+    elementsOfClasses: async (classes) => {
+      const set = new Set(classes);
+      return allObjects.filter((el) => set.has(el.type));
+    },
+    objects: async () => allObjects,
+    materials: async () => materials,
+    occurrenceLookup: async () => ({
+      types: new Map([
+        [10, Uint32Array.from([1])],
+        [11, Uint32Array.from([2])],
+      ]),
+      materials: new Map([
+        [30, Uint32Array.from([1])],
+        [31, Uint32Array.from([2])],
+      ]),
+    }),
+  };
+
+  const nameCond = [{ property: "Name", operator: "contains", value: "W" }];
+
+  // undefined = elements and types (unchanged default)
+  assert.deepEqual(
+    (await candidatesForRule({ conditions: nameCond }, source)).map((c) => c.expressID),
+    [1, 2, 10, 11],
+  );
+
+  // elements = occurrences only
+  assert.deepEqual(
+    (await candidatesForRule({ target: "elements", conditions: nameCond }, source)).map((c) => c.expressID),
+    [1, 2],
+  );
+  // elements with IfcWallType class filter matches nothing
+  assert.deepEqual(
+    await candidatesForRule(
+      { target: "elements", conditions: [{ property: "Ifc Class", operator: "equals", value: "IfcWallType" }] },
+      source,
+    ),
+    [],
+  );
+
+  // types = type objects only
+  assert.deepEqual(
+    (await candidatesForRule({ target: "types", conditions: nameCond }, source)).map((c) => c.expressID),
+    [10, 11],
+  );
+  // types with IfcWall class filter matches nothing; IfcWallType matches only the type
+  assert.deepEqual(
+    await candidatesForRule(
+      { target: "types", conditions: [{ property: "Ifc Class", operator: "equals", value: "IfcWall" }] },
+      source,
+    ),
+    [],
+  );
+  assert.deepEqual(
+    (await candidatesForRule(
+      { target: "types", conditions: [{ property: "Ifc Class", operator: "equals", value: "IfcWallType" }] },
+      source,
+    )).map((c) => c.expressID),
+    [10],
+  );
+
+  // materials = IfcMaterial only
+  assert.deepEqual(
+    (await candidatesForRule({ target: "materials", conditions: nameCond }, source)).map((c) => c.expressID),
+    [30, 31],
+  );
+  // materials with non-material Ifc Class filter returns empty
+  assert.deepEqual(
+    await candidatesForRule(
+      { target: "materials", conditions: [{ property: "Ifc Class", operator: "equals", value: "IfcWall" }] },
+      source,
+    ),
+    [],
+  );
+  // materials with IfcMaterial class filter returns all materials
+  assert.deepEqual(
+    (await candidatesForRule(
+      { target: "materials", conditions: [{ property: "Ifc Class", operator: "equals", value: "IfcMaterial" }] },
+      source,
+    )).map((c) => c.expressID),
+    [30, 31],
+  );
+});
+
+test("types target reads own attributes, own property sets, and both Name and Type Name", async () => {
+  const wallType = { expressID: 20, type: "IFCWALLTYPE" };
+  const typeProps = makeProps({
+    expressID: 20,
+    ifcType: "IFCWALLTYPE",
+    typeName: undefined,
+    attributes: { Name: { value: "EXT-Wall-240" }, PredefinedType: { value: "STANDARD" } },
+    propertySets: {
+      "Element Attributes": { Name: "EXT-Wall-240", PredefinedType: "STANDARD" },
+      Pset_WallCommon: { IsExternal: true },
+    },
+  });
+  const load = async () => typeProps;
+
+  // Under target: "types", both Name and Type Name read the type's own Name
+  assert.equal(
+    await matchesRuleConditions(
+      wallType,
+      [{ property: "Name", operator: "contains", value: "EXT-Wall" }],
+      "all",
+      load,
+      "types",
+    ),
+    true,
+  );
+  assert.equal(
+    await matchesRuleConditions(
+      wallType,
+      [{ property: "Type Name", operator: "equals", value: "EXT-Wall-240" }],
+      "all",
+      load,
+      "types",
+    ),
+    true,
+  );
+  assert.equal(
+    await matchesRuleConditions(
+      wallType,
+      [{ property: "Pset_WallCommon.IsExternal", operator: "equals", value: true }],
+      "all",
+      load,
+      "types",
+    ),
+    true,
+  );
+
+  // Under default target (undefined), Type Name on a type object stays undefined (unchanged default)
+  assert.equal(
+    await matchesRuleConditions(
+      wallType,
+      [{ property: "Type Name", operator: "contains", value: "EXT-Wall" }],
+      "all",
+      load,
+      undefined,
+    ),
+    false,
+  );
+});
+
+test("materials target matches Name, Description, Category, material PSets, and ignores nonsensical conditions", async () => {
+  const mat = { expressID: 30, type: "IFCMATERIAL" };
+  const matProps = materialToParsedProperties({
+    modelID: 0,
+    expressID: 30,
+    name: "Concrete C30/37",
+    description: "Structural ready-mix",
+    category: "Concrete",
+    propertySets: {
+      Pset_MaterialCommon: { MassDensity: 2400 },
+      Pset_MaterialThermal: { ThermalConductivity: 1.8 },
+    },
+  });
+  const load = async () => matProps;
+
+  assert.equal(
+    await matchesRuleConditions(
+      mat,
+      [
+        { property: "Name", operator: "contains", value: "C30" },
+        { property: "Description", operator: "contains", value: "structural" },
+        { property: "Category", operator: "equals", value: "concrete" },
+        { property: "Pset_MaterialCommon.MassDensity", operator: "greaterThan", value: 2000 },
+      ],
+      "all",
+      load,
+      "materials",
+    ),
+    true,
+  );
+
+  // Inapplicable conditions do not match materials (even with notEquals) and do not load properties
+  let loaded = false;
+  const trackLoad = async () => {
+    loaded = true;
+    return matProps;
+  };
+  for (const prop of ["Type Name", "ObjectType", "GlobalId", "Tag", "PredefinedType"]) {
+    assert.equal(
+      await matchesRuleConditions(
+        mat,
+        [{ property: prop, operator: "notEquals", value: "anything" }],
+        "all",
+        trackLoad,
+        "materials",
+      ),
+      false,
+      `${prop} notEquals must not match materials`,
+    );
+  }
+  assert.equal(loaded, false);
+
+  // In an OR rule, an inapplicable condition does not prevent a valid branch from matching
+  assert.equal(
+    await matchesRuleConditions(
+      mat,
+      [
+        { property: "Type Name", operator: "notEquals", value: "anything" },
+        { property: "Category", operator: "equals", value: "Concrete" },
+      ],
+      "any",
+      load,
+      "materials",
+    ),
+    true,
+  );
+
+  // Metadata-only helper exposes Name, Description, Category without worker property call
+  const metaProps = materialMetaToParsedProperties(0, {
+    expressID: 30,
+    name: "Steel",
+    category: "Metal",
+    occurrences: Uint32Array.from([]),
+  });
+  assert.equal(resolveConditionValue("Name", mat, metaProps, "materials").value, "Steel");
+  assert.equal(resolveConditionValue("Category", mat, metaProps, "materials").value, "Metal");
+  assert.equal(resolveConditionValue("Description", mat, metaProps, "materials").value, undefined);
+});
+
+test("type object HasPropertySets and material property sets work end-to-end against IFC4", async () => {
+  const ifc = [
+    "ISO-10303-21;",
+    "HEADER;",
+    "FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');",
+    "FILE_NAME('t.ifc','2026-01-01T00:00:00',(''),(''),'','','');",
+    "FILE_SCHEMA(('IFC4'));",
+    "ENDSEC;",
+    "DATA;",
+    "#1=IFCPERSON($,'A',$,$,$,$,$,$);",
+    "#2=IFCORGANIZATION($,'O',$,$,$);",
+    "#3=IFCPERSONANDORGANIZATION(#1,#2,$);",
+    "#4=IFCAPPLICATION(#2,'1','x','x');",
+    "#5=IFCOWNERHISTORY(#3,#4,$,.ADDED.,$,$,$,1);",
+    "#10=IFCPROJECT('0YvctVUKr0kugbFTf53O9L',#5,'P',$,$,$,$,$,$);",
+    "#11=IFCPROPERTYSINGLEVALUE('FireRating',$,IFCLABEL('REI 90'),$);",
+    "#12=IFCPROPERTYSET('0YvctVUKr0kugbFTf53O9M',#5,'Pset_WallCommon',$,(#11));",
+    "#20=IFCWALLTYPE('0YvctVUKr0kugbFTf53O9N',#5,'EXT-240',$,$,(#12),$,$,$,.STANDARD.);",
+    "#30=IFCMATERIAL('Concrete','Structural','Concrete');",
+    "#31=IFCPROPERTYSINGLEVALUE('MassDensity',$,IFCREAL(2400.),$);",
+    "#32=IFCMATERIALPROPERTIES('Pset_MaterialCommon',$,(#31),#30);",
+    "ENDSEC;",
+    "END-ISO-10303-21;",
+  ].join("\n");
+
+  const tempModel = api.OpenModel(new TextEncoder().encode(ifc));
+  try {
+    const typeProps = await getAllElementProperties(api, tempModel, 20);
+    assert.equal(typeProps.propertySets["Pset_WallCommon"]?.FireRating, "REI 90");
+    assert.equal(
+      await matchesRuleConditions(
+        { expressID: 20, type: "IFCWALLTYPE" },
+        [
+          { property: "Type Name", operator: "equals", value: "EXT-240" },
+          { property: "Pset_WallCommon.FireRating", operator: "equals", value: "REI 90" },
+        ],
+        "all",
+        async () => typeProps,
+        "types",
+      ),
+      true,
+    );
+
+    const matProps = materialToParsedProperties(await readMaterialProperties(api, tempModel, 30));
+    assert.equal(
+      await matchesRuleConditions(
+        { expressID: 30, type: "IFCMATERIAL" },
+        [
+          { property: "Category", operator: "equals", value: "Concrete" },
+          { property: "Pset_MaterialCommon.MassDensity", operator: "equals", value: 2400 },
+        ],
+        "all",
+        async () => matProps,
+        "materials",
+      ),
+      true,
+    );
+
+    assert.ok(propertyNames(api, tempModel).includes("Pset_MaterialCommon.MassDensity"));
+  } finally {
+    api.CloseModel(tempModel);
+  }
 });

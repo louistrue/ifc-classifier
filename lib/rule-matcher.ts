@@ -1,5 +1,9 @@
+import type { ModelElement } from "../services/ifc-parser";
 import { isModelClosedError } from "../services/ifc-parser-client";
 import type { ParsedElementProperties } from "../services/ifc-properties";
+import type { MaterialProperties, ModelMaterial } from "../services/material-index";
+import type { ModelOccurrenceLookup } from "./expand-occurrences";
+import type { RuleTarget } from "./rule-json";
 
 export interface RuleConditionLike {
   property: string;
@@ -15,6 +19,21 @@ export interface RuleElementLike {
 export interface RuleCandidateInput {
   conditions: RuleConditionLike[];
   matchType?: "all" | "any";
+  target?: RuleTarget;
+}
+
+export interface RuleCandidate {
+  expressID: number;
+  type: string;
+  /** Present for IfcMaterial candidates so Name/Description/Category need no worker call. */
+  material?: ModelMaterial;
+}
+
+export interface RuleCandidateSource {
+  elementsOfClasses: (classes: string[]) => Promise<ModelElement[]>;
+  objects: () => Promise<ModelElement[]>;
+  materials: () => Promise<ModelMaterial[]>;
+  occurrenceLookup: () => Promise<ModelOccurrenceLookup>;
 }
 
 /**
@@ -61,6 +80,103 @@ const MATERIAL_GROUPS = [
   "materialinfo",
 ];
 
+const MATERIAL_ATTRIBUTES = new Set(["Name", "Description", "Category"]);
+
+/**
+ * Selects the candidate objects for a rule in one model, respecting both
+ * `rule.target` and class pre-filtering. Shared by Apply and Preview so both
+ * evaluate the exact same set of objects.
+ */
+export async function candidatesForRule(
+  rule: RuleCandidateInput,
+  source: RuleCandidateSource,
+): Promise<RuleCandidate[]> {
+  const candidateClasses = candidateClassesForRule(rule);
+
+  if (rule.target === "materials") {
+    if (candidateClasses !== null && !candidateClasses.includes("IFCMATERIAL")) {
+      return [];
+    }
+    const materials = await source.materials();
+    return materials.map((material) => ({
+      expressID: material.expressID,
+      type: "IFCMATERIAL",
+      material,
+    }));
+  }
+
+  const base =
+    candidateClasses !== null
+      ? await source.elementsOfClasses(candidateClasses)
+      : await source.objects();
+
+  if (rule.target === undefined) {
+    return base;
+  }
+
+  const lookup = await source.occurrenceLookup();
+  if (rule.target === "types") {
+    return base.filter((el) => lookup.types.has(el.expressID));
+  }
+  // target === "elements": occurrences only
+  return base.filter(
+    (el) => !lookup.types.has(el.expressID) && !lookup.materials.has(el.expressID),
+  );
+}
+
+/** Converts MaterialProperties into ParsedElementProperties for rule evaluation and ModelInfo. */
+export function materialToParsedProperties(
+  props: MaterialProperties,
+): ParsedElementProperties {
+  const attributes: Record<string, unknown> = {
+    Name: props.name,
+    ...(props.description !== undefined ? { Description: props.description } : {}),
+    ...(props.category !== undefined ? { Category: props.category } : {}),
+  };
+  return {
+    modelID: props.modelID,
+    expressID: props.expressID,
+    ifcType: "IFCMATERIAL",
+    attributes,
+    propertySets: {
+      "Element Attributes": attributes,
+      ...props.propertySets,
+    },
+  };
+}
+
+/** Lightweight ParsedElementProperties from ModelMaterial metadata (no property sets). */
+export function materialMetaToParsedProperties(
+  modelID: number,
+  material: ModelMaterial,
+): ParsedElementProperties {
+  return materialToParsedProperties({
+    modelID,
+    expressID: material.expressID,
+    name: material.name,
+    ...(material.description !== undefined ? { description: material.description } : {}),
+    ...(material.category !== undefined ? { category: material.category } : {}),
+    propertySets: {},
+  });
+}
+
+/** True when any condition on a materials rule reads a dotted material property set. */
+export function needsMaterialPropertySets(
+  conditions: readonly RuleConditionLike[],
+): boolean {
+  return conditions.some((c) => c.property.includes("."));
+}
+
+/** True when a condition property does not exist on the given rule target. */
+export function isInapplicableForTarget(
+  property: string,
+  target?: RuleTarget,
+): boolean {
+  if (target !== "materials") return false;
+  if (property === "Ifc Class" || property.includes(".")) return false;
+  return !MATERIAL_ATTRIBUTES.has(property);
+}
+
 function unwrapValue(value: unknown): unknown {
   if (typeof value === "object" && value !== null && "value" in value) {
     return (value as { value: unknown }).value;
@@ -82,16 +198,23 @@ function convertToBoolean(val: unknown): boolean | undefined {
 }
 
 /**
- * Resolves a rule condition property for an element.
- * Returns `{ valid: false }` for malformed dotted property names.
+ * Resolves a rule condition property for an element, type, or material.
+ * Returns `{ valid: false }` for malformed dotted property names and
+ * `{ valid: true, value: undefined, inapplicable: true }` for properties that
+ * make no sense on the rule's target.
  */
 export function resolveConditionValue(
   property: string,
   element: RuleElementLike,
   itemProps: ParsedElementProperties | null,
-): { valid: boolean; value: unknown } {
+  target?: RuleTarget,
+): { valid: boolean; value: unknown; inapplicable?: boolean } {
   if (property === "Ifc Class") {
     return { valid: true, value: element.type };
+  }
+
+  if (isInapplicableForTarget(property, target)) {
+    return { valid: true, value: undefined, inapplicable: true };
   }
 
   if (!itemProps) {
@@ -99,11 +222,22 @@ export function resolveConditionValue(
   }
 
   if (property === "Type Name") {
+    if (target === "types") {
+      const attributes =
+        itemProps.attributes || itemProps.propertySets?.["Element Attributes"];
+      const rawName = attributes?.Name;
+      return {
+        valid: true,
+        value: rawName !== undefined ? unwrapValue(rawName) : undefined,
+      };
+    }
     return { valid: true, value: itemProps.typeName };
   }
 
   if (property.includes(".")) {
-    const [psetName, propName] = property.split(".");
+    const dot = property.indexOf(".");
+    const psetName = property.slice(0, dot);
+    const propName = property.slice(dot + 1);
     if (!psetName || !propName) {
       return { valid: false, value: undefined };
     }
@@ -112,7 +246,7 @@ export function resolveConditionValue(
     let candidate: unknown = propertySets[psetName]?.[propName];
 
     // Type-derived property sets carry a "(from Type: …)" suffix
-    if (candidate === undefined) {
+    if (candidate === undefined && target !== "materials") {
       for (const [groupName, groupProps] of Object.entries(propertySets)) {
         if (
           groupName === psetName ||
@@ -149,7 +283,7 @@ export function resolveConditionValue(
     };
   }
 
-  // Direct occurrence attributes (ObjectType stays literal without falling back to typeName)
+  // Direct attributes (ObjectType stays literal without falling back to typeName)
   const attributes =
     itemProps.attributes || itemProps.propertySets?.["Element Attributes"];
   if (attributes && attributes[property] !== undefined) {
@@ -252,19 +386,26 @@ export function evaluateConditionOperator(
 }
 
 /**
- * Checks whether an element satisfies a list of rule conditions.
- * Properties are loaded lazily at most once per element and skipped for "Ifc Class".
+ * Checks whether an element, type, or material satisfies a list of rule conditions.
+ * Properties are loaded lazily at most once per candidate and skipped for "Ifc Class"
+ * and inapplicable conditions.
  */
 export async function matchesRuleConditions(
   element: RuleElementLike,
   conditions: RuleConditionLike[],
   matchType: "all" | "any",
   getProperties: () => Promise<ParsedElementProperties | null>,
+  target?: RuleTarget,
 ): Promise<boolean> {
   let itemProps: ParsedElementProperties | null = null;
   let propsLoaded = false;
 
   for (const condition of conditions) {
+    if (isInapplicableForTarget(condition.property, target)) {
+      if (matchType === "all") return false;
+      continue;
+    }
+
     if (condition.property !== "Ifc Class" && !propsLoaded) {
       propsLoaded = true;
       try {
@@ -290,10 +431,16 @@ export async function matchesRuleConditions(
       condition.property,
       element,
       itemProps,
+      target,
     );
+    if (resolved.inapplicable) {
+      if (matchType === "all") return false;
+      continue;
+    }
     if (!resolved.valid) {
       console.warn("Invalid Pset property format:", condition.property);
-      return false;
+      if (matchType === "all") return false;
+      continue;
     }
 
     const conditionMet = evaluateConditionOperator(
@@ -304,7 +451,8 @@ export async function matchesRuleConditions(
     );
     if (conditionMet === null) {
       console.warn("Unsupported operator:", condition.operator);
-      return false;
+      if (matchType === "all") return false;
+      continue;
     }
 
     if (matchType === "all") {

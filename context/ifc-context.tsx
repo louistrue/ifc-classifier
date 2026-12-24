@@ -12,7 +12,7 @@ import React, {
 } from "react";
 import { ElementSet } from "@/lib/element-set";
 import { mapInGroups } from "@/lib/map-in-groups";
-import { parseRulesFromJson } from "@/lib/rule-json";
+import { parseRulesFromJson, type RuleTarget } from "@/lib/rule-json";
 import {
   candidateClassesForRule,
   matchesRuleConditions,
@@ -52,6 +52,7 @@ export interface Rule {
   description: string;
   conditions: RuleCondition[];
   matchType?: "all" | "any"; // how to combine conditions (AND/OR)
+  target?: RuleTarget; // undefined = elements and types (default)
   classificationCode: string;
   active: boolean;
 }

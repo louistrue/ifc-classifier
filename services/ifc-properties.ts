@@ -445,6 +445,40 @@ export async function getAllElementProperties(
         console.warn("Failed to get property sets:", e);
     }
 
+    // Get own HasPropertySets when the entity is itself an IfcTypeObject
+    try {
+        if (element.HasPropertySets && Array.isArray(element.HasPropertySets)) {
+            for (const psetRef of element.HasPropertySets) {
+                let pset = null;
+
+                if (psetRef?.value !== undefined && typeof psetRef.value === "number") {
+                    try {
+                        pset = await ifcApi.GetLine(modelID, psetRef.value, true);
+                    } catch {
+                        continue;
+                    }
+                } else if (psetRef && typeof psetRef === "object" && psetRef.Name?.value) {
+                    pset = psetRef;
+                }
+
+                if (pset && pset.Name?.value) {
+                    const psetName = pset.Name.value;
+                    const psetType = ifcApi.GetNameFromTypeCode(pset.type);
+                    const upperType = psetType?.toUpperCase();
+
+                    if (upperType === "IFCPROPERTYSET" || upperType === "IFCELEMENTQUANTITY") {
+                        const properties = await processPropertySet(ifcApi, modelID, pset);
+                        if (Object.keys(properties).length > 0) {
+                            propertySets[psetName] = properties;
+                        }
+                    }
+                }
+            }
+        }
+    } catch (e) {
+        console.warn("Failed to get own type property sets:", e);
+    }
+
     // Get type property sets
     let resolvedTypeName: string | undefined;
     try {
@@ -526,9 +560,11 @@ export async function getAllElementProperties(
 
     // Get material properties
     try {
-        const materials = relatedIds(ifcApi, modelID, "types", expressID)
-            .flatMap((type) => relatedIds(ifcApi, modelID, "materials", type))
-            .map((id) => ifcApi.GetLine(modelID, id, true));
+        const relatedTypes = relatedIds(ifcApi, modelID, "types", expressID);
+        const materialIds = relatedTypes.length > 0
+            ? relatedTypes.flatMap((type) => relatedIds(ifcApi, modelID, "materials", type))
+            : relatedIds(ifcApi, modelID, "materials", expressID);
+        const materials = materialIds.map((id) => ifcApi.GetLine(modelID, id, true));
 
 
         if (materials && Array.isArray(materials)) {

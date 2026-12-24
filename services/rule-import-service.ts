@@ -38,9 +38,9 @@ function findConditionColumns(header: string[]) {
  * Parse and validate an Excel file into Rule objects.
  *
  * Expected format (header row in first sheet):
- * id | name | description | classificationCode | active | [matchType] | property1 | operator1 | value1 | ...
+ * id | name | description | classificationCode | active | [matchType] | [target] | property1 | operator1 | value1 | ...
  *
- * Older exports omit the matchType column. Uses the same validator as JSON import.
+ * Older exports omit matchType and target. Uses the same validator as JSON import.
  */
 export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
   const buffer = await file.arrayBuffer();
@@ -71,6 +71,7 @@ export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
   const idIdx = idx("id");
   const descriptionIdx = idx("description");
   const matchTypeIdx = idx("matchType");
+  const targetIdx = header.findIndex((h) => h.toLowerCase() === "target");
   const conditionColumns = findConditionColumns(header);
 
   const rawRules: unknown[] = [];
@@ -108,6 +109,12 @@ export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
         ? String(rawMatchType).trim().toLowerCase()
         : "all";
 
+    const rawTarget = targetIdx !== -1 ? row[targetIdx] : undefined;
+    const target =
+      targetIdx !== -1 && !isEmptyCell(rawTarget)
+        ? String(rawTarget).trim().toLowerCase()
+        : undefined;
+
     const conditions: Array<{ property: unknown; operator: unknown; value: unknown }> = [];
     for (const columns of conditionColumns) {
       const property = row[columns.property];
@@ -130,6 +137,7 @@ export async function parseRulesFromExcel(file: File): Promise<Rule[]> {
       classificationCode,
       active,
       matchType,
+      ...(target !== undefined ? { target } : {}),
       conditions,
     });
   }
