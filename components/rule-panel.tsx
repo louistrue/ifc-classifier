@@ -53,7 +53,11 @@ import {
   ArchiveRestore,
   AlertTriangle,
   CopyPlus,
+  Download,
+  Upload,
+  X,
 } from "lucide-react";
+import { RuleImportError } from "@/lib/rule-json";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -141,6 +145,7 @@ export function RulePanel() {
 
   const [isConfirmRemoveRuleOpen, setIsConfirmRemoveRuleOpen] = useState(false);
   const [ruleToRemove, setRuleToRemove] = useState<Rule | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
 
   // Default eBKP-H rules state
   const [defaultEBKPHRules, setDefaultEBKPHRules] = useState<Rule[]>([]);
@@ -270,23 +275,42 @@ export function RulePanel() {
 
   const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
+    setImportError(null);
     const reader = new FileReader();
     reader.onload = (ev) => {
       const text = ev.target?.result;
       if (typeof text === "string") {
-        importRulesFromJson(text);
+        try {
+          importRulesFromJson(text);
+        } catch (error) {
+          console.error("Failed to import rules:", error);
+          const code =
+            error instanceof RuleImportError ? error.code : "INVALID_RULE";
+          setImportError(t(`rules.importErrors.${code}`));
+        }
       }
     };
+    reader.onerror = () => {
+      setImportError(t("rules.importErrors.READ_FAILED"));
+    };
     reader.readAsText(file);
-    e.target.value = "";
   };
 
-  const handleImportExcel = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImportExcel = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    importRulesFromExcel(file);
     e.target.value = "";
+    if (!file) return;
+    setImportError(null);
+    try {
+      await importRulesFromExcel(file);
+    } catch (error) {
+      console.error("Failed to import rules from Excel:", error);
+      const code =
+        error instanceof RuleImportError ? error.code : "EXCEL_FAILED";
+      setImportError(t(`rules.importErrors.${code}`));
+    }
   };
 
   const handleSaveRule = () => {
@@ -415,9 +439,27 @@ export function RulePanel() {
 
   return (
     <div className="space-y-6 h-full flex flex-col">
-      <div className="flex justify-between items-center shrink-0">
+      <div className="flex flex-wrap justify-between items-center gap-2 shrink-0">
         <h3 className="text-lg font-medium">{t('rulesEngine')}</h3>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          {rules.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-8 gap-1.5">
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{t('buttons.saveToFile')}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={handleExportJson}>
+                  JSON
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleExportExcel}>
+                  Excel
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="sm" className="p-1.5 h-auto">
@@ -466,7 +508,7 @@ export function RulePanel() {
               </DropdownMenuLabel>
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
-                  <FileOutput className="mr-2 h-4 w-4" /> {t('buttons.export')}
+                  <FileOutput className="mr-2 h-4 w-4" /> {t('buttons.saveToFile')}
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
                   <DropdownMenuItem onClick={handleExportJson}>
@@ -479,7 +521,7 @@ export function RulePanel() {
               </DropdownMenuSub>
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
-                  <ArchiveRestore className="mr-2 h-4 w-4" /> {t('buttons.load')}
+                  <ArchiveRestore className="mr-2 h-4 w-4" /> {t('buttons.loadFromFile')}
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
                   <DropdownMenuItem
@@ -517,6 +559,26 @@ export function RulePanel() {
         </div>
       </div>
 
+      {importError && (
+        <div
+          role="alert"
+          className="bg-destructive/10 text-destructive px-3 py-2 rounded-md text-sm flex items-start justify-between gap-2 shrink-0"
+        >
+          <div className="flex items-start gap-2 min-w-0">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+            <span className="break-words">{importError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setImportError(null)}
+            className="text-destructive/70 hover:text-destructive shrink-0"
+            aria-label={t('buttons.dismiss')}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
       <AutocompleteInput
         value={searchQuery}
         onChange={setSearchQuery}
@@ -534,7 +596,7 @@ export function RulePanel() {
           <p className="text-sm text-foreground/60 mb-4">
             {t('createRulesDescription')}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {isLoadingEBKPHRules ? (
               <Button disabled>{t('rules.loadingEbkph')}</Button>
             ) : errorLoadingEBKPHRules ? (
@@ -551,6 +613,32 @@ export function RulePanel() {
             ) : (
               <Button disabled>{t('rules.noEbkphFound')}</Button>
             )}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className="gap-1.5">
+                  <Upload className="w-4 h-4" />
+                  <span>{t('buttons.loadFromFile')}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="center">
+                <DropdownMenuItem
+                  onSelect={(e) => {
+                    e.preventDefault();
+                    triggerImport();
+                  }}
+                >
+                  JSON
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={(e) => {
+                    e.preventDefault();
+                    triggerExcelImport();
+                  }}
+                >
+                  Excel
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       ) : filteredRules.length === 0 ? (
@@ -684,14 +772,43 @@ export function RulePanel() {
         </div>
       )}
 
-      <div className="flex justify-center mt-4">
+      <div className="flex flex-wrap items-center justify-center gap-2 mt-4 shrink-0">
         <Button
           variant="outline"
           size="icon"
           onClick={() => openNewRuleDialog()}
+          title={t('rules.addNew')}
         >
           <Plus className="h-5 w-5" />
         </Button>
+        {rules.length > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="h-10 gap-1.5">
+                <Upload className="w-4 h-4" />
+                <span>{t('buttons.loadFromFile')}</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="center">
+              <DropdownMenuItem
+                onSelect={(e) => {
+                  e.preventDefault();
+                  triggerImport();
+                }}
+              >
+                JSON
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onSelect={(e) => {
+                  e.preventDefault();
+                  triggerExcelImport();
+                }}
+              >
+                Excel
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
 
       {editingRule && (
@@ -898,11 +1015,16 @@ export function RulePanel() {
                 </div>
               </div>
             </div>
-            <DialogFooter className="pt-2 pb-1 flex justify-center sm:justify-end gap-3">
-              <DialogClose asChild>
-                <Button variant="outline">{t('buttons.cancel')}</Button>
-              </DialogClose>
-              <Button onClick={handleSaveRule}>{t('buttons.saveRule')}</Button>
+            <DialogFooter className="pt-2 pb-1 flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <p className="text-xs text-muted-foreground">
+                {t('rules.sessionOnlyHint')}
+              </p>
+              <div className="flex justify-center sm:justify-end gap-3 shrink-0">
+                <DialogClose asChild>
+                  <Button variant="outline">{t('buttons.cancel')}</Button>
+                </DialogClose>
+                <Button onClick={handleSaveRule}>{t('buttons.saveRule')}</Button>
+              </div>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -1118,7 +1240,7 @@ export function RulePanel() {
       )}
       <input
         type="file"
-        accept="application/json"
+        accept=".json,application/json"
         ref={fileInputRef}
         onChange={handleImportJson}
         className="hidden"

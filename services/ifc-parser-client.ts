@@ -38,6 +38,7 @@ export class IfcParser {
   private batches = new Map<number, Batch>();
   private names = new Map<number, Promise<string[]>>();
   private classIndexes = new Map<number, Promise<ClassIndex>>();
+  private elementNameCache = new Map<number, Map<number, string | null>>();
   private materialIndexes = new Map<number, Promise<CachedMaterialIndex>>();
   private materialProps = new Map<number, Map<number, Promise<MaterialProperties>>>();
 
@@ -97,6 +98,54 @@ export class IfcParser {
     return this.once(this.classIndexes, modelID, () => this.call("classIndex", modelID));
   }
 
+  /** Returns the cached Name of an element, null if known absent, or undefined if not yet fetched. */
+  cachedElementName(modelID: number, expressID: number): string | null | undefined {
+    return this.elementNameCache.get(modelID)?.get(expressID);
+  }
+
+  /** Reads and caches element Names per model; drops late results if the model closes in flight. */
+  async elementNames(modelID: number, expressIDs: number[]): Promise<Map<number, string | null>> {
+    let cache = this.elementNameCache.get(modelID);
+    const missing: number[] = [];
+    const seen = new Set<number>();
+    for (const id of expressIDs) {
+      if (seen.has(id) || cache?.has(id)) continue;
+      seen.add(id);
+      missing.push(id);
+    }
+
+    if (missing.length > 0) {
+      if (!cache) {
+        cache = new Map();
+        this.elementNameCache.set(modelID, cache);
+      }
+      const targetCache = cache;
+      let fetched: (string | null)[];
+      try {
+        fetched = await this.call("elementNames", modelID, missing);
+      } catch (error) {
+        if (this.elementNameCache.get(modelID) === targetCache && targetCache.size === 0) {
+          this.elementNameCache.delete(modelID);
+        }
+        throw error;
+      }
+      if (this.elementNameCache.get(modelID) !== targetCache) {
+        return new Map();
+      }
+      missing.forEach((id, index) => {
+        targetCache.set(id, fetched[index] ?? null);
+      });
+    }
+
+    const result = new Map<number, string | null>();
+    if (cache) {
+      for (const id of expressIDs) {
+        if (cache.has(id)) result.set(id, cache.get(id)!);
+      }
+    }
+    return result;
+  }
+
   materials(modelID: number): Promise<ModelMaterial[]> {
     return this.readMaterialIndex(modelID).then(({ materials }) => materials);
   }
@@ -141,6 +190,7 @@ export class IfcParser {
   close(modelID: number) {
     this.names.delete(modelID);
     this.classIndexes.delete(modelID);
+    this.elementNameCache.delete(modelID);
     this.materialIndexes.delete(modelID);
     this.materialProps.delete(modelID);
 

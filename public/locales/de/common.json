@@ -126,6 +126,9 @@
     "clearFromAll": "Aus allen Klassifizierungen entfernen",
     "export": "Exportieren",
     "load": "Laden",
+    "saveToFile": "Als Datei speichern",
+    "loadFromFile": "Aus Datei laden",
+    "dismiss": "Schließen",
     "loading": "Wird geladen...",
     "removeAllClassifications": "Alle Klassifizierungen entfernen",
     "loadUniclass": "Uniclass Pr laden ({{count}})",
@@ -133,7 +136,6 @@
     "loadingUniclassTable": "Uniclass {{code}} ({{name}}) wird geladen...",
     "uniclassTableError": "Uniclass {{code}} ({{name}}) konnte nicht geladen werden: {{message}}",
     "retry": "Erneut versuchen",
-    "dismiss": "Schließen",
     "loadEbkph": "eBKP-H laden ({{count}})",
     "noUniclassFound": "Keine Uniclass Pr Elemente gefunden.",
     "noEbkphFound": "Keine eBKP-H Elemente gefunden.",
@@ -195,6 +197,8 @@
       "types": "Typen"
     },
     "types": {
+      "noMatches": "Keine Klasse und kein Typ entspricht Ihrer Suche.",
+      "noTypedClasses": "In diesem Modell hat kein Element einen Typ. Schalten Sie Power-User ein, um alle Klassen zu sehen.",
       "noTypeGroup": "(Kein Typ)",
       "powerUser": "Power-User",
       "powerUserOn": "Zeigt alle IFC-Klassen einschließlich derer ohne Typdefinitionen an",
@@ -298,7 +302,16 @@
     "noClassificationFound": "Keine Klassifizierung gefunden. Tippen Sie, um zu erstellen.",
     "createNewClassification": "Neue Klassifizierung \"{{value}}\" erstellen",
     "searchPlaceholder": "Regeln durchsuchen...",
-    "noSearchResults": "Keine Regeln entsprechen Ihrer Suche."
+    "noSearchResults": "Keine Regeln entsprechen Ihrer Suche.",
+    "sessionOnlyHint": "Regeln bleiben nur in dieser Sitzung erhalten. Nutzen Sie \"Als Datei speichern\" für JSON oder Excel.",
+    "importErrors": {
+      "INVALID_JSON": "Die ausgewählte Datei enthält kein gültiges JSON. Bestehende Regeln wurden beibehalten.",
+      "NOT_ARRAY": "Die Regeldatei muss ein JSON-Array mit Regeln enthalten. Bestehende Regeln wurden beibehalten.",
+      "EMPTY_RULES": "Die Datei enthält keine Regeln. Bestehende Regeln wurden beibehalten.",
+      "INVALID_RULE": "Die Regeldatei entspricht nicht dem erwarteten Regelformat. Bestehende Regeln wurden beibehalten.",
+      "READ_FAILED": "Die ausgewählte Datei konnte nicht gelesen werden. Bestehende Regeln wurden beibehalten.",
+      "EXCEL_FAILED": "Die Excel-Regeldatei konnte nicht importiert werden. Bestehende Regeln wurden beibehalten."
+    }
   },
   "models": {
     "confirmRemoval": "Löschen bestätigen",

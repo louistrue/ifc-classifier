@@ -126,6 +126,9 @@
         "clearFromAll": "Effacer de toutes les classifications",
         "export": "Exporter",
         "load": "Charger",
+        "saveToFile": "Enregistrer dans un fichier",
+        "loadFromFile": "Charger depuis un fichier",
+        "dismiss": "Fermer",
         "loading": "Chargement...",
         "removeAllClassifications": "Supprimer toutes les classifications",
         "loadUniclass": "Charger Uniclass Pr ({{count}})",
@@ -133,7 +136,6 @@
         "loadingUniclassTable": "Chargement d'Uniclass {{code}} ({{name}})...",
         "uniclassTableError": "Échec du chargement d'Uniclass {{code}} ({{name}}) : {{message}}",
         "retry": "Réessayer",
-        "dismiss": "Fermer",
         "loadEbkph": "Charger eBKP-H ({{count}})",
         "noUniclassFound": "Aucun élément Uniclass Pr trouvé.",
         "noEbkphFound": "Aucun élément eBKP-H trouvé.",
@@ -195,6 +197,8 @@
             "types": "Types"
         },
         "types": {
+            "noMatches": "Aucune classe et aucun type ne correspond à votre recherche.",
+            "noTypedClasses": "Aucun élément de ce modèle n'a de type. Activez Utilisateur Avancé pour voir toutes les classes.",
             "noTypeGroup": "(Aucun Type)",
             "powerUser": "Utilisateur Avancé",
             "powerUserOn": "Affichage de toutes les classes IFC y compris celles sans définitions de type",
@@ -296,7 +300,16 @@
         "noClassificationFound": "Aucune classification trouvée. Tapez pour créer.",
         "createNewClassification": "Créer une nouvelle classification \"{{value}}\"",
         "searchPlaceholder": "Rechercher des règles...",
-        "noSearchResults": "Aucune règle ne correspond à votre recherche."
+        "noSearchResults": "Aucune règle ne correspond à votre recherche.",
+        "sessionOnlyHint": "Les règles restent uniquement dans cette session. Utilisez « Enregistrer dans un fichier » pour les sauvegarder en JSON ou Excel.",
+        "importErrors": {
+            "INVALID_JSON": "Le fichier sélectionné n'est pas un JSON valide. Les règles existantes ont été conservées.",
+            "NOT_ARRAY": "Le fichier de règles doit contenir un tableau JSON de règles. Les règles existantes ont été conservées.",
+            "EMPTY_RULES": "Le fichier ne contient aucune règle. Les règles existantes ont été conservées.",
+            "INVALID_RULE": "Le fichier ne correspond pas au format de règles attendu. Les règles existantes ont été conservées.",
+            "READ_FAILED": "Impossible de lire le fichier sélectionné. Les règles existantes ont été conservées.",
+            "EXCEL_FAILED": "Impossible d'importer le fichier Excel de règles. Les règles existantes ont été conservées."
+        }
     },
     "models": {
         "confirmRemoval": "Confirmer la suppression",

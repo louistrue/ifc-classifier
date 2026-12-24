@@ -101,6 +101,26 @@ export function createParser(api: IfcAPI) {
     objects: (modelID: number): ModelElement[] =>
       IFCElementExtractor.getObjects(api, modelID).map(({ expressID, type }) => ({ expressID, type })),
 
+    /** The Name attribute of each element, in the order of the IDs, null when absent or unreadable. */
+    elementNames(modelID: number, expressIDs: number[]): (string | null)[] {
+      if (!api.IsModelOpen(modelID)) {
+        throw new Error(`Model ${modelID} is closed`);
+      }
+      return expressIDs.map((expressID) => {
+        try {
+          const line = api.GetLine(modelID, expressID, false);
+          const raw = line?.Name?.value;
+          if (typeof raw === "string") {
+            const trimmed = raw.trim();
+            return trimmed.length > 0 ? trimmed : null;
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      });
+    },
+
     /** In the order of the IDs, null for elements that cannot be read. */
     async properties(modelID: number, expressIDs: number[]) {
       const result: (ParsedElementProperties | null)[] = [];

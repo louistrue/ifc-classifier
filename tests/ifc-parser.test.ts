@@ -123,6 +123,64 @@ test("the spatial tree has the storeys with their elements", async () => {
   parser.close(modelID);
 });
 
+test("element names are fetched in a batch, cached per model, and dropped on close", async () => {
+  const { modelID } = await open();
+  const windows = idsOf(modelID, IFCWINDOW);
+  assert.equal(parser.cachedElementName(modelID, windows[0]), undefined);
+
+  // #458 is an IFCRELDEFINESBYTYPE whose Name is $ (unset)
+  const first = await parser.elementNames(modelID, [...windows, 458, 99999999]);
+  assert.deepEqual(requests, ["elementNames"]);
+  assert.deepEqual(
+    windows.map((id) => first.get(id)).sort(),
+    ["Window 2", "Window 3", "Window 8", "Window 9"],
+  );
+  assert.equal(first.get(458), null);
+  assert.equal(first.get(99999999), null);
+  assert.equal(parser.cachedElementName(modelID, windows[0]), first.get(windows[0]));
+  assert.equal(parser.cachedElementName(modelID, 458), null);
+
+  // Second request for the same IDs hits the cache without messaging the worker
+  requests = [];
+  const second = await parser.elementNames(modelID, windows);
+  assert.deepEqual(requests, []);
+  assert.deepEqual(
+    windows.map((id) => second.get(id)).sort(),
+    ["Window 2", "Window 3", "Window 8", "Window 9"],
+  );
+
+  // Closing drops the cache and rejects later reads
+  parser.close(modelID);
+  assert.equal(parser.cachedElementName(modelID, windows[0]), undefined);
+  await assert.rejects(parser.elementNames(modelID, windows));
+});
+
+test("late elementNames responses arriving after close are ignored", async () => {
+  const replies: Array<() => void> = [];
+  const delayedPort: Port = {
+    onmessage: null,
+    postMessage(message: any) {
+      if (message.method === "elementNames") {
+        replies.push(() =>
+          delayedPort.onmessage?.({
+            data: { id: message.id, result: ["Column A1"] },
+          } as MessageEvent),
+        );
+      } else if (message.method === "close") {
+        delayedPort.onmessage?.({
+          data: { id: message.id, result: undefined },
+        } as MessageEvent);
+      }
+    },
+  };
+  const delayedParser = new IfcParser(delayedPort);
+  const pending = delayedParser.elementNames(7, [1234]);
+  delayedParser.close(7);
+  replies.forEach((deliver) => deliver());
+  await assert.rejects(pending, /was closed/);
+  assert.equal(delayedParser.cachedElementName(7, 1234), undefined);
+});
+
 test("a closed model can be closed again, and has nothing more to read", async () => {
   const { modelID } = await open();
   parser.close(modelID);
