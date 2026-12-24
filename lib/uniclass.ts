@@ -51,6 +51,8 @@ export const UNICLASS_TABLE_BY_CODE: Readonly<Record<UniclassTableCode, Uniclass
     UniclassTableInfo
   >;
 
+export const UNICLASS_EXPORT_DESCRIPTION = "Uniclass 2015 classification tables";
+
 const UNICLASS_CODE_RE = /^(Ac|Co|EF|En|FI|PM|Pr|Ro|SL|Ss|TE|Zz)_\d{2}(?:_\d{2})*$/;
 
 /** Returns the Uniclass 2015 table prefix when `code` matches the Uniclass pattern. */
@@ -63,48 +65,53 @@ export function isUniclassCode(code: string): boolean {
   return getUniclassTableCode(code) !== null;
 }
 
-/** Unique Uniclass tables present in `codes`, sorted alphabetically by table code. */
-export function detectUniclassTables(codes: Iterable<string>): UniclassTableCode[] {
-  const seen = new Set<UniclassTableCode>();
-  for (const code of codes) {
-    const table = getUniclassTableCode(code);
-    if (table) seen.add(table);
-  }
-  return Array.from(seen).sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
-}
-
 export function uniclassTableFromSetting(settingValue: string): UniclassTableInfo | undefined {
   if (settingValue === "uniclass_pr") return UNICLASS_TABLE_BY_CODE.Pr;
   return UNICLASS_TABLES.find((table) => table.settingValue === settingValue);
 }
 
 /**
- * Builds IFC classification-system metadata for Uniclass 2015 exports from the
- * codes actually used. Bundled Pr carries v1.11 while the bSDD-generated tables
- * come from dictionary version "1" (released 2024-08-16); when both are mixed,
- * edition fields are omitted rather than inventing a combined edition.
+ * Builds IFC classification-system metadata for Uniclass 2015 exports.
+ * Description stays table-independent so re-exporting with additional tables
+ * never leaves a stale table-specific description on the reused IfcClassification.
+ * Edition fields are emitted only when every assigned Uniclass code belongs to
+ * an already-loaded app table (and Pr is not mixed with other tables).
  */
-export function buildUniclassExportMeta(codes: Iterable<string>): ClassificationSystemMeta {
-  const tables = detectUniclassTables(codes);
-  const description =
-    tables.length === 0
-      ? "Uniclass 2015"
-      : tables.length === 1
-        ? `Table ${tables[0]} – ${UNICLASS_TABLE_BY_CODE[tables[0]].name}`
-        : `Tables ${tables.map((code) => `${code} – ${UNICLASS_TABLE_BY_CODE[code].name}`).join(", ")}`;
+export function buildUniclassExportMeta(
+  codes: Iterable<string>,
+  loadedTableCodes: Readonly<Partial<Record<UniclassTableCode, ReadonlySet<string>>>> = {},
+): ClassificationSystemMeta {
+  const uniclassCodes: string[] = [];
+  const tables = new Set<UniclassTableCode>();
+  for (const code of codes) {
+    const table = getUniclassTableCode(code);
+    if (table) {
+      uniclassCodes.push(code);
+      tables.add(table);
+    }
+  }
 
   const meta: ClassificationSystemMeta = {
     name: "Uniclass 2015",
     source: "NBS",
-    description,
+    description: UNICLASS_EXPORT_DESCRIPTION,
     referenceTokens: ["_"],
   };
 
-  if (tables.length === 1 && tables[0] === "Pr") {
-    meta.edition = "v1.11";
-  } else if (tables.length > 0 && !tables.includes("Pr")) {
-    meta.edition = "1";
-    meta.editionDate = "2024-08-16";
+  const allFromLoadedTables =
+    uniclassCodes.length > 0 &&
+    uniclassCodes.every((code) => {
+      const table = getUniclassTableCode(code)!;
+      return loadedTableCodes[table]?.has(code) ?? false;
+    });
+
+  if (allFromLoadedTables) {
+    if (tables.size === 1 && tables.has("Pr")) {
+      meta.edition = "v1.11";
+    } else if (!tables.has("Pr")) {
+      meta.edition = "1";
+      meta.editionDate = "2024-08-16";
+    }
   }
 
   return meta;

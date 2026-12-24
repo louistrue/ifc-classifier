@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import {
+  UNICLASS_EXPORT_DESCRIPTION,
   UNICLASS_TABLES,
   buildUniclassExportMeta,
-  detectUniclassTables,
   getUniclassTableCode,
   isUniclassCode,
   uniclassTableFromSetting,
@@ -96,43 +96,78 @@ test("rejects malformed codes, unknown prefixes, bare roots, and non-Uniclass sy
   }
 });
 
-test("export metadata reflects the Uniclass tables actually used without inventing editions", () => {
-  assert.deepEqual(buildUniclassExportMeta(["Ss_25_10", "Ss_30_10"]), {
+test("export metadata uses one table-independent description across Ss, EF, Pr, and mixed tables", () => {
+  const ssCodes = new Set(loadJson("uniclass_ss.json").map((item) => item.code));
+  const efCodes = new Set(loadJson("uniclass_ef.json").map((item) => item.code));
+  const prCodes = new Set(loadJson("uniclass_pr.json").map((item) => item.code));
+  const loaded = { Ss: ssCodes, EF: efCodes, Pr: prCodes };
+
+  const ssOnly = buildUniclassExportMeta(["Ss_25_10", "Ss_30_10"], loaded);
+  const efOnly = buildUniclassExportMeta(["EF_15", "EF_25_10"], loaded);
+  const mixedSsEf = buildUniclassExportMeta(["Ss_25_10", "EF_15"], loaded);
+  const mixedPrSs = buildUniclassExportMeta(["Pr_15_31", "Ss_25_10"], loaded);
+
+  for (const meta of [ssOnly, efOnly, mixedSsEf, mixedPrSs]) {
+    assert.equal(meta.description, UNICLASS_EXPORT_DESCRIPTION);
+    assert.equal(meta.description, "Uniclass 2015 classification tables");
+  }
+
+  assert.deepEqual(ssOnly, {
     name: "Uniclass 2015",
     source: "NBS",
     edition: "1",
     editionDate: "2024-08-16",
-    description: "Table Ss – Systems",
+    description: "Uniclass 2015 classification tables",
     referenceTokens: ["_"],
   });
-
-  assert.deepEqual(buildUniclassExportMeta(["Ss_25_10", "EF_25_10"]), {
+  assert.deepEqual(efOnly, ssOnly);
+  assert.deepEqual(mixedSsEf, ssOnly);
+  assert.deepEqual(mixedPrSs, {
     name: "Uniclass 2015",
     source: "NBS",
-    edition: "1",
-    editionDate: "2024-08-16",
-    description: "Tables EF – Elements/functions, Ss – Systems",
+    description: "Uniclass 2015 classification tables",
     referenceTokens: ["_"],
   });
+});
 
-  assert.deepEqual(buildUniclassExportMeta(["Pr_15_31"]), {
+test("export metadata states edition only when every assigned Uniclass code is in an already-loaded app table", () => {
+  const prCodes = new Set(loadJson("uniclass_pr.json").map((item) => item.code));
+  const ssCodes = new Set(loadJson("uniclass_ss.json").map((item) => item.code));
+
+  assert.equal(prCodes.has("Pr_15_31"), true);
+  assert.equal(prCodes.has("Pr_20_29_57_02"), false);
+
+  // Bundled Pr code with bundled Pr loaded -> v1.11.
+  assert.deepEqual(buildUniclassExportMeta(["Pr_15_31"], { Pr: prCodes }), {
     name: "Uniclass 2015",
     source: "NBS",
     edition: "v1.11",
-    description: "Table Pr – Products",
+    description: "Uniclass 2015 classification tables",
     referenceTokens: ["_"],
   });
 
-  // Mixing bundled Pr (v1.11) with bSDD tables (v1 / 2024-08-16) omits edition fields.
-  assert.deepEqual(buildUniclassExportMeta(["Pr_15_31", "Ss_25_10"]), {
+  // bSDD-only Pr code not in bundled Pr -> no edition even when Pr is loaded.
+  const withoutEdition = {
     name: "Uniclass 2015",
     source: "NBS",
-    description: "Tables Pr – Products, Ss – Systems",
+    description: "Uniclass 2015 classification tables",
     referenceTokens: ["_"],
-  });
+  };
+  assert.deepEqual(buildUniclassExportMeta(["Pr_20_29_57_02"], { Pr: prCodes }), withoutEdition);
+  assert.deepEqual(
+    buildUniclassExportMeta(["Pr_15_31", "Pr_20_29_57_02"], { Pr: prCodes }),
+    withoutEdition,
+  );
 
-  // Ignores non-Uniclass codes when building Uniclass metadata.
-  assert.deepEqual(detectUniclassTables(["C02.01", "Ss_15", "EF_20", "Ss_25"]), ["EF", "Ss"]);
+  // Table not yet loaded -> no edition.
+  assert.deepEqual(buildUniclassExportMeta(["Pr_15_31"], {}), withoutEdition);
+  assert.deepEqual(buildUniclassExportMeta(["Ss_25_10"], {}), withoutEdition);
+
+  // Assigned codes spanning two bSDD tables when only one table is loaded -> no edition.
+  assert.deepEqual(buildUniclassExportMeta(["Ss_25_10", "EF_15"], { Ss: ssCodes }), withoutEdition);
+
+  // Unknown code in an otherwise loaded non-Pr table -> no edition.
+  assert.deepEqual(buildUniclassExportMeta(["Ss_25_10", "Ss_99_99"], { Ss: ssCodes }), withoutEdition);
 });
 
 test("all 12 Uniclass static data files have valid codes, prefixes, counts, names, colors, and sort order", () => {

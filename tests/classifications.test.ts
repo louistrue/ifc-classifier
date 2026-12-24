@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mergeNewClassifications } from "../lib/classifications";
+import {
+  mergeNewClassifications,
+  pickDefaultExportPreset,
+  type ExportPresetCatalogs,
+} from "../lib/classifications";
 
 interface TestClassification {
   code: string;
@@ -60,4 +64,43 @@ test("batch merge returns the original object reference when every incoming code
     { code: "EF_15", name: "Different name", color: "#000000", elements: [] },
   ]);
   assert.equal(merged, existing);
+});
+
+const CATALOGS: ExportPresetCatalogs = {
+  ebkp: new Set(["A01.01", "C02.01", "C02.02"]),
+  eccc_bat: new Set(["A01.01", "E01.01"]),
+  cfc: new Set(["00", "211"]),
+};
+
+test("pickDefaultExportPreset picks Uniclass when eBKP-H and Ss are loaded but only Ss_15 is assigned", () => {
+  const loaded = ["A01.01", "C02.01", "Ss_15", "Ss_20"];
+  assert.equal(pickDefaultExportPreset(["Ss_15"], loaded, CATALOGS), "uniclass");
+});
+
+test("pickDefaultExportPreset lets the system covering the most assigned codes win and breaks ties by priority", () => {
+  const loaded = ["A01.01", "C02.01", "E01.01", "211", "Ss_15", "Ss_20"];
+
+  // 2 Uniclass vs 1 eBKP-H -> Uniclass wins.
+  assert.equal(pickDefaultExportPreset(["C02.01", "Ss_15", "Ss_20"], loaded, CATALOGS), "uniclass");
+  // Duplicate assigned code does not inflate count (1 Uniclass vs 1 eBKP-H -> ebkp wins tie).
+  assert.equal(pickDefaultExportPreset(["Ss_15", "Ss_15", "C02.01"], loaded, CATALOGS), "ebkp");
+  // Ties follow ebkp > eccc_bat > cfc > uniclass.
+  assert.equal(pickDefaultExportPreset(["A01.01"], loaded, CATALOGS), "ebkp");
+  assert.equal(pickDefaultExportPreset(["E01.01", "211"], loaded, CATALOGS), "eccc_bat");
+  assert.equal(pickDefaultExportPreset(["211", "Ss_15"], loaded, CATALOGS), "cfc");
+  // 2 CFC vs 1 eCCC-Bat -> CFC wins.
+  assert.equal(pickDefaultExportPreset(["E01.01", "00", "211"], loaded, CATALOGS), "cfc");
+});
+
+test("pickDefaultExportPreset returns custom when assigned codes match no preset", () => {
+  const loaded = ["A01.01", "Ss_15", "MY_CODE"];
+  assert.equal(pickDefaultExportPreset(["MY_CODE"], loaded, CATALOGS), "custom");
+});
+
+test("pickDefaultExportPreset falls back to loaded codes by priority when no codes are assigned on the model", () => {
+  assert.equal(pickDefaultExportPreset([], ["A01.01", "Ss_15"], CATALOGS), "ebkp");
+  assert.equal(pickDefaultExportPreset([], ["E01.01", "211", "Ss_15"], CATALOGS), "eccc_bat");
+  assert.equal(pickDefaultExportPreset([], ["211", "Ss_15"], CATALOGS), "cfc");
+  assert.equal(pickDefaultExportPreset([], ["Ss_15"], CATALOGS), "uniclass");
+  assert.equal(pickDefaultExportPreset([], ["MY_CODE"], CATALOGS), "custom");
 });

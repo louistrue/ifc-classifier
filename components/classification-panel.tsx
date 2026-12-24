@@ -104,6 +104,10 @@ import {
   type UniclassTableCode,
 } from "@/lib/uniclass";
 import {
+  pickDefaultExportPreset,
+  type ExportClassificationPreset,
+} from "@/lib/classifications";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -219,6 +223,10 @@ export function ClassificationPanel() {
   const uniclassInFlightRef = useRef<
     Partial<Record<UniclassTableCode, Promise<void>>>
   >({});
+  const clearEpochRef = useRef(0);
+  const desiredEpochRef = useRef<Partial<Record<UniclassTableCode, number>>>(
+    {}
+  );
 
   // State for eBKP-H
   const [defaultEBKPH, setDefaultEBKPH] = useState<ClassificationItem[]>([]);
@@ -268,9 +276,8 @@ export function ClassificationPanel() {
     },
   };
 
-  const [classificationPreset, setClassificationPreset] = useState<
-    "ebkp" | "cfc" | "eccc_bat" | "uniclass" | "custom"
-  >("custom");
+  const [userSelectedPreset, setUserSelectedPreset] =
+    useState<ExportClassificationPreset | null>(null);
   const [customMeta, setCustomMeta] = useState<ClassificationSystemMeta>({
     name: "MyClassification",
   });
@@ -315,12 +322,24 @@ export function ClassificationPanel() {
   const [exportFileName, setExportFileName] = useState("");
   const [exportError, setExportError] = useState<string | null>(null);
 
+  const ebkpCodeSet = useMemo(
+    () => new Set(defaultEBKPH.map((c) => c.code)),
+    [defaultEBKPH]
+  );
+  const cfcCodeSet = useMemo(
+    () => new Set(defaultCFC.map((c) => c.code)),
+    [defaultCFC]
+  );
+  const ecccBatCodeSet = useMemo(
+    () => new Set(defaultECCC_Bat.map((c) => c.code)),
+    [defaultECCC_Bat]
+  );
+
   // Detect which presets are relevant based on loaded classifications
   const hasEBKPPreset = useMemo(() => {
-    if (defaultEBKPH.length === 0) return false;
-    const ebkpCodes = new Set(defaultEBKPH.map((c) => c.code));
-    return Object.keys(classifications).some((code) => ebkpCodes.has(code));
-  }, [classifications, defaultEBKPH]);
+    if (ebkpCodeSet.size === 0) return false;
+    return Object.keys(classifications).some((code) => ebkpCodeSet.has(code));
+  }, [classifications, ebkpCodeSet]);
 
   const hasUniclassPreset = useMemo(
     () => Object.keys(classifications).some(isUniclassCode),
@@ -328,16 +347,16 @@ export function ClassificationPanel() {
   );
 
   const hasCFCPreset = useMemo(() => {
-    if (defaultCFC.length === 0) return false;
-    const cfcCodes = new Set(defaultCFC.map((c) => c.code));
-    return Object.keys(classifications).some((code) => cfcCodes.has(code));
-  }, [classifications, defaultCFC]);
+    if (cfcCodeSet.size === 0) return false;
+    return Object.keys(classifications).some((code) => cfcCodeSet.has(code));
+  }, [classifications, cfcCodeSet]);
 
   const hasECCC_BatPreset = useMemo(() => {
-    if (defaultECCC_Bat.length === 0) return false;
-    const ecccBatCodes = new Set(defaultECCC_Bat.map((c) => c.code));
-    return Object.keys(classifications).some((code) => ecccBatCodes.has(code));
-  }, [classifications, defaultECCC_Bat]);
+    if (ecccBatCodeSet.size === 0) return false;
+    return Object.keys(classifications).some((code) =>
+      ecccBatCodeSet.has(code)
+    );
+  }, [classifications, ecccBatCodeSet]);
 
   // Determine if any classifications have elements assigned
   const hasClassifiedElements = useMemo(() => {
@@ -607,6 +626,8 @@ export function ClassificationPanel() {
 
   const handleLoadUniclassTable = useCallback(
     async (tableCode: UniclassTableCode) => {
+      desiredEpochRef.current[tableCode] = clearEpochRef.current;
+
       const cached = uniclassCacheRef.current[tableCode];
       if (cached && cached.length > 0) {
         setUniclassTableErrors((prev) => {
@@ -619,11 +640,6 @@ export function ClassificationPanel() {
         return;
       }
 
-      if (uniclassInFlightRef.current[tableCode]) {
-        return uniclassInFlightRef.current[tableCode];
-      }
-
-      const table = UNICLASS_TABLE_BY_CODE[tableCode];
       setLoadingUniclassTables((prev) => ({ ...prev, [tableCode]: true }));
       setUniclassTableErrors((prev) => {
         if (!prev[tableCode]) return prev;
@@ -632,6 +648,11 @@ export function ClassificationPanel() {
         return next;
       });
 
+      if (uniclassInFlightRef.current[tableCode]) {
+        return uniclassInFlightRef.current[tableCode];
+      }
+
+      const table = UNICLASS_TABLE_BY_CODE[tableCode];
       const request = (async () => {
         try {
           const response = await fetch(table.file);
@@ -647,14 +668,18 @@ export function ClassificationPanel() {
           const items = data as ClassificationItem[];
           uniclassCacheRef.current[tableCode] = items;
           setUniclassCache((prev) => ({ ...prev, [tableCode]: items }));
-          addClassifications(items);
+          if (desiredEpochRef.current[tableCode] === clearEpochRef.current) {
+            addClassifications(items);
+          }
         } catch (error) {
           console.error(`Error loading Uniclass ${tableCode} data:`, error);
-          setUniclassTableErrors((prev) => ({
-            ...prev,
-            [tableCode]:
-              error instanceof Error ? error.message : "Unknown error",
-          }));
+          if (desiredEpochRef.current[tableCode] === clearEpochRef.current) {
+            setUniclassTableErrors((prev) => ({
+              ...prev,
+              [tableCode]:
+                error instanceof Error ? error.message : "Unknown error",
+            }));
+          }
         } finally {
           delete uniclassInFlightRef.current[tableCode];
           setLoadingUniclassTables((prev) => {
@@ -671,6 +696,13 @@ export function ClassificationPanel() {
     },
     [addClassifications]
   );
+
+  const handleRemoveAllClassifications = useCallback(() => {
+    clearEpochRef.current += 1;
+    setLoadingUniclassTables({});
+    setUniclassTableErrors({});
+    removeAllClassifications();
+  }, [removeAllClassifications]);
 
   const dismissUniclassError = useCallback((tableCode: UniclassTableCode) => {
     setUniclassTableErrors((prev) => {
@@ -940,25 +972,65 @@ export function ClassificationPanel() {
     [exportableModels, selectedModelIdForExport]
   );
 
-  const uniclassExportMeta = useMemo(() => {
-    const assignedCodes: string[] = [];
-    if (selectedModelForExport && selectedModelForExport.modelID !== null) {
-      for (const [code, item] of Object.entries(classifications)) {
-        const cls = item as ClassificationItem;
-        const hasForModel = cls.elements?.some(
+  const assignedCodesForSelectedModel = useMemo(() => {
+    if (!selectedModelForExport || selectedModelForExport.modelID === null) {
+      return [];
+    }
+    const codes: string[] = [];
+    for (const [code, item] of Object.entries(classifications)) {
+      const cls = item as ClassificationItem;
+      if (
+        cls.elements?.some(
           (el) => el.modelID === selectedModelForExport.modelID
-        );
-        if (hasForModel && isUniclassCode(code)) {
-          assignedCodes.push(code);
-        }
+        )
+      ) {
+        codes.push(code);
       }
     }
-    const codes =
-      assignedCodes.length > 0
-        ? assignedCodes
-        : Object.keys(classifications).filter(isUniclassCode);
-    return buildUniclassExportMeta(codes);
+    return codes;
   }, [classifications, selectedModelForExport]);
+
+  const defaultExportPreset = useMemo(
+    () =>
+      pickDefaultExportPreset(
+        assignedCodesForSelectedModel,
+        Object.keys(classifications),
+        {
+          ebkp: ebkpCodeSet,
+          eccc_bat: ecccBatCodeSet,
+          cfc: cfcCodeSet,
+        }
+      ),
+    [
+      assignedCodesForSelectedModel,
+      classifications,
+      ebkpCodeSet,
+      ecccBatCodeSet,
+      cfcCodeSet,
+    ]
+  );
+
+  const classificationPreset: ExportClassificationPreset =
+    userSelectedPreset ?? defaultExportPreset;
+
+  const loadedUniclassCodeSets = useMemo(() => {
+    const sets: Partial<Record<UniclassTableCode, ReadonlySet<string>>> = {};
+    for (const [code, items] of Object.entries(uniclassCache)) {
+      if (items && items.length > 0) {
+        sets[code as UniclassTableCode] = new Set(items.map((item) => item.code));
+      }
+    }
+    return sets;
+  }, [uniclassCache]);
+
+  const uniclassExportMeta = useMemo(
+    () =>
+      buildUniclassExportMeta(
+        assignedCodesForSelectedModel.filter(isUniclassCode),
+        loadedUniclassCodeSets
+      ),
+    [assignedCodesForSelectedModel, loadedUniclassCodeSets]
+  );
 
   const getPresetMeta = (
     preset: "ebkp" | "cfc" | "eccc_bat" | "uniclass"
@@ -2085,18 +2157,7 @@ export function ClassificationPanel() {
             open={exportPopoverOpen}
             onOpenChange={(open) => {
               if (open) {
-                const defaultPreset = hasEBKPPreset
-                  ? "ebkp"
-                  : hasECCC_BatPreset
-                    ? "eccc_bat"
-                    : hasCFCPreset
-                      ? "cfc"
-                      : hasUniclassPreset
-                        ? "uniclass"
-                        : "custom";
-                setClassificationPreset(
-                  defaultPreset as "ebkp" | "cfc" | "eccc_bat" | "uniclass" | "custom"
-                );
+                setUserSelectedPreset(null);
                 setShowAdvancedMeta(false);
                 setExportFileName(
                   defaultExportFileName(selectedModelForExport?.name ?? "")
@@ -2146,11 +2207,9 @@ export function ClassificationPanel() {
                   </Label>
                   <Select
                     value={classificationPreset}
-                    onValueChange={(val) =>
-                      setClassificationPreset(
-                        val as "ebkp" | "cfc" | "eccc_bat" | "uniclass" | "custom"
-                      )
-                    }
+                    onValueChange={(val) => {
+                      setUserSelectedPreset(val as ExportClassificationPreset);
+                    }}
                   >
                     <SelectTrigger className="w-full mt-1 h-8 text-sm">
                       <SelectValue placeholder="Choose" />
@@ -2185,7 +2244,7 @@ export function ClassificationPanel() {
                       className="px-0 mt-1"
                       onClick={() => {
                         setCustomMeta(getPresetMeta(classificationPreset));
-                        setClassificationPreset("custom");
+                        setUserSelectedPreset("custom");
                         setShowAdvancedMeta(true);
                       }}
                     >
@@ -2212,25 +2271,28 @@ export function ClassificationPanel() {
                         <Input
                           placeholder="Name"
                           value={customMeta.name ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, name: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, name: e.target.value });
+                          }}
                           className="col-span-2 h-8"
                         />
                         <Input
                           placeholder="Source"
                           value={customMeta.source ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, source: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, source: e.target.value });
+                          }}
                           className="col-span-2 h-8"
                         />
                         <Input
                           placeholder="Edition"
                           value={customMeta.edition ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, edition: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, edition: e.target.value });
+                          }}
                           className="h-8"
                         />
                         <Input
@@ -2238,9 +2300,10 @@ export function ClassificationPanel() {
                           title={t("classifications.editionDate")}
                           aria-label={t("classifications.editionDate")}
                           value={customMeta.editionDate ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, editionDate: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, editionDate: e.target.value });
+                          }}
                           className="h-8"
                         />
                       </div>
@@ -2342,7 +2405,7 @@ export function ClassificationPanel() {
               <Button
                 variant="destructive"
                 onClick={() => {
-                  removeAllClassifications();
+                  handleRemoveAllClassifications();
                   setIsConfirmRemoveAllOpen(false);
                 }}
                 className="sm:w-auto w-full"
