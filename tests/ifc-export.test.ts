@@ -10,7 +10,7 @@ const MAT_GLASS = 32;
 const LAYER_SET = 42;
 const POINT = 8;
 
-function richModel(schema: string): ArrayBuffer {
+function richModel(schema: string, extraLines: string[] = []): ArrayBuffer {
   const is2x3 = /^ifc2x3/i.test(schema);
   const mat = (id: number, name: string, desc: string, cat: string) =>
     is2x3 ? `#${id}=IFCMATERIAL('${name}');` : `#${id}=IFCMATERIAL('${name}',${desc},${cat});`;
@@ -38,6 +38,7 @@ function richModel(schema: string): ArrayBuffer {
     lines.push(
       `#14=IFCWALL('3YvctVUKr0kugbFTf53O06',#5,'Wand 3',$,$,$,$,$,$);`,
       `#15=IFCWALL('3YvctVUKr0kugbFTf53O07',#5,'Wand 4',$,$,$,$,$,$);`,
+      `#16=IFCWALL('3YvctVUKr0kugbFTf53O0A',#5,'Wand 5',$,$,$,$,$,$);`,
       `#50=IFCMATERIALCONSTITUENT('Glazing',$,#${MAT_GLASS},$,$);`,
       `#51=IFCMATERIALCONSTITUENTSET('Window Composite',$,(#50));`,
       `#52=IFCCARTESIANPOINT((0.,0.));`,
@@ -48,8 +49,13 @@ function richModel(schema: string): ArrayBuffer {
       `#57=IFCMATERIALPROFILESETUSAGE(#56,$,$);`,
       `#58=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O08',#5,$,$,(#14),#51);`,
       `#59=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O09',#5,$,$,(#15),#57);`,
+      `#60=IFCMATERIALPROFILE('End',$,#${MAT_CONCRETE},#54,$,$);`,
+      `#61=IFCMATERIALPROFILESET('Beam End',$,(#60),$);`,
+      `#62=IFCMATERIALPROFILESETUSAGETAPERING(#56,$,$,#61,$);`,
+      `#63=IFCRELASSOCIATESMATERIAL('3YvctVUKr0kugbFTf53O0B',#5,$,$,(#16),#62);`,
     );
   }
+  lines.push(...extraLines);
   return ifcFile(schema, { extra: lines.join("\n") });
 }
 
@@ -267,7 +273,127 @@ for (const schema of ["IFC2X3", "IFC4", "IFC4X3_ADD2"]) {
       (err: unknown) => err instanceof IfcExportError && err.code === "NO_ELEMENTS"
     );
   });
+
+  if (!is2x3) {
+    test(`${schema}: pre-existing IfcMaterialClassificationRelationship is recognized without duplicating`, async () => {
+      const existing = [
+        `#80=IFCCLASSIFICATION('CRB','2020','2020-03-01','eBKP-H','Kosten','https://example.com',('.'));`,
+        `#81=IFCCLASSIFICATIONREFERENCE($,'M1','Concrete',#80,$,$);`,
+        `#82=IFCMATERIALCLASSIFICATIONRELATIONSHIP((#81),#${MAT_CONCRETE});`,
+      ];
+      const out = await exportIfc(richModel(schema, existing), classify("M1", "Concrete", MAT_CONCRETE), FULL);
+      assert.equal(entities(out, "IFCCLASSIFICATIONREFERENCE").length, 1);
+      assert.equal(entities(out, "IFCMATERIALCLASSIFICATIONRELATIONSHIP").length, 1);
+      assert.equal(entities(out, "IFCEXTERNALREFERENCERELATIONSHIP").length, 0);
+      assert.deepEqual(await validate(out), []);
+
+      // Adding another material to M1 reuses #81 and skips MAT_CONCRETE.
+      const added = await exportIfc(
+        out.buffer,
+        classify("M1", "Concrete", MAT_CONCRETE, MAT_STEEL),
+        FULL,
+      );
+      assert.equal(entities(added, "IFCCLASSIFICATIONREFERENCE").length, 1);
+      assert.deepEqual(entities(added, "IFCEXTERNALREFERENCERELATIONSHIP"), [
+        `IFCEXTERNALREFERENCERELATIONSHIP($,$,#81,(#${MAT_STEEL}));`,
+      ]);
+      assert.deepEqual(await validate(added), []);
+    });
+
+    test(`${schema}: nested ReferencedSource chain is recognized and reused for occurrences, types and materials`, async () => {
+      const existing = [
+        `#80=IFCCLASSIFICATION('CRB','2020','2020-03-01','eBKP-H','Kosten','https://example.com',('.'));`,
+        `#81=IFCCLASSIFICATIONREFERENCE($,'P','Parent',#80,$,$);`,
+        `#82=IFCCLASSIFICATIONREFERENCE($,'A','Child A',#81,$,$);`,
+        `#83=IFCRELASSOCIATESCLASSIFICATION('3YvctVUKr0kugbFTf53O10',#5,$,$,(#${WALL_1},#${WALL_TYPE}),#82);`,
+        `#84=IFCEXTERNALREFERENCERELATIONSHIP($,$,#82,(#${MAT_CONCRETE}));`,
+      ];
+      const same = classify("A", "Child A", WALL_1, WALL_TYPE, MAT_CONCRETE);
+      const out = await exportIfc(richModel(schema, existing), same, FULL);
+      assert.equal(entities(out, "IFCCLASSIFICATIONREFERENCE").length, 2);
+      assert.equal(entities(out, "IFCRELASSOCIATESCLASSIFICATION").length, 1);
+      assert.equal(entities(out, "IFCEXTERNALREFERENCERELATIONSHIP").length, 1);
+      assert.deepEqual(await validate(out), []);
+
+      // New occurrence and material reuse #82 without creating a root-level reference.
+      const extended = await exportIfc(
+        out.buffer,
+        classify("A", "Child A", WALL_1, WALL_2, WALL_TYPE, MAT_CONCRETE, MAT_STEEL),
+        FULL,
+      );
+      assert.equal(entities(extended, "IFCCLASSIFICATIONREFERENCE").length, 2);
+      assert.equal(entities(extended, "IFCRELASSOCIATESCLASSIFICATION").length, 2);
+      assert.match(entities(extended, "IFCRELASSOCIATESCLASSIFICATION")[1], new RegExp(`\\(#${WALL_2}\\),#82\\)`));
+      assert.deepEqual(entities(extended, "IFCEXTERNALREFERENCERELATIONSHIP")[1],
+        `IFCEXTERNALREFERENCERELATIONSHIP($,$,#82,(#${MAT_STEEL}));`);
+      assert.deepEqual(await validate(extended), []);
+    });
+  }
+
+  test(`${schema}: duplicate references for the same code are all checked and new links reuse the first in file order`, async () => {
+    const existing = is2x3
+      ? [
+          `#79=IFCCALENDARDATE(1,3,2020);`,
+          `#80=IFCCLASSIFICATION('CRB','2020',#79,'eBKP-H');`,
+          `#81=IFCCLASSIFICATIONREFERENCE($,'A','First A',#80);`,
+          `#83=IFCCLASSIFICATIONREFERENCE($,'A','Second A',#80);`,
+          `#84=IFCRELASSOCIATESCLASSIFICATION('3YvctVUKr0kugbFTf53O11',#5,$,$,(#${WALL_1}),#81);`,
+          `#85=IFCRELASSOCIATESCLASSIFICATION('3YvctVUKr0kugbFTf53O12',#5,$,$,(#${WALL_TYPE}),#83);`,
+          `#86=IFCMATERIALCLASSIFICATIONRELATIONSHIP((#81),#${MAT_CONCRETE});`,
+        ]
+      : [
+          `#80=IFCCLASSIFICATION('CRB','2020','2020-03-01','eBKP-H','Kosten','https://example.com',('.'));`,
+          `#81=IFCCLASSIFICATIONREFERENCE($,'A','First A',#80,$,$);`,
+          `#82=IFCCLASSIFICATIONREFERENCE($,'P','Parent',#80,$,$);`,
+          `#83=IFCCLASSIFICATIONREFERENCE($,'A','Second A',#82,$,$);`,
+          `#84=IFCRELASSOCIATESCLASSIFICATION('3YvctVUKr0kugbFTf53O11',#5,$,$,(#${WALL_1}),#81);`,
+          `#85=IFCRELASSOCIATESCLASSIFICATION('3YvctVUKr0kugbFTf53O12',#5,$,$,(#${WALL_TYPE}),#83);`,
+          `#86=IFCEXTERNALREFERENCERELATIONSHIP($,$,#81,(#${MAT_CONCRETE}));`,
+        ];
+
+    const same = classify("A", "A", WALL_1, WALL_TYPE, MAT_CONCRETE);
+    const out = await exportIfc(richModel(schema, existing), same, FULL);
+    const expectedRefs = is2x3 ? 2 : 3;
+    assert.equal(entities(out, "IFCCLASSIFICATIONREFERENCE").length, expectedRefs);
+    assert.equal(entities(out, "IFCRELASSOCIATESCLASSIFICATION").length, 2);
+    assert.equal(
+      entities(out, is2x3 ? "IFCMATERIALCLASSIFICATIONRELATIONSHIP" : "IFCEXTERNALREFERENCERELATIONSHIP").length,
+      1,
+    );
+    assert.deepEqual(await validate(out), []);
+
+    // New occurrence and material link to #81 (the first reference for code A in file order).
+    const extended = await exportIfc(
+      out.buffer,
+      classify("A", "A", WALL_1, WALL_2, WALL_TYPE, MAT_CONCRETE, MAT_STEEL),
+      FULL,
+    );
+    assert.equal(entities(extended, "IFCCLASSIFICATIONREFERENCE").length, expectedRefs);
+    const assocRels = entities(extended, "IFCRELASSOCIATESCLASSIFICATION");
+    assert.equal(assocRels.length, 3);
+    assert.match(assocRels[2], new RegExp(`\\(#${WALL_2}\\),#81\\)`));
+    if (is2x3) {
+      const matRels = entities(extended, "IFCMATERIALCLASSIFICATIONRELATIONSHIP");
+      assert.equal(matRels.length, 2);
+      assert.ok(matRels.includes(`IFCMATERIALCLASSIFICATIONRELATIONSHIP((#81),#${MAT_STEEL});`));
+    } else {
+      const extRels = entities(extended, "IFCEXTERNALREFERENCERELATIONSHIP");
+      assert.equal(extRels.length, 2);
+      assert.equal(extRels[1], `IFCEXTERNALREFERENCERELATIONSHIP($,$,#81,(#${MAT_STEEL}));`);
+    }
+    assert.deepEqual(await validate(extended), []);
+  });
 }
+
+test("a cycle in ReferencedSource does not hang export", async () => {
+  const cyclic = [
+    `#81=IFCCLASSIFICATIONREFERENCE($,'A','Loop 1',#82,$,$);`,
+    `#82=IFCCLASSIFICATIONREFERENCE($,'B','Loop 2',#81,$,$);`,
+  ];
+  const out = await exportIfc(richModel("IFC4", cyclic), classify("A", "A", WALL_1), FULL);
+  assert.equal(entities(out, "IFCCLASSIFICATIONREFERENCE").length, 3);
+  assert.equal(entities(out, "IFCRELASSOCIATESCLASSIFICATION").length, 1);
+});
 
 test("files written by the old exporter are completed on re-export", async () => {
   const extra = "#20=IFCCLASSIFICATION($,$,$,'MyClassification');";
