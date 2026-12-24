@@ -136,7 +136,6 @@
         "loadingUniclassTable": "Chargement d'Uniclass {{code}} ({{name}})...",
         "uniclassTableError": "Échec du chargement d'Uniclass {{code}} ({{name}}) : {{message}}",
         "retry": "Réessayer",
-        "dismiss": "Fermer",
         "loadEbkph": "Charger eBKP-H ({{count}})",
         "noUniclassFound": "Aucun élément Uniclass Pr trouvé.",
         "noEbkphFound": "Aucun élément eBKP-H trouvé.",

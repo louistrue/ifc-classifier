@@ -136,7 +136,6 @@
     "loadingUniclassTable": "Uniclass {{code}} ({{name}}) wird geladen...",
     "uniclassTableError": "Uniclass {{code}} ({{name}}) konnte nicht geladen werden: {{message}}",
     "retry": "Erneut versuchen",
-    "dismiss": "Schließen",
     "loadEbkph": "eBKP-H laden ({{count}})",
     "noUniclassFound": "Keine Uniclass Pr Elemente gefunden.",
     "noEbkphFound": "Keine eBKP-H Elemente gefunden.",
