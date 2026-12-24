@@ -22,6 +22,8 @@ import { exportClassificationsToExcel } from "@/services/classification-export-s
 import { parseClassificationsFromExcel } from "@/services/classification-import-service";
 import { getBufferedConsole, type ConsoleUpdate } from "@/services/buffered-console-service";
 import { withoutModel } from "@/lib/without-model";
+import { mergeNewClassifications } from "@/lib/classifications";
+import { uniclassStore } from "@/lib/uniclass-store";
 
 // Define interfaces for progress tracking
 export interface RuleProgress {
@@ -150,6 +152,7 @@ interface IFCContextType {
 
   // Classification and Rule methods (can remain global or be refactored later if needed per model)
   addClassification: (classification: any) => void;
+  addClassifications: (classifications: ClassificationItem[]) => void;
   removeClassification: (code: string) => void;
   removeAllClassifications: () => void;
   updateClassification: (code: string, classification: any) => void;
@@ -1634,6 +1637,14 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     [setClassifications],
   );
 
+  const addClassifications = useCallback(
+    (items: ClassificationItem[]) => {
+      if (items.length === 0) return;
+      setClassifications((prev) => mergeNewClassifications(prev, items));
+    },
+    [setClassifications],
+  );
+
   const removeClassification = useCallback(
     (code: string) => {
       setClassifications((prev) => {
@@ -1646,6 +1657,8 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
   );
 
   const removeAllClassifications = useCallback(() => {
+    // A table still being downloaded must not fill the list again
+    uniclassStore.reset();
     setClassifications({});
   }, [setClassifications]);
 
@@ -2103,6 +2116,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         baseCoordinationMatrix,
         setBaseCoordinationMatrix: setBaseCoordinationMatrixFn,
         addClassification,
+        addClassifications,
         removeClassification,
         removeAllClassifications,
         updateClassification,

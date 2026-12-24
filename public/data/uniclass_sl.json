@@ -1,0 +1,5144 @@
+[
+  {
+    "code": "SL_20",
+    "name": "Administrative, commercial and protective service spaces",
+    "color": "#35b379",
+    "elements": []
+  },
+  {
+    "code": "SL_20_10",
+    "name": "Legislative spaces",
+    "color": "#c89758",
+    "elements": []
+  },
+  {
+    "code": "SL_20_10_47",
+    "name": "Legislative chambers",
+    "color": "#714dd1",
+    "elements": []
+  },
+  {
+    "code": "SL_20_10_49",
+    "name": "Legislative chamber viewing galleries",
+    "color": "#582bb9",
+    "elements": []
+  },
+  {
+    "code": "SL_20_15",
+    "name": "Administrative spaces",
+    "color": "#23dcb8",
+    "elements": []
+  },
+  {
+    "code": "SL_20_15_27",
+    "name": "Enclosed offices",
+    "color": "#3fc3d2",
+    "elements": []
+  },
+  {
+    "code": "SL_20_15_50",
+    "name": "Meeting rooms",
+    "color": "#af9014",
+    "elements": []
+  },
+  {
+    "code": "SL_20_15_59",
+    "name": "Offices",
+    "color": "#a21863",
+    "elements": []
+  },
+  {
+    "code": "SL_20_15_61",
+    "name": "Open-plan offices",
+    "color": "#d0d958",
+    "elements": []
+  },
+  {
+    "code": "SL_20_15_71",
+    "name": "Reception areas",
+    "color": "#b72cb4",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45",
+    "name": "Motor vehicle maintenance and fuelling spaces",
+    "color": "#bb174a",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45_27",
+    "name": "Electric motor vehicle charging points",
+    "color": "#c3c715",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45_29",
+    "name": "Fuel filling station air and water points",
+    "color": "#6221a8",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45_30",
+    "name": "Fuel filling station forecourts",
+    "color": "#b6af19",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45_31",
+    "name": "Fuel filling station tanks areas",
+    "color": "#571e94",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45_53",
+    "name": "Motor vehicle maintenance areas",
+    "color": "#487dd1",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45_95",
+    "name": "Vehicle inspection pits",
+    "color": "#8cbb37",
+    "elements": []
+  },
+  {
+    "code": "SL_20_45_96",
+    "name": "Vehicle servicing areas",
+    "color": "#88d043",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50",
+    "name": "Commercial spaces",
+    "color": "#96672c",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_03",
+    "name": "Ambient wholesale spaces",
+    "color": "#bbe639",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_05",
+    "name": "Auction rooms",
+    "color": "#8c19a1",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_10",
+    "name": "Beauty salons",
+    "color": "#5dd192",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_12",
+    "name": "Checkout points",
+    "color": "#299fb1",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_22",
+    "name": "Department store shop floors",
+    "color": "#96792a",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_29",
+    "name": "Financial and professional services outlets",
+    "color": "#2e9872",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_30",
+    "name": "Fitting rooms",
+    "color": "#2518d1",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_32",
+    "name": "Food and drink outlets",
+    "color": "#e04d84",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_36",
+    "name": "Hair and beauty salons",
+    "color": "#9f265c",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_37",
+    "name": "Hair salons",
+    "color": "#59d27d",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_47",
+    "name": "Livestock auction rooms",
+    "color": "#1bcc33",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_51",
+    "name": "Market stalls",
+    "color": "#31b329",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_55",
+    "name": "Motor vehicle showrooms",
+    "color": "#dba447",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_70",
+    "name": "Refrigerated wholesale spaces",
+    "color": "#3dd899",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_72",
+    "name": "Retail kiosks",
+    "color": "#977122",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_85",
+    "name": "Supermarket shop floors",
+    "color": "#b30f6d",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_86",
+    "name": "Tan spray booths",
+    "color": "#2255b8",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_87",
+    "name": "Tattoo and piercing parlours",
+    "color": "#663edf",
+    "elements": []
+  },
+  {
+    "code": "SL_20_50_96",
+    "name": "Waste and scrap yards",
+    "color": "#30a02e",
+    "elements": []
+  },
+  {
+    "code": "SL_20_55",
+    "name": "Postal communications spaces",
+    "color": "#2d9ba4",
+    "elements": []
+  },
+  {
+    "code": "SL_20_55_45",
+    "name": "Letter sorting offices",
+    "color": "#852da5",
+    "elements": []
+  },
+  {
+    "code": "SL_20_55_50",
+    "name": "Mail order sorting and despatch facilities",
+    "color": "#6a2b90",
+    "elements": []
+  },
+  {
+    "code": "SL_20_55_60",
+    "name": "Parcel sorting offices",
+    "color": "#a13c34",
+    "elements": []
+  },
+  {
+    "code": "SL_20_55_65",
+    "name": "Post rooms",
+    "color": "#193cc4",
+    "elements": []
+  },
+  {
+    "code": "SL_20_60",
+    "name": "Military protective spaces",
+    "color": "#a22fbf",
+    "elements": []
+  },
+  {
+    "code": "SL_20_60_08",
+    "name": "Bombardment shelters",
+    "color": "#9c55db",
+    "elements": []
+  },
+  {
+    "code": "SL_20_60_27",
+    "name": "Emergency shelters",
+    "color": "#611dea",
+    "elements": []
+  },
+  {
+    "code": "SL_20_60_70",
+    "name": "Radiation protection shelters",
+    "color": "#a7246c",
+    "elements": []
+  },
+  {
+    "code": "SL_20_60_98",
+    "name": "War emergency centres",
+    "color": "#d94750",
+    "elements": []
+  },
+  {
+    "code": "SL_20_62",
+    "name": "Parade spaces",
+    "color": "#e83b3e",
+    "elements": []
+  },
+  {
+    "code": "SL_20_62_65",
+    "name": "Parade grounds",
+    "color": "#5d32ad",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65",
+    "name": "Law enforcement spaces",
+    "color": "#2b44c0",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65_15",
+    "name": "Command and control spaces",
+    "color": "#2350d9",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65_28",
+    "name": "Examination rooms",
+    "color": "#c13d52",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65_39",
+    "name": "Identification control rooms",
+    "color": "#2749d7",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65_40",
+    "name": "Identification suites",
+    "color": "#df9452",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65_41",
+    "name": "Interview monitoring rooms",
+    "color": "#ad54c8",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65_42",
+    "name": "Interview rooms",
+    "color": "#80b811",
+    "elements": []
+  },
+  {
+    "code": "SL_20_65_65",
+    "name": "Police boxes",
+    "color": "#7f21c4",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70",
+    "name": "Judicial spaces",
+    "color": "#31ab49",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70_15",
+    "name": "Courtrooms",
+    "color": "#3fd181",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70_18",
+    "name": "Courtroom viewing galleries",
+    "color": "#2961a8",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70_23",
+    "name": "Defendant docks",
+    "color": "#411aaa",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70_28",
+    "name": "Evidence rooms",
+    "color": "#3362eb",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70_41",
+    "name": "Judicial benches",
+    "color": "#13ca32",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70_44",
+    "name": "Jury boxes",
+    "color": "#af1342",
+    "elements": []
+  },
+  {
+    "code": "SL_20_70_97",
+    "name": "Witness stands",
+    "color": "#3c2995",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75",
+    "name": "Detention spaces",
+    "color": "#2076aa",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_13",
+    "name": "Charge areas",
+    "color": "#942d42",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_15",
+    "name": "Communal inmate dayrooms",
+    "color": "#52c550",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_22",
+    "name": "Detention cells",
+    "color": "#22e876",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_28",
+    "name": "Exercise yards",
+    "color": "#26e6ab",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_35",
+    "name": "Guard stations",
+    "color": "#902637",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_38",
+    "name": "Holding cells",
+    "color": "#30b89d",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_75",
+    "name": "Sally ports",
+    "color": "#1eb4b1",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_77",
+    "name": "Secure visiting rooms",
+    "color": "#ada915",
+    "elements": []
+  },
+  {
+    "code": "SL_20_75_95",
+    "name": "Vehicle impound yards",
+    "color": "#c89c2e",
+    "elements": []
+  },
+  {
+    "code": "SL_20_80",
+    "name": "Weapons training spaces",
+    "color": "#cb3294",
+    "elements": []
+  },
+  {
+    "code": "SL_20_80_03",
+    "name": "Artillery firing ranges",
+    "color": "#339eab",
+    "elements": []
+  },
+  {
+    "code": "SL_20_80_30",
+    "name": "Firing ranges",
+    "color": "#9550d1",
+    "elements": []
+  },
+  {
+    "code": "SL_20_80_63",
+    "name": "Pistol firing ranges",
+    "color": "#af319f",
+    "elements": []
+  },
+  {
+    "code": "SL_20_80_72",
+    "name": "Rifle firing ranges",
+    "color": "#a942e2",
+    "elements": []
+  },
+  {
+    "code": "SL_20_85",
+    "name": "Security spaces",
+    "color": "#b23524",
+    "elements": []
+  },
+  {
+    "code": "SL_20_85_63",
+    "name": "Pedestrian security checkpoints",
+    "color": "#d31fa7",
+    "elements": []
+  },
+  {
+    "code": "SL_20_85_75",
+    "name": "Security control spaces",
+    "color": "#ba6428",
+    "elements": []
+  },
+  {
+    "code": "SL_20_85_80",
+    "name": "Security offices",
+    "color": "#828b27",
+    "elements": []
+  },
+  {
+    "code": "SL_20_85_95",
+    "name": "Vehicular security checkpoints",
+    "color": "#412e92",
+    "elements": []
+  },
+  {
+    "code": "SL_20_90",
+    "name": "Fire and incident support spaces",
+    "color": "#2d80d2",
+    "elements": []
+  },
+  {
+    "code": "SL_20_90_25",
+    "name": "Escape stairs",
+    "color": "#19a059",
+    "elements": []
+  },
+  {
+    "code": "SL_20_90_28",
+    "name": "Firefighting stairs",
+    "color": "#77e14b",
+    "elements": []
+  },
+  {
+    "code": "SL_20_90_30",
+    "name": "Fire refuge spaces",
+    "color": "#c332b9",
+    "elements": []
+  },
+  {
+    "code": "SL_20_90_31",
+    "name": "Fire training spaces",
+    "color": "#41e8e7",
+    "elements": []
+  },
+  {
+    "code": "SL_20_90_60",
+    "name": "Protected escape corridors",
+    "color": "#689f2e",
+    "elements": []
+  },
+  {
+    "code": "SL_20_95",
+    "name": "Protected zones",
+    "color": "#6edf4c",
+    "elements": []
+  },
+  {
+    "code": "SL_20_95_20",
+    "name": "Detection zones",
+    "color": "#aec71d",
+    "elements": []
+  },
+  {
+    "code": "SL_20_95_28",
+    "name": "Evacuation zones",
+    "color": "#219f36",
+    "elements": []
+  },
+  {
+    "code": "SL_20_95_30",
+    "name": "Fire compartments",
+    "color": "#dacf55",
+    "elements": []
+  },
+  {
+    "code": "SL_20_95_32",
+    "name": "Fire suppression zones",
+    "color": "#e516a9",
+    "elements": []
+  },
+  {
+    "code": "SL_20_95_80",
+    "name": "Smoke control zones",
+    "color": "#39ce22",
+    "elements": []
+  },
+  {
+    "code": "SL_25",
+    "name": "Cultural, educational, scientific and information spaces",
+    "color": "#ad3665",
+    "elements": []
+  },
+  {
+    "code": "SL_25_05",
+    "name": "Commemoration spaces",
+    "color": "#1c76b5",
+    "elements": []
+  },
+  {
+    "code": "SL_25_05_72",
+    "name": "Commemoration sites",
+    "color": "#36ac3e",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10",
+    "name": "Educational spaces",
+    "color": "#3465e7",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_04",
+    "name": "Art classrooms",
+    "color": "#b22922",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_05",
+    "name": "Assembly halls",
+    "color": "#bea136",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_08",
+    "name": "Biology teaching laboratories",
+    "color": "#5134c9",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_13",
+    "name": "Chemistry teaching laboratories",
+    "color": "#ddd31a",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_14",
+    "name": "Classrooms",
+    "color": "#2a63e3",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_15",
+    "name": "Common rooms",
+    "color": "#b1b925",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_17",
+    "name": "Craft classrooms",
+    "color": "#9e8222",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_21",
+    "name": "Dance studios",
+    "color": "#d9be1a",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_22",
+    "name": "Dissection theatres",
+    "color": "#3eafbf",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_24",
+    "name": "Drama studios",
+    "color": "#bf8b2a",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_25",
+    "name": "Driving skid pans",
+    "color": "#b83691",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_26",
+    "name": "Driving tuition spaces",
+    "color": "#c12cb9",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_28",
+    "name": "Educational workshops",
+    "color": "#602597",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_30",
+    "name": "Food technology classrooms",
+    "color": "#30ad37",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_40",
+    "name": "Information and communications technology (ICT) laboratories",
+    "color": "#c0953b",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_46",
+    "name": "Language laboratories",
+    "color": "#893bc5",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_47",
+    "name": "Lecture theatres",
+    "color": "#c91d86",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_55",
+    "name": "Music classrooms",
+    "color": "#c22d43",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_58",
+    "name": "Open access computer laboratories",
+    "color": "#1ba573",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_66",
+    "name": "Physics teaching laboratories",
+    "color": "#b11882",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_78",
+    "name": "Seminar rooms",
+    "color": "#8a33ce",
+    "elements": []
+  },
+  {
+    "code": "SL_25_10_84",
+    "name": "Study rooms",
+    "color": "#c9701d",
+    "elements": []
+  },
+  {
+    "code": "SL_25_20",
+    "name": "Design spaces",
+    "color": "#a40e32",
+    "elements": []
+  },
+  {
+    "code": "SL_25_20_04",
+    "name": "Artists' studios",
+    "color": "#cf4f14",
+    "elements": []
+  },
+  {
+    "code": "SL_25_20_18",
+    "name": "Creative art studios",
+    "color": "#2cb83c",
+    "elements": []
+  },
+  {
+    "code": "SL_25_20_23",
+    "name": "Designers' studios",
+    "color": "#868d28",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30",
+    "name": "Scientific and laboratory spaces",
+    "color": "#2148ad",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_02",
+    "name": "Anechoic chambers",
+    "color": "#6fa612",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_04",
+    "name": "Astronomical observatories",
+    "color": "#94ce55",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_05",
+    "name": "Autoclave rooms",
+    "color": "#31e835",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_07",
+    "name": "Biological laboratories",
+    "color": "#762db7",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_10",
+    "name": "Bioscience laboratories",
+    "color": "#c6a637",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_13",
+    "name": "Chemistry laboratories",
+    "color": "#88d415",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_14",
+    "name": "Clean rooms",
+    "color": "#d3942a",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_15",
+    "name": "Clinical biochemistry laboratories",
+    "color": "#25e491",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_16",
+    "name": "Clinical microbiology laboratories",
+    "color": "#4d92d8",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_17",
+    "name": "Clinical pathology laboratories",
+    "color": "#df951b",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_19",
+    "name": "Containment laboratories",
+    "color": "#a5239d",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_21",
+    "name": "Darkrooms",
+    "color": "#a42592",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_22",
+    "name": "Dental laboratories",
+    "color": "#4da616",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_23",
+    "name": "Dissection rooms",
+    "color": "#e21fa7",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_26",
+    "name": "Earth sciences laboratories",
+    "color": "#4bd232",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_27",
+    "name": "Engineering laboratories",
+    "color": "#dc446c",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_28",
+    "name": "Experiment control rooms",
+    "color": "#a456da",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_29",
+    "name": "Flow cytometry rooms",
+    "color": "#e28a48",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_30",
+    "name": "Food testing laboratories",
+    "color": "#cc187f",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_31",
+    "name": "Forensics laboratories",
+    "color": "#c81c93",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_32",
+    "name": "Forensic scientific support rooms",
+    "color": "#10ae37",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_33",
+    "name": "Geology laboratories",
+    "color": "#d8e52c",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_42",
+    "name": "Instrument rooms",
+    "color": "#e427b9",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_46",
+    "name": "Laboratory cold rooms",
+    "color": "#5dd059",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_47",
+    "name": "Laboratory warm rooms",
+    "color": "#333cae",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_50",
+    "name": "Material testing laboratories",
+    "color": "#b5952d",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_66",
+    "name": "Physics laboratories",
+    "color": "#be3a16",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_68",
+    "name": "Psychology laboratories",
+    "color": "#1fbb3f",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_70",
+    "name": "Radiation shielded rooms",
+    "color": "#40c3ef",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_76",
+    "name": "Scientific equipment rooms",
+    "color": "#cfce1c",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_78",
+    "name": "Seismograph rooms",
+    "color": "#43ce73",
+    "elements": []
+  },
+  {
+    "code": "SL_25_30_88",
+    "name": "Testing rooms",
+    "color": "#4e78cb",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50",
+    "name": "Exhibition spaces",
+    "color": "#3b3ad8",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_15",
+    "name": "Collection exhibition spaces",
+    "color": "#6048d0",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_16",
+    "name": "Conservation rooms",
+    "color": "#b437d2",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_21",
+    "name": "Diorama rooms",
+    "color": "#3d2cdd",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_26",
+    "name": "External galleries",
+    "color": "#2dc157",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_29",
+    "name": "Fauna exhibition spaces",
+    "color": "#29abb4",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_31",
+    "name": "Flora exhibition spaces",
+    "color": "#472fe8",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_42",
+    "name": "Internal galleries",
+    "color": "#26c456",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_63",
+    "name": "Planetariums",
+    "color": "#3d22bd",
+    "elements": []
+  },
+  {
+    "code": "SL_25_50_94",
+    "name": "Viewing spaces",
+    "color": "#339f53",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70",
+    "name": "Information spaces",
+    "color": "#5639c1",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70_02",
+    "name": "Archives",
+    "color": "#de207e",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70_04",
+    "name": "Audiovisual archives",
+    "color": "#1ee8bd",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70_05",
+    "name": "Audiovisual study rooms",
+    "color": "#292fc2",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70_13",
+    "name": "Conference rooms",
+    "color": "#92b824",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70_47",
+    "name": "Library rooms",
+    "color": "#15c328",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70_72",
+    "name": "Reading rooms",
+    "color": "#15c87a",
+    "elements": []
+  },
+  {
+    "code": "SL_25_70_73",
+    "name": "Records stores",
+    "color": "#5430e7",
+    "elements": []
+  },
+  {
+    "code": "SL_25_90",
+    "name": "Worship spaces",
+    "color": "#9c34cd",
+    "elements": []
+  },
+  {
+    "code": "SL_25_90_30",
+    "name": "Faith spaces",
+    "color": "#cfde48",
+    "elements": []
+  },
+  {
+    "code": "SL_25_90_65",
+    "name": "Prayer rooms",
+    "color": "#d6396c",
+    "elements": []
+  },
+  {
+    "code": "SL_25_90_78",
+    "name": "Shrines",
+    "color": "#214ecb",
+    "elements": []
+  },
+  {
+    "code": "SL_30",
+    "name": "Industrial spaces",
+    "color": "#1dc0b9",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10",
+    "name": "Mineral extraction spaces",
+    "color": "#d3633e",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10_57",
+    "name": "Offshore oil and gas drilling spaces",
+    "color": "#97361e",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10_59",
+    "name": "Onshore oil and gas drilling spaces",
+    "color": "#ca3ed4",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10_69",
+    "name": "Quarrying areas",
+    "color": "#30d469",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10_85",
+    "name": "Surface mine workings",
+    "color": "#afd013",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10_91",
+    "name": "Underground mine chambers",
+    "color": "#60ac23",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10_93",
+    "name": "Underground mineshafts",
+    "color": "#2dc074",
+    "elements": []
+  },
+  {
+    "code": "SL_30_10_94",
+    "name": "Underground mine tunnels",
+    "color": "#721f95",
+    "elements": []
+  },
+  {
+    "code": "SL_30_20",
+    "name": "Nuclear and chemical management spaces",
+    "color": "#53b8ca",
+    "elements": []
+  },
+  {
+    "code": "SL_30_20_70",
+    "name": "Radioactive decontamination spaces",
+    "color": "#da5156",
+    "elements": []
+  },
+  {
+    "code": "SL_30_20_75",
+    "name": "Radioactive waste package transfer spaces",
+    "color": "#548bd3",
+    "elements": []
+  },
+  {
+    "code": "SL_30_30",
+    "name": "Mineral processing spaces",
+    "color": "#8c38b9",
+    "elements": []
+  },
+  {
+    "code": "SL_30_30_33",
+    "name": "Gas processing spaces",
+    "color": "#31c4dd",
+    "elements": []
+  },
+  {
+    "code": "SL_30_30_58",
+    "name": "Oil processing spaces",
+    "color": "#9643da",
+    "elements": []
+  },
+  {
+    "code": "SL_30_30_59",
+    "name": "Ore processing spaces",
+    "color": "#75bc17",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40",
+    "name": "Animal and plant products processing spaces",
+    "color": "#24c76d",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_07",
+    "name": "Bottling rooms",
+    "color": "#187d9b",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_10",
+    "name": "Butter making rooms",
+    "color": "#a31617",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_18",
+    "name": "Cheesemaking rooms",
+    "color": "#592894",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_30",
+    "name": "Fish processing rooms",
+    "color": "#78da52",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_32",
+    "name": "Fresh fruit and vegetable packing rooms",
+    "color": "#5872d9",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_44",
+    "name": "Juicing rooms",
+    "color": "#7519a1",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_50",
+    "name": "Meat processing rooms",
+    "color": "#3464a7",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_54",
+    "name": "Milk processing rooms",
+    "color": "#30e3c3",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_63",
+    "name": "Plant fibre sorting rooms",
+    "color": "#22829d",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_65",
+    "name": "Poultry and game processing rooms",
+    "color": "#3745b4",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_75",
+    "name": "Sawmills",
+    "color": "#e620dc",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_80",
+    "name": "Silk production rooms",
+    "color": "#d34ba4",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_82",
+    "name": "Spinning rooms",
+    "color": "#c8c955",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_87",
+    "name": "Tanneries",
+    "color": "#6017de",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_88",
+    "name": "Threshing rooms",
+    "color": "#e67d20",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_90",
+    "name": "Tobacco drying rooms",
+    "color": "#d02e46",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_96",
+    "name": "Weaving rooms",
+    "color": "#ae9625",
+    "elements": []
+  },
+  {
+    "code": "SL_30_40_98",
+    "name": "Wool sorting rooms",
+    "color": "#2456b8",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50",
+    "name": "Manufacturing spaces",
+    "color": "#29d9b2",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_27",
+    "name": "Electronics clean rooms",
+    "color": "#cf2c86",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_30",
+    "name": "Heavy industrial spaces",
+    "color": "#11a45f",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_40",
+    "name": "Kiln rooms",
+    "color": "#29928f",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_43",
+    "name": "Light industrial spaces",
+    "color": "#2e6cde",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_50",
+    "name": "Manufacturing workshops",
+    "color": "#13d17d",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_60",
+    "name": "Packaging lines",
+    "color": "#bbcc59",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_61",
+    "name": "Paint spray booths",
+    "color": "#16b9a9",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_62",
+    "name": "Pharmaceuticals clean rooms",
+    "color": "#20739e",
+    "elements": []
+  },
+  {
+    "code": "SL_30_50_64",
+    "name": "Printing spaces",
+    "color": "#d4a45e",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60",
+    "name": "Cleaning and maintenance spaces",
+    "color": "#25c2e3",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_11",
+    "name": "Caretaker rooms",
+    "color": "#6fe915",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_13",
+    "name": "Clothes drying and airing rooms",
+    "color": "#354ce9",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_22",
+    "name": "Decontamination spaces",
+    "color": "#14c896",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_24",
+    "name": "Dry cleaning spaces",
+    "color": "#65b0cc",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_42",
+    "name": "Ironing rooms",
+    "color": "#28d0a0",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_46",
+    "name": "Laundrettes",
+    "color": "#a4d238",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_47",
+    "name": "Laundries",
+    "color": "#3fe455",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_50",
+    "name": "Maintenance workshops",
+    "color": "#d8683b",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_75",
+    "name": "Service laundries",
+    "color": "#15a4e0",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_94",
+    "name": "Vehicle washes",
+    "color": "#ab2391",
+    "elements": []
+  },
+  {
+    "code": "SL_30_60_96",
+    "name": "Wash-up spaces",
+    "color": "#27bd74",
+    "elements": []
+  },
+  {
+    "code": "SL_30_80",
+    "name": "Kinetic power generation spaces",
+    "color": "#3fd12e",
+    "elements": []
+  },
+  {
+    "code": "SL_30_80_96",
+    "name": "Watermill houses",
+    "color": "#cb3c41",
+    "elements": []
+  },
+  {
+    "code": "SL_30_80_97",
+    "name": "Windmill houses",
+    "color": "#ad2e2f",
+    "elements": []
+  },
+  {
+    "code": "SL_30_85",
+    "name": "Marine and water maintenance spaces",
+    "color": "#29956d",
+    "elements": []
+  },
+  {
+    "code": "SL_30_85_08",
+    "name": "Boat repair spaces",
+    "color": "#ae249a",
+    "elements": []
+  },
+  {
+    "code": "SL_30_85_24",
+    "name": "Dry dock chambers",
+    "color": "#3dbb58",
+    "elements": []
+  },
+  {
+    "code": "SL_30_85_30",
+    "name": "Floating docks",
+    "color": "#c9853a",
+    "elements": []
+  },
+  {
+    "code": "SL_30_85_97",
+    "name": "Wet docks",
+    "color": "#e745d7",
+    "elements": []
+  },
+  {
+    "code": "SL_30_90",
+    "name": "Warehousing and distribution spaces",
+    "color": "#304ce7",
+    "elements": []
+  },
+  {
+    "code": "SL_30_90_33",
+    "name": "Goods delivery bays",
+    "color": "#63c32e",
+    "elements": []
+  },
+  {
+    "code": "SL_30_90_48",
+    "name": "Loading docks",
+    "color": "#51e82a",
+    "elements": []
+  },
+  {
+    "code": "SL_30_90_80",
+    "name": "Sorting and distribution spaces",
+    "color": "#1091c3",
+    "elements": []
+  },
+  {
+    "code": "SL_30_90_84",
+    "name": "Storage yards",
+    "color": "#7128b4",
+    "elements": []
+  },
+  {
+    "code": "SL_30_90_96",
+    "name": "Warehouse spaces",
+    "color": "#d5d72c",
+    "elements": []
+  },
+  {
+    "code": "SL_32",
+    "name": "Water and land management spaces",
+    "color": "#5d2ca0",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10",
+    "name": "Agricultural and horticultural spaces",
+    "color": "#349cec",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_03",
+    "name": "Arable fields",
+    "color": "#4cd312",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_26",
+    "name": "Farmyards",
+    "color": "#c1175a",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_28",
+    "name": "Fisheries",
+    "color": "#239225",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_30",
+    "name": "Fish farm tanks",
+    "color": "#1ede33",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_34",
+    "name": "Glasshouse spaces",
+    "color": "#15d2b0",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_39",
+    "name": "Hothouse spaces",
+    "color": "#b71435",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_47",
+    "name": "Livestock fields",
+    "color": "#90db38",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_52",
+    "name": "Milking parlours",
+    "color": "#285fc6",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_55",
+    "name": "Mushroom cultivation spaces",
+    "color": "#e2408d",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_60",
+    "name": "Paddocks",
+    "color": "#16daa4",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_65",
+    "name": "Polytunnel spaces",
+    "color": "#725dcd",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_66",
+    "name": "Poultry batteries",
+    "color": "#6a25c5",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_77",
+    "name": "Shearing spaces",
+    "color": "#ada81f",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_78",
+    "name": "Sheep dips",
+    "color": "#93d753",
+    "elements": []
+  },
+  {
+    "code": "SL_32_10_94",
+    "name": "Vineyard spaces",
+    "color": "#2796a1",
+    "elements": []
+  },
+  {
+    "code": "SL_32_35",
+    "name": "Ground spaces",
+    "color": "#c1158b",
+    "elements": []
+  },
+  {
+    "code": "SL_32_35_22",
+    "name": "Decking areas",
+    "color": "#1fe8a1",
+    "elements": []
+  },
+  {
+    "code": "SL_32_35_24",
+    "name": "Driveways",
+    "color": "#3bc88b",
+    "elements": []
+  },
+  {
+    "code": "SL_32_35_30",
+    "name": "Flower beds",
+    "color": "#5874d7",
+    "elements": []
+  },
+  {
+    "code": "SL_32_35_46",
+    "name": "Lawns",
+    "color": "#3350b6",
+    "elements": []
+  },
+  {
+    "code": "SL_32_35_60",
+    "name": "Patios",
+    "color": "#24aa3d",
+    "elements": []
+  },
+  {
+    "code": "SL_32_35_94",
+    "name": "Vegetable gardens",
+    "color": "#1d8fae",
+    "elements": []
+  },
+  {
+    "code": "SL_32_40",
+    "name": "Land managed spaces",
+    "color": "#8e2a6c",
+    "elements": []
+  },
+  {
+    "code": "SL_32_40_26",
+    "name": "Easement access areas",
+    "color": "#579eca",
+    "elements": []
+  },
+  {
+    "code": "SL_32_40_90",
+    "name": "Tree protection zones",
+    "color": "#5ac9bd",
+    "elements": []
+  },
+  {
+    "code": "SL_32_50",
+    "name": "Marine ways and waterway spaces",
+    "color": "#9aca29",
+    "elements": []
+  },
+  {
+    "code": "SL_32_50_06",
+    "name": "Beach ramps",
+    "color": "#cb1f1d",
+    "elements": []
+  },
+  {
+    "code": "SL_32_50_18",
+    "name": "Deep berths",
+    "color": "#16abcd",
+    "elements": []
+  },
+  {
+    "code": "SL_32_50_47",
+    "name": "Lifeboat vessel launch spaces",
+    "color": "#d81c87",
+    "elements": []
+  },
+  {
+    "code": "SL_32_50_79",
+    "name": "Slipways",
+    "color": "#db145b",
+    "elements": []
+  },
+  {
+    "code": "SL_32_60",
+    "name": "Marine and waterside spaces",
+    "color": "#31a63c",
+    "elements": []
+  },
+  {
+    "code": "SL_32_60_06",
+    "name": "Beaches",
+    "color": "#51c991",
+    "elements": []
+  },
+  {
+    "code": "SL_32_60_55",
+    "name": "Mudflats",
+    "color": "#2aa05c",
+    "elements": []
+  },
+  {
+    "code": "SL_32_60_65",
+    "name": "Pontoons",
+    "color": "#98bb2b",
+    "elements": []
+  },
+  {
+    "code": "SL_32_60_76",
+    "name": "Sand dunes",
+    "color": "#1d21bd",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65",
+    "name": "Natural spaces",
+    "color": "#1cbe63",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_37",
+    "name": "Heathlands",
+    "color": "#48cca1",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_50",
+    "name": "Marshes and wet grasslands",
+    "color": "#31cc66",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_51",
+    "name": "Meadows",
+    "color": "#17b0c0",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_53",
+    "name": "Moorlands",
+    "color": "#a1e633",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_59",
+    "name": "Open grasslands",
+    "color": "#c95db7",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_71",
+    "name": "Riverbeds",
+    "color": "#ad3e2e",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_72",
+    "name": "River reaches",
+    "color": "#1b52d3",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_73",
+    "name": "Rocks and screes",
+    "color": "#304fab",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_76",
+    "name": "Scrub",
+    "color": "#c03236",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_82",
+    "name": "Species-rich grassland",
+    "color": "#40c84a",
+    "elements": []
+  },
+  {
+    "code": "SL_32_65_95",
+    "name": "Washland",
+    "color": "#af26a1",
+    "elements": []
+  },
+  {
+    "code": "SL_32_80",
+    "name": "Semi-natural spaces",
+    "color": "#2ebf9d",
+    "elements": []
+  },
+  {
+    "code": "SL_32_80_03",
+    "name": "Amenity grass areas",
+    "color": "#d820d6",
+    "elements": []
+  },
+  {
+    "code": "SL_32_80_08",
+    "name": "Brownfield sites",
+    "color": "#184a9a",
+    "elements": []
+  },
+  {
+    "code": "SL_32_80_23",
+    "name": "Disused mineral extraction sites",
+    "color": "#c72e61",
+    "elements": []
+  },
+  {
+    "code": "SL_32_80_50",
+    "name": "Mowing strips",
+    "color": "#e326d1",
+    "elements": []
+  },
+  {
+    "code": "SL_32_80_89",
+    "name": "Transport corridor verges",
+    "color": "#4cd8aa",
+    "elements": []
+  },
+  {
+    "code": "SL_35",
+    "name": "Medical, health, welfare and sanitary spaces",
+    "color": "#175fd0",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10",
+    "name": "Medical spaces",
+    "color": "#bc2a2e",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_08",
+    "name": "Birthing rooms",
+    "color": "#693198",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_10",
+    "name": "Burns units",
+    "color": "#2b3ca6",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_15",
+    "name": "Consulting rooms",
+    "color": "#5c4dc8",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_30",
+    "name": "First aid posts",
+    "color": "#e35139",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_31",
+    "name": "First aid rooms",
+    "color": "#578ad0",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_36",
+    "name": "Hearing test rooms",
+    "color": "#8d3194",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_39",
+    "name": "Hydrotherapy pools",
+    "color": "#d1912c",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_42",
+    "name": "Intensive care units",
+    "color": "#2887ea",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_43",
+    "name": "Isolation units",
+    "color": "#69cc61",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_51",
+    "name": "Medical scanning and x-ray rooms",
+    "color": "#3a13c5",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_53",
+    "name": "Medical treatment spaces",
+    "color": "#942b27",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_58",
+    "name": "Occupational therapy rooms",
+    "color": "#8a52c6",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_59",
+    "name": "Operating theatres",
+    "color": "#34c3b0",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_64",
+    "name": "Pharmaceutical dispensaries",
+    "color": "#52c885",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_65",
+    "name": "Phototherapy spaces",
+    "color": "#ce3e95",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_66",
+    "name": "Physiotherapy rooms",
+    "color": "#b123cd",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_70",
+    "name": "Radiography rooms",
+    "color": "#3437df",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_71",
+    "name": "Radiotherapy rooms",
+    "color": "#8d2d71",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_73",
+    "name": "Recovery rooms",
+    "color": "#5415da",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_74",
+    "name": "Rehabilitation rooms",
+    "color": "#34d194",
+    "elements": []
+  },
+  {
+    "code": "SL_35_10_96",
+    "name": "Wards",
+    "color": "#ab1f12",
+    "elements": []
+  },
+  {
+    "code": "SL_35_50",
+    "name": "Welfare spaces",
+    "color": "#aae337",
+    "elements": []
+  },
+  {
+    "code": "SL_35_50_17",
+    "name": "Crèches and nurseries",
+    "color": "#efcc42",
+    "elements": []
+  },
+  {
+    "code": "SL_35_50_21",
+    "name": "Day-care spaces",
+    "color": "#28488e",
+    "elements": []
+  },
+  {
+    "code": "SL_35_50_60",
+    "name": "Parent and baby rooms",
+    "color": "#77a433",
+    "elements": []
+  },
+  {
+    "code": "SL_35_50_75",
+    "name": "Sauna rooms",
+    "color": "#8f243f",
+    "elements": []
+  },
+  {
+    "code": "SL_35_50_90",
+    "name": "Treatment rooms",
+    "color": "#9c9130",
+    "elements": []
+  },
+  {
+    "code": "SL_35_60",
+    "name": "Food management spaces",
+    "color": "#621f98",
+    "elements": []
+  },
+  {
+    "code": "SL_35_60_14",
+    "name": "Commercial kitchens",
+    "color": "#42d29c",
+    "elements": []
+  },
+  {
+    "code": "SL_35_60_16",
+    "name": "Cooking spaces",
+    "color": "#5a4bd2",
+    "elements": []
+  },
+  {
+    "code": "SL_35_60_30",
+    "name": "Food preparation areas",
+    "color": "#6dac38",
+    "elements": []
+  },
+  {
+    "code": "SL_35_60_56",
+    "name": "Non-domestic kitchens",
+    "color": "#cd3799",
+    "elements": []
+  },
+  {
+    "code": "SL_35_70",
+    "name": "Funerary spaces",
+    "color": "#4dcc14",
+    "elements": []
+  },
+  {
+    "code": "SL_35_70_12",
+    "name": "Cemetery plots",
+    "color": "#5c19a7",
+    "elements": []
+  },
+  {
+    "code": "SL_35_70_15",
+    "name": "Columbariums",
+    "color": "#c96320",
+    "elements": []
+  },
+  {
+    "code": "SL_35_70_18",
+    "name": "Crematorium oven rooms",
+    "color": "#d845c3",
+    "elements": []
+  },
+  {
+    "code": "SL_35_70_32",
+    "name": "Funeral vaults",
+    "color": "#9e8d2e",
+    "elements": []
+  },
+  {
+    "code": "SL_35_70_50",
+    "name": "Mausoleums",
+    "color": "#daac24",
+    "elements": []
+  },
+  {
+    "code": "SL_35_70_90",
+    "name": "Tombs",
+    "color": "#3b1f96",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80",
+    "name": "Sanitary spaces",
+    "color": "#51ceb7",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80_02",
+    "name": "Adult changing rooms",
+    "color": "#36b477",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80_06",
+    "name": "Baby changing rooms",
+    "color": "#35b8ab",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80_08",
+    "name": "Bathrooms",
+    "color": "#1420b7",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80_59",
+    "name": "Open shower areas",
+    "color": "#26e74d",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80_68",
+    "name": "Public toilets",
+    "color": "#1ee9a9",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80_80",
+    "name": "Showers",
+    "color": "#14a634",
+    "elements": []
+  },
+  {
+    "code": "SL_35_80_89",
+    "name": "Toilets",
+    "color": "#348a2d",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85",
+    "name": "Animal spaces",
+    "color": "#cf9a21",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_00",
+    "name": "Animal arks",
+    "color": "#7d2dcc",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_01",
+    "name": "Animal cages",
+    "color": "#454fe8",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_03",
+    "name": "Animal enclosures",
+    "color": "#de34ee",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_04",
+    "name": "Animal exercise arenas",
+    "color": "#aa5114",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_05",
+    "name": "Aviaries",
+    "color": "#e6ba35",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_12",
+    "name": "Cattle byres",
+    "color": "#c2469a",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_39",
+    "name": "Fish tanks",
+    "color": "#249ab5",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_45",
+    "name": "Kennels",
+    "color": "#3d46e8",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_47",
+    "name": "Loose boxes",
+    "color": "#a1279f",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_62",
+    "name": "Pens",
+    "color": "#18699d",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_83",
+    "name": "Stables",
+    "color": "#339a72",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_84",
+    "name": "Stable yards",
+    "color": "#23a4a0",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_85",
+    "name": "Stalls",
+    "color": "#c87b56",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_86",
+    "name": "Sties",
+    "color": "#345d9e",
+    "elements": []
+  },
+  {
+    "code": "SL_35_85_88",
+    "name": "Tack rooms",
+    "color": "#15ae4e",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90",
+    "name": "Animal medical, health, welfare and funerary spaces",
+    "color": "#7f9a1e",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_10",
+    "name": "Animal burial plots",
+    "color": "#bd326b",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_15",
+    "name": "Animal clinics",
+    "color": "#e1472e",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_22",
+    "name": "Animal dispensaries",
+    "color": "#8c1e9f",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_32",
+    "name": "Animal funerary spaces",
+    "color": "#b17932",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_34",
+    "name": "Animal grooming facilities",
+    "color": "#9521ae",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_37",
+    "name": "Animal hydrotherapy pools",
+    "color": "#c0cc3b",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_59",
+    "name": "Animal operating theatres",
+    "color": "#c03972",
+    "elements": []
+  },
+  {
+    "code": "SL_35_90_72",
+    "name": "Animal wards",
+    "color": "#1ea464",
+    "elements": []
+  },
+  {
+    "code": "SL_40",
+    "name": "Recreational spaces",
+    "color": "#4eb925",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05",
+    "name": "Amusement spaces",
+    "color": "#5f54cf",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_03",
+    "name": "Amusement arcades",
+    "color": "#c427ed",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_13",
+    "name": "Casino floors",
+    "color": "#c74aa4",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_27",
+    "name": "Esport spaces",
+    "color": "#d5bd52",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_42",
+    "name": "Indoor fairground spaces",
+    "color": "#54c776",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_43",
+    "name": "Indoor play spaces",
+    "color": "#10a6bd",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_58",
+    "name": "Observation decks",
+    "color": "#a3298d",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_59",
+    "name": "Outdoor activity areas",
+    "color": "#88bc16",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_60",
+    "name": "Outdoor fairground spaces",
+    "color": "#5f33e2",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_61",
+    "name": "Outdoor playgrounds",
+    "color": "#e37216",
+    "elements": []
+  },
+  {
+    "code": "SL_40_05_68",
+    "name": "Public parks and gardens",
+    "color": "#64c438",
+    "elements": []
+  },
+  {
+    "code": "SL_40_20",
+    "name": "Dining spaces",
+    "color": "#a8321a",
+    "elements": []
+  },
+  {
+    "code": "SL_40_20_06",
+    "name": "Bars",
+    "color": "#27993d",
+    "elements": []
+  },
+  {
+    "code": "SL_40_20_09",
+    "name": "Beverage stations",
+    "color": "#3f23b0",
+    "elements": []
+  },
+  {
+    "code": "SL_40_20_27",
+    "name": "Enclosed dining areas",
+    "color": "#e6379c",
+    "elements": []
+  },
+  {
+    "code": "SL_40_20_28",
+    "name": "Food courts",
+    "color": "#a1308a",
+    "elements": []
+  },
+  {
+    "code": "SL_40_20_59",
+    "name": "Outdoor dining areas",
+    "color": "#95872f",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60",
+    "name": "Performing arts spaces",
+    "color": "#3463e8",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_05",
+    "name": "Auditoriums",
+    "color": "#ec18ad",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_06",
+    "name": "Bandstands",
+    "color": "#104db4",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_11",
+    "name": "Catwalks",
+    "color": "#812c95",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_13",
+    "name": "Circus rings",
+    "color": "#5ad2be",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_21",
+    "name": "Dance floors",
+    "color": "#e72936",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_31",
+    "name": "Fixed stages",
+    "color": "#992b68",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_40",
+    "name": "Indoor theatre spaces",
+    "color": "#809130",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_52",
+    "name": "Mobile stages",
+    "color": "#6b26a9",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_58",
+    "name": "Orchestra pits",
+    "color": "#43e283",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_59",
+    "name": "Outdoor theatre spaces",
+    "color": "#e47a24",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_78",
+    "name": "Sound recording studios",
+    "color": "#a63067",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_80",
+    "name": "Sound shells",
+    "color": "#323399",
+    "elements": []
+  },
+  {
+    "code": "SL_40_60_81",
+    "name": "Sound stages",
+    "color": "#3fab34",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65",
+    "name": "Performing arts ancillary spaces",
+    "color": "#219d6b",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_04",
+    "name": "Audience lobbies",
+    "color": "#1b5be1",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_24",
+    "name": "Dressing rooms",
+    "color": "#1da022",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_35",
+    "name": "Green rooms",
+    "color": "#832aa2",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_47",
+    "name": "Lighting control booths",
+    "color": "#b6ca1f",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_66",
+    "name": "Projection booths",
+    "color": "#af2d3d",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_70",
+    "name": "Recording control booths",
+    "color": "#34eb52",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_72",
+    "name": "Rehearsal rooms",
+    "color": "#d54cb4",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_76",
+    "name": "Scenery control booths",
+    "color": "#b1692e",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_79",
+    "name": "Sound control booths",
+    "color": "#3ce070",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_80",
+    "name": "Sound locks",
+    "color": "#8f54d5",
+    "elements": []
+  },
+  {
+    "code": "SL_40_65_85",
+    "name": "Stage wings",
+    "color": "#2520cf",
+    "elements": []
+  },
+  {
+    "code": "SL_42",
+    "name": "Sport and activity spaces",
+    "color": "#b5b91d",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15",
+    "name": "Courts, pitches and field sports spaces",
+    "color": "#9c1b16",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_37",
+    "name": "High jump areas",
+    "color": "#d94a43",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_42",
+    "name": "Indoor sports courts and pitches",
+    "color": "#77d347",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_44",
+    "name": "Javelin throwing areas",
+    "color": "#5fd3a5",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_47",
+    "name": "Long jump tracks and pits",
+    "color": "#bbd314",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_59",
+    "name": "Outdoor sports courts",
+    "color": "#c24261",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_60",
+    "name": "Outdoor sports pitches and fields",
+    "color": "#4b9dd7",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_65",
+    "name": "Pole vaulting areas",
+    "color": "#1717a1",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_74",
+    "name": "Running tracks",
+    "color": "#e56b48",
+    "elements": []
+  },
+  {
+    "code": "SL_42_15_78",
+    "name": "Shot put and hammer throwing areas",
+    "color": "#359824",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40",
+    "name": "Indoor activity spaces",
+    "color": "#b63237",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_09",
+    "name": "Bouldering spaces",
+    "color": "#ba1723",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_14",
+    "name": "Climbing wall areas",
+    "color": "#c842bc",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_20",
+    "name": "Cycle tracks",
+    "color": "#4ede99",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_23",
+    "name": "Dojo",
+    "color": "#8c47da",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_30",
+    "name": "Fitness rooms",
+    "color": "#9bc746",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_35",
+    "name": "Gymnasiums",
+    "color": "#ba2977",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_37",
+    "name": "Gymnastics areas",
+    "color": "#406fd2",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_79",
+    "name": "Snooker, billiards and pool halls",
+    "color": "#399f1a",
+    "elements": []
+  },
+  {
+    "code": "SL_42_40_90",
+    "name": "Ten pin bowling alleys",
+    "color": "#974c32",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55",
+    "name": "Outdoor activity spaces",
+    "color": "#b83539",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_01",
+    "name": "Archery ranges",
+    "color": "#da506f",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_07",
+    "name": "BMX cycling tracks",
+    "color": "#c73465",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_08",
+    "name": "Bowling greens",
+    "color": "#d5ad57",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_17",
+    "name": "Cross-country cycling courses",
+    "color": "#5daf1d",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_18",
+    "name": "Cross-country equestrian courses",
+    "color": "#129cad",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_19",
+    "name": "Cross-country rallying courses",
+    "color": "#37c72b",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_20",
+    "name": "Cross-country running courses",
+    "color": "#c53da8",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_23",
+    "name": "Dog racing tracks",
+    "color": "#4ce14c",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_26",
+    "name": "Equestrian arenas",
+    "color": "#aceb1b",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_35",
+    "name": "Golf fairways",
+    "color": "#2ccd5a",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_39",
+    "name": "Horse racing courses",
+    "color": "#b54428",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_53",
+    "name": "Motor racing tracks",
+    "color": "#a3cb44",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_60",
+    "name": "Parkour courses",
+    "color": "#a99c37",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_65",
+    "name": "Putting greens",
+    "color": "#95da3e",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_72",
+    "name": "Road running courses",
+    "color": "#a7d04b",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_76",
+    "name": "Skateboarding parks",
+    "color": "#5914c5",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_82",
+    "name": "Speedway tracks",
+    "color": "#792adf",
+    "elements": []
+  },
+  {
+    "code": "SL_42_55_96",
+    "name": "Walking trails",
+    "color": "#41c451",
+    "elements": []
+  },
+  {
+    "code": "SL_42_80",
+    "name": "Sports and activity ancillary spaces",
+    "color": "#47bcd1",
+    "elements": []
+  },
+  {
+    "code": "SL_42_80_65",
+    "name": "Press boxes",
+    "color": "#4c59d0",
+    "elements": []
+  },
+  {
+    "code": "SL_42_80_88",
+    "name": "Technical areas and dugouts",
+    "color": "#a21a69",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85",
+    "name": "Swimming spaces",
+    "color": "#ed9a39",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_23",
+    "name": "Diving pools",
+    "color": "#c32a4b",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_64",
+    "name": "Plunge pools",
+    "color": "#9324a0",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_80",
+    "name": "Spa pools",
+    "color": "#bb1ed4",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_82",
+    "name": "Splash pools",
+    "color": "#64cf44",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_83",
+    "name": "Swimming pools",
+    "color": "#47dd6a",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_94",
+    "name": "Water flumes, slides and tubes",
+    "color": "#5dc811",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_97",
+    "name": "Wave pools",
+    "color": "#35eb91",
+    "elements": []
+  },
+  {
+    "code": "SL_42_85_98",
+    "name": "Whirlpools",
+    "color": "#1e26a3",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90",
+    "name": "Water activity spaces",
+    "color": "#53cec7",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90_11",
+    "name": "Canoe slalom courses",
+    "color": "#1219a6",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90_12",
+    "name": "Canoe sprint courses",
+    "color": "#c74bc6",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90_50",
+    "name": "Motorboat courses",
+    "color": "#b0aa2d",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90_73",
+    "name": "Rowing courses",
+    "color": "#bb1318",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90_75",
+    "name": "Sailing courses",
+    "color": "#b817ca",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90_97",
+    "name": "Water skiing courses",
+    "color": "#cb8534",
+    "elements": []
+  },
+  {
+    "code": "SL_42_90_98",
+    "name": "White water canoe courses",
+    "color": "#13c7d2",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95",
+    "name": "Winter sports spaces",
+    "color": "#52a215",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_02",
+    "name": "Alpine skiing courses",
+    "color": "#4178db",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_04",
+    "name": "Artificial ski slopes",
+    "color": "#b624da",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_08",
+    "name": "Bobsleigh courses",
+    "color": "#a92b88",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_19",
+    "name": "Cross-country skiing courses",
+    "color": "#17beb2",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_20",
+    "name": "Curling rinks",
+    "color": "#c4409f",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_32",
+    "name": "Freestyle skiing courses",
+    "color": "#3264ab",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_40",
+    "name": "Ice skating rinks",
+    "color": "#18a214",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_76",
+    "name": "Short track speed skating tracks",
+    "color": "#4ec3dd",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_79",
+    "name": "Ski jumps",
+    "color": "#5a15d2",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_80",
+    "name": "Snowboarding courses",
+    "color": "#34d968",
+    "elements": []
+  },
+  {
+    "code": "SL_42_95_83",
+    "name": "Speed skating courses",
+    "color": "#97d557",
+    "elements": []
+  },
+  {
+    "code": "SL_45",
+    "name": "Residential spaces",
+    "color": "#5d1abd",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10",
+    "name": "Living spaces",
+    "color": "#1e50a9",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_06",
+    "name": "Balconies",
+    "color": "#9537ac",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_08",
+    "name": "Bedroom-studies",
+    "color": "#4d4be0",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_09",
+    "name": "Bedrooms",
+    "color": "#28cf43",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_12",
+    "name": "Caravan pitches",
+    "color": "#298f4d",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_14",
+    "name": "Communal living rooms",
+    "color": "#7027a8",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_16",
+    "name": "Concierge offices",
+    "color": "#3aaed6",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_18",
+    "name": "Conservatories",
+    "color": "#bb29a6",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_22",
+    "name": "Domestic dining rooms",
+    "color": "#2c9d75",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_23",
+    "name": "Domestic kitchens",
+    "color": "#18af8a",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_24",
+    "name": "Dormitories",
+    "color": "#95b922",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_37",
+    "name": "Hotel rooms",
+    "color": "#5185c5",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_44",
+    "name": "Kitchen-dining rooms",
+    "color": "#ec8123",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_49",
+    "name": "Living rooms",
+    "color": "#2fb78a",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_57",
+    "name": "Nursing home bedrooms",
+    "color": "#9139d9",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_60",
+    "name": "Panic rooms",
+    "color": "#a7b339",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_85",
+    "name": "Studies",
+    "color": "#5636ed",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_88",
+    "name": "Tent pitches",
+    "color": "#bf242c",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_93",
+    "name": "Utility rooms",
+    "color": "#44ee80",
+    "elements": []
+  },
+  {
+    "code": "SL_45_10_94",
+    "name": "Verandas",
+    "color": "#35e862",
+    "elements": []
+  },
+  {
+    "code": "SL_50",
+    "name": "Waste disposal spaces and locations",
+    "color": "#c26738",
+    "elements": []
+  },
+  {
+    "code": "SL_50_10",
+    "name": "Gas waste collection spaces",
+    "color": "#cfa45a",
+    "elements": []
+  },
+  {
+    "code": "SL_50_10_94",
+    "name": "Waste gas storage spaces",
+    "color": "#84b518",
+    "elements": []
+  },
+  {
+    "code": "SL_50_20",
+    "name": "Wet waste collection spaces",
+    "color": "#1893c1",
+    "elements": []
+  },
+  {
+    "code": "SL_50_25",
+    "name": "Drainage collection locations",
+    "color": "#a655d9",
+    "elements": []
+  },
+  {
+    "code": "SL_50_25_36",
+    "name": "Grip inlets",
+    "color": "#1ea327",
+    "elements": []
+  },
+  {
+    "code": "SL_50_25_41",
+    "name": "Inlet discharge",
+    "color": "#3453ce",
+    "elements": []
+  },
+  {
+    "code": "SL_50_25_59",
+    "name": "Outlet discharge",
+    "color": "#dd9b22",
+    "elements": []
+  },
+  {
+    "code": "SL_50_30",
+    "name": "Drainage collection spaces",
+    "color": "#1c76e6",
+    "elements": []
+  },
+  {
+    "code": "SL_50_35",
+    "name": "Wastewater collection spaces",
+    "color": "#2a68af",
+    "elements": []
+  },
+  {
+    "code": "SL_50_35_60",
+    "name": "Solid waste storage spaces",
+    "color": "#bf6610",
+    "elements": []
+  },
+  {
+    "code": "SL_50_40",
+    "name": "Dry waste collection spaces",
+    "color": "#255e99",
+    "elements": []
+  },
+  {
+    "code": "SL_50_40_24",
+    "name": "Dry waste storage spaces",
+    "color": "#2fdb74",
+    "elements": []
+  },
+  {
+    "code": "SL_50_40_72",
+    "name": "Refuse storage space",
+    "color": "#accb50",
+    "elements": []
+  },
+  {
+    "code": "SL_50_50",
+    "name": "Gas waste treatment and disposal spaces",
+    "color": "#50d47d",
+    "elements": []
+  },
+  {
+    "code": "SL_50_50_92",
+    "name": "Waste gas treatment spaces",
+    "color": "#19c870",
+    "elements": []
+  },
+  {
+    "code": "SL_50_60",
+    "name": "Wet waste treatment and disposal spaces",
+    "color": "#aa1b35",
+    "elements": []
+  },
+  {
+    "code": "SL_50_60_26",
+    "name": "Effluent tanks",
+    "color": "#a8cf32",
+    "elements": []
+  },
+  {
+    "code": "SL_50_60_28",
+    "name": "Evaporation ponds",
+    "color": "#c14dda",
+    "elements": []
+  },
+  {
+    "code": "SL_50_60_94",
+    "name": "Waste liquids treatment spaces",
+    "color": "#3b56ca",
+    "elements": []
+  },
+  {
+    "code": "SL_50_60_95",
+    "name": "Waste liquids storage spaces",
+    "color": "#23e74e",
+    "elements": []
+  },
+  {
+    "code": "SL_50_60_97",
+    "name": "Wet waste storage spaces",
+    "color": "#242492",
+    "elements": []
+  },
+  {
+    "code": "SL_50_70",
+    "name": "Drainage treatment and disposal spaces",
+    "color": "#d68d5b",
+    "elements": []
+  },
+  {
+    "code": "SL_50_75",
+    "name": "Wastewater treatment and disposal spaces",
+    "color": "#d038d8",
+    "elements": []
+  },
+  {
+    "code": "SL_50_75_40",
+    "name": "Wastewater treatment spaces",
+    "color": "#2414c9",
+    "elements": []
+  },
+  {
+    "code": "SL_50_75_70",
+    "name": "Wastewater disposal spaces",
+    "color": "#2d80be",
+    "elements": []
+  },
+  {
+    "code": "SL_50_80",
+    "name": "Dry waste treatment and disposal spaces",
+    "color": "#189d98",
+    "elements": []
+  },
+  {
+    "code": "SL_50_80_40",
+    "name": "Dry waste treatment spaces",
+    "color": "#13acb7",
+    "elements": []
+  },
+  {
+    "code": "SL_50_80_70",
+    "name": "Dry waste disposal spaces",
+    "color": "#c55546",
+    "elements": []
+  },
+  {
+    "code": "SL_55",
+    "name": "Piped supply spaces",
+    "color": "#a8183b",
+    "elements": []
+  },
+  {
+    "code": "SL_55_05",
+    "name": "Gas extraction and treatment spaces",
+    "color": "#2057cf",
+    "elements": []
+  },
+  {
+    "code": "SL_55_05_30",
+    "name": "Gas extraction spaces",
+    "color": "#59c02e",
+    "elements": []
+  },
+  {
+    "code": "SL_55_05_70",
+    "name": "Gas treatment spaces",
+    "color": "#bf20a7",
+    "elements": []
+  },
+  {
+    "code": "SL_55_10",
+    "name": "Liquid fuel extraction and treatment spaces",
+    "color": "#3143d9",
+    "elements": []
+  },
+  {
+    "code": "SL_55_10_10",
+    "name": "Oil extraction spaces",
+    "color": "#c03880",
+    "elements": []
+  },
+  {
+    "code": "SL_55_10_50",
+    "name": "Oil treatment spaces",
+    "color": "#e93052",
+    "elements": []
+  },
+  {
+    "code": "SL_55_15",
+    "name": "Water extraction and treatment spaces",
+    "color": "#32a535",
+    "elements": []
+  },
+  {
+    "code": "SL_55_15_10",
+    "name": "Water extraction spaces",
+    "color": "#54d1ce",
+    "elements": []
+  },
+  {
+    "code": "SL_55_15_50",
+    "name": "Water treatment spaces",
+    "color": "#c0ca4a",
+    "elements": []
+  },
+  {
+    "code": "SL_55_20",
+    "name": "Gas supply spaces",
+    "color": "#81a81c",
+    "elements": []
+  },
+  {
+    "code": "SL_55_20_34",
+    "name": "Gas storage spaces",
+    "color": "#1e4bd4",
+    "elements": []
+  },
+  {
+    "code": "SL_55_20_65",
+    "name": "Service gas supply pipes",
+    "color": "#e09c22",
+    "elements": []
+  },
+  {
+    "code": "SL_55_30",
+    "name": "Fire extinguishing supply spaces",
+    "color": "#c1358a",
+    "elements": []
+  },
+  {
+    "code": "SL_55_40",
+    "name": "Steam supply spaces",
+    "color": "#cd52c4",
+    "elements": []
+  },
+  {
+    "code": "SL_55_50",
+    "name": "Liquid fuel supply spaces",
+    "color": "#a81b94",
+    "elements": []
+  },
+  {
+    "code": "SL_55_50_32",
+    "name": "Fuel storage areas",
+    "color": "#50af17",
+    "elements": []
+  },
+  {
+    "code": "SL_55_50_58",
+    "name": "Oil storage spaces",
+    "color": "#9e1630",
+    "elements": []
+  },
+  {
+    "code": "SL_55_60",
+    "name": "Process liquid supply spaces",
+    "color": "#6c35d1",
+    "elements": []
+  },
+  {
+    "code": "SL_55_65",
+    "name": "Ventilation and air conditioning spaces",
+    "color": "#2380aa",
+    "elements": []
+  },
+  {
+    "code": "SL_55_70",
+    "name": "Water supply spaces",
+    "color": "#2e41aa",
+    "elements": []
+  },
+  {
+    "code": "SL_55_70_65",
+    "name": "Private water supply pipes",
+    "color": "#26ac8a",
+    "elements": []
+  },
+  {
+    "code": "SL_55_90",
+    "name": "Piped solids supply spaces",
+    "color": "#16e621",
+    "elements": []
+  },
+  {
+    "code": "SL_60",
+    "name": "Heating, cooling and refrigeration spaces",
+    "color": "#929027",
+    "elements": []
+  },
+  {
+    "code": "SL_60_30",
+    "name": "Rail and paving heating spaces",
+    "color": "#233faa",
+    "elements": []
+  },
+  {
+    "code": "SL_60_40",
+    "name": "Space heating and cooling spaces",
+    "color": "#5cd268",
+    "elements": []
+  },
+  {
+    "code": "SL_60_60",
+    "name": "Refrigeration spaces",
+    "color": "#db4b65",
+    "elements": []
+  },
+  {
+    "code": "SL_60_80",
+    "name": "Drying spaces",
+    "color": "#76d24c",
+    "elements": []
+  },
+  {
+    "code": "SL_60_80_25",
+    "name": "Drying rooms",
+    "color": "#eda343",
+    "elements": []
+  },
+  {
+    "code": "SL_70",
+    "name": "Electrical power generation and lighting spaces",
+    "color": "#145ce2",
+    "elements": []
+  },
+  {
+    "code": "SL_70_10",
+    "name": "Electrical power generation spaces",
+    "color": "#9618e5",
+    "elements": []
+  },
+  {
+    "code": "SL_70_10_91",
+    "name": "Turbine rooms",
+    "color": "#7be23b",
+    "elements": []
+  },
+  {
+    "code": "SL_70_30",
+    "name": "Electricity distribution and transmission spaces",
+    "color": "#1022b4",
+    "elements": []
+  },
+  {
+    "code": "SL_70_30_35",
+    "name": "High voltage electricity substation chambers",
+    "color": "#2620e4",
+    "elements": []
+  },
+  {
+    "code": "SL_70_30_45",
+    "name": "Low voltage electricity substation chambers",
+    "color": "#6631c5",
+    "elements": []
+  },
+  {
+    "code": "SL_75",
+    "name": "Communications, security, safety and protection spaces",
+    "color": "#7027eb",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10",
+    "name": "Communications spaces",
+    "color": "#973d30",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_21",
+    "name": "Communications equipment rooms",
+    "color": "#3ec4aa",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_23",
+    "name": "Digital data transmission networks",
+    "color": "#82c73d",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_70",
+    "name": "Radio broadcast control booths",
+    "color": "#a02e45",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_73",
+    "name": "Radio studios",
+    "color": "#b08021",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_88",
+    "name": "Telecommunications control spaces",
+    "color": "#9c611a",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_89",
+    "name": "Telephone boxes and booths",
+    "color": "#c13dc3",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_90",
+    "name": "Telephone exchange spaces",
+    "color": "#79ac25",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_91",
+    "name": "Television broadcast control booths",
+    "color": "#19b1c8",
+    "elements": []
+  },
+  {
+    "code": "SL_75_10_93",
+    "name": "Television studios",
+    "color": "#3e71ce",
+    "elements": []
+  },
+  {
+    "code": "SL_75_30",
+    "name": "Signalling spaces",
+    "color": "#1933b6",
+    "elements": []
+  },
+  {
+    "code": "SL_75_30_80",
+    "name": "Signal boxes",
+    "color": "#2a9b53",
+    "elements": []
+  },
+  {
+    "code": "SL_75_40",
+    "name": "Electronic security spaces",
+    "color": "#a8141f",
+    "elements": []
+  },
+  {
+    "code": "SL_75_40_28",
+    "name": "Electronic security control rooms",
+    "color": "#23c28f",
+    "elements": []
+  },
+  {
+    "code": "SL_75_50",
+    "name": "Safety and protection spaces",
+    "color": "#8d5b29",
+    "elements": []
+  },
+  {
+    "code": "SL_75_60",
+    "name": "Environmental safety",
+    "color": "#53c6c3",
+    "elements": []
+  },
+  {
+    "code": "SL_75_70",
+    "name": "Control and management spaces",
+    "color": "#7d35eb",
+    "elements": []
+  },
+  {
+    "code": "SL_75_80",
+    "name": "Protection spaces",
+    "color": "#57b5d8",
+    "elements": []
+  },
+  {
+    "code": "SL_80",
+    "name": "Transport spaces",
+    "color": "#1999ac",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05",
+    "name": "Aerospace ground spaces",
+    "color": "#38caa8",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_02",
+    "name": "Aeroplane landing strips",
+    "color": "#4928c5",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_03",
+    "name": "Aeroplane runways",
+    "color": "#ae1d68",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_04",
+    "name": "Aircraft fuelling spaces",
+    "color": "#30adb5",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_05",
+    "name": "Aircraft manoeuvring areas",
+    "color": "#224da4",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_06",
+    "name": "Aircraft standing areas",
+    "color": "#42e4e3",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_07",
+    "name": "Aircraft storage spaces",
+    "color": "#cd3fdb",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_33",
+    "name": "Gliding runways",
+    "color": "#b3c215",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_37",
+    "name": "Hang-gliding launch spaces",
+    "color": "#5014a7",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_38",
+    "name": "Helipads",
+    "color": "#b51f2f",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_82",
+    "name": "Spacecraft landing strips",
+    "color": "#cd4e92",
+    "elements": []
+  },
+  {
+    "code": "SL_80_05_84",
+    "name": "Spacecraft launch pads",
+    "color": "#cb4ba7",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10",
+    "name": "Loading and embarkation spaces",
+    "color": "#4c9c1b",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_06",
+    "name": "Baggage claim areas",
+    "color": "#ed493f",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_07",
+    "name": "Baggage handling areas",
+    "color": "#6527b9",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_09",
+    "name": "Boarding areas",
+    "color": "#a81331",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_10",
+    "name": "Bus stops",
+    "color": "#e21bbf",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_12",
+    "name": "Cargo handling areas",
+    "color": "#e7a747",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_13",
+    "name": "Cargo loading areas",
+    "color": "#3843c7",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_16",
+    "name": "Concourses",
+    "color": "#a71e94",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_20",
+    "name": "Customs control areas",
+    "color": "#28b740",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_22",
+    "name": "Departure lounges",
+    "color": "#4058d1",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_55",
+    "name": "Passenger gates",
+    "color": "#d6b558",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_60",
+    "name": "Passport control offices",
+    "color": "#17c2ad",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_77",
+    "name": "Security screening areas",
+    "color": "#1ecab1",
+    "elements": []
+  },
+  {
+    "code": "SL_80_10_80",
+    "name": "Ship gangways",
+    "color": "#3c9f2f",
+    "elements": []
+  },
+  {
+    "code": "SL_80_15",
+    "name": "Aerospace maintenance spaces",
+    "color": "#10b618",
+    "elements": []
+  },
+  {
+    "code": "SL_80_15_01",
+    "name": "Aircraft cleaning spaces",
+    "color": "#a241ea",
+    "elements": []
+  },
+  {
+    "code": "SL_80_15_04",
+    "name": "Aircraft repair spaces",
+    "color": "#6c15b5",
+    "elements": []
+  },
+  {
+    "code": "SL_80_15_06",
+    "name": "Airport control spaces",
+    "color": "#1e65b9",
+    "elements": []
+  },
+  {
+    "code": "SL_80_15_79",
+    "name": "Spacecraft cleaning spaces",
+    "color": "#1650e8",
+    "elements": []
+  },
+  {
+    "code": "SL_80_15_81",
+    "name": "Spacecraft preparation spaces",
+    "color": "#cccc50",
+    "elements": []
+  },
+  {
+    "code": "SL_80_15_82",
+    "name": "Spacecraft repair spaces",
+    "color": "#b31156",
+    "elements": []
+  },
+  {
+    "code": "SL_80_20",
+    "name": "Cableways",
+    "color": "#29e13e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_20_13",
+    "name": "Cableways",
+    "color": "#6120b7",
+    "elements": []
+  },
+  {
+    "code": "SL_80_30",
+    "name": "Cable transport storage and maintenance spaces",
+    "color": "#4436e9",
+    "elements": []
+  },
+  {
+    "code": "SL_80_30_34",
+    "name": "Gondola repair and cleaning spaces",
+    "color": "#d82dc9",
+    "elements": []
+  },
+  {
+    "code": "SL_80_30_35",
+    "name": "Gondola storage spaces",
+    "color": "#4caddf",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35",
+    "name": "Road spaces",
+    "color": "#7632e2",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_04",
+    "name": "Arrestor beds",
+    "color": "#49e354",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_08",
+    "name": "Bus manoeuvring areas",
+    "color": "#4060ee",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_11",
+    "name": "Car manoeuvring areas",
+    "color": "#bd802e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_13",
+    "name": "Carriageways",
+    "color": "#972499",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_16",
+    "name": "Central reservations",
+    "color": "#125cc2",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_18",
+    "name": "Crossover spaces",
+    "color": "#9e286a",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_19",
+    "name": "Cycle crossings",
+    "color": "#d4be4b",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_20",
+    "name": "Cycle lanes",
+    "color": "#aa2869",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_22",
+    "name": "Diversion routes",
+    "color": "#e014d3",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_36",
+    "name": "Hard shoulders",
+    "color": "#605fcd",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_37",
+    "name": "Hard standings",
+    "color": "#32d07f",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_39",
+    "name": "Highway pull-offs",
+    "color": "#a49032",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_40",
+    "name": "Highway roundabouts",
+    "color": "#d023bc",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_42",
+    "name": "Intersections",
+    "color": "#2d2ccc",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_44",
+    "name": "Junctions",
+    "color": "#c84151",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_45",
+    "name": "Lanes",
+    "color": "#c6ba31",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_46",
+    "name": "Lay-bys and passing places",
+    "color": "#28e58d",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_57",
+    "name": "Non-motorized use crossings",
+    "color": "#1ddc77",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_59",
+    "name": "Oxbow laybys",
+    "color": "#c11941",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_62",
+    "name": "Pedestrian crossings",
+    "color": "#bd3b38",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_63",
+    "name": "Pedestrian routes",
+    "color": "#ba6632",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_64",
+    "name": "Pedestrian refuges and islands",
+    "color": "#9233b9",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_66",
+    "name": "Police ramps",
+    "color": "#1d77bc",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_70",
+    "name": "Railway crossings",
+    "color": "#a27620",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_71",
+    "name": "Refuge areas",
+    "color": "#50b73c",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_72",
+    "name": "Roadside rest areas",
+    "color": "#a624b1",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_74",
+    "name": "Road sections",
+    "color": "#ab1a24",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_77",
+    "name": "Side reservations",
+    "color": "#59b6d2",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_78",
+    "name": "Side road carriageways",
+    "color": "#5833eb",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_80",
+    "name": "Slip road carriageways",
+    "color": "#a12f75",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_81",
+    "name": "Soft shoulders",
+    "color": "#de6539",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_87",
+    "name": "Taxi ranks",
+    "color": "#8f9d16",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_90",
+    "name": "Truck manoeuvring areas",
+    "color": "#ca1f1d",
+    "elements": []
+  },
+  {
+    "code": "SL_80_35_94",
+    "name": "Vaulted spaces",
+    "color": "#c61881",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45",
+    "name": "Vehicle storage spaces",
+    "color": "#c937d6",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45_09",
+    "name": "Bus standing spaces",
+    "color": "#da484d",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45_11",
+    "name": "Car park attendant booths",
+    "color": "#2b3f8a",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45_13",
+    "name": "Car park ramps",
+    "color": "#94ed2d",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45_15",
+    "name": "Cycle parking spaces",
+    "color": "#962a7a",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45_40",
+    "name": "Indoor vehicle parking spaces",
+    "color": "#882c38",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45_59",
+    "name": "Outdoor vehicle parking spaces",
+    "color": "#d1491a",
+    "elements": []
+  },
+  {
+    "code": "SL_80_45_91",
+    "name": "Truck standing spaces",
+    "color": "#9e1e29",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50",
+    "name": "Railway spaces",
+    "color": "#3bc29b",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_11",
+    "name": "Carriage cleaning spaces",
+    "color": "#854ad4",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_24",
+    "name": "Double-sided platforms",
+    "color": "#5a1aa6",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_26",
+    "name": "Engine fuelling areas",
+    "color": "#5156cb",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_27",
+    "name": "Engine inspection pits",
+    "color": "#c2192e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_28",
+    "name": "Engine servicing areas",
+    "color": "#cc3041",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_29",
+    "name": "Engine wash areas",
+    "color": "#8117a9",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_47",
+    "name": "Light rail stops",
+    "color": "#65bd3f",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_50",
+    "name": "Marshalling yards",
+    "color": "#3e8add",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_58",
+    "name": "Railway overpasses",
+    "color": "#38a94b",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_70",
+    "name": "Rail repair spaces",
+    "color": "#30b73b",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_71",
+    "name": "Railway side reservations",
+    "color": "#a9d255",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_72",
+    "name": "Railway lines",
+    "color": "#9e2455",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_74",
+    "name": "Railway sections",
+    "color": "#e435bc",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_77",
+    "name": "Railway signal control spaces",
+    "color": "#7e2db0",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_79",
+    "name": "Signalling equipment room",
+    "color": "#319b40",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_80",
+    "name": "Single-sided platforms",
+    "color": "#9c33e6",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_85",
+    "name": "Stabling yards",
+    "color": "#a33ae2",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_88",
+    "name": "Track paralleling huts",
+    "color": "#cabd33",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_90",
+    "name": "Train stops",
+    "color": "#9f8926",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_92",
+    "name": "Railway underpasses",
+    "color": "#df8531",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_95",
+    "name": "Wagon decontamination spaces",
+    "color": "#318ecb",
+    "elements": []
+  },
+  {
+    "code": "SL_80_50_97",
+    "name": "Wagon maintenance spaces",
+    "color": "#d8573d",
+    "elements": []
+  },
+  {
+    "code": "SL_80_70",
+    "name": "Marine and waterways transport spaces",
+    "color": "#c4c544",
+    "elements": []
+  },
+  {
+    "code": "SL_80_70_11",
+    "name": "Canal lock chambers",
+    "color": "#32af7c",
+    "elements": []
+  },
+  {
+    "code": "SL_80_70_37",
+    "name": "Harbour locks",
+    "color": "#47e79a",
+    "elements": []
+  },
+  {
+    "code": "SL_80_90",
+    "name": "Transport hubs",
+    "color": "#a4bf2e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_92",
+    "name": "Grid systems",
+    "color": "#aa54d4",
+    "elements": []
+  },
+  {
+    "code": "SL_80_92_34",
+    "name": "Geospatial grids",
+    "color": "#864fe3",
+    "elements": []
+  },
+  {
+    "code": "SL_80_92_37",
+    "name": "Horizontal alignment grids",
+    "color": "#79a430",
+    "elements": []
+  },
+  {
+    "code": "SL_80_92_94",
+    "name": "Vertical alignment grids",
+    "color": "#63c22e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_94",
+    "name": "Bridge and structure spaces",
+    "color": "#4cc2e4",
+    "elements": []
+  },
+  {
+    "code": "SL_80_94_07",
+    "name": "Bearing shelves",
+    "color": "#7f13b1",
+    "elements": []
+  },
+  {
+    "code": "SL_80_94_09",
+    "name": "Bridge aprons",
+    "color": "#e2cb4a",
+    "elements": []
+  },
+  {
+    "code": "SL_80_94_71",
+    "name": "Retaining wall aprons",
+    "color": "#15a19e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96",
+    "name": "Tunnel and shaft spaces",
+    "color": "#bedc22",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96_15",
+    "name": "Concourse tunnels",
+    "color": "#a79728",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96_18",
+    "name": "Crossover tunnels",
+    "color": "#b6cf45",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96_20",
+    "name": "Drift tunnel portals",
+    "color": "#d55cd2",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96_58",
+    "name": "Overrun tunnels",
+    "color": "#d6222e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96_60",
+    "name": "Passageway tunnels",
+    "color": "#ca4d6e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96_64",
+    "name": "Platform tunnels",
+    "color": "#331a9e",
+    "elements": []
+  },
+  {
+    "code": "SL_80_96_78",
+    "name": "Sidings tunnels",
+    "color": "#36dc27",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98",
+    "name": "Transport kinematic envelopes",
+    "color": "#8d2d7b",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_09",
+    "name": "Bridge headrooms",
+    "color": "#bcd04c",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_15",
+    "name": "Collapse radius",
+    "color": "#bb2d69",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_46",
+    "name": "Lateral safety zones",
+    "color": "#23acc1",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_48",
+    "name": "Longitudinal safety zones",
+    "color": "#8833e6",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_75",
+    "name": "Safety clearance zones",
+    "color": "#dcd121",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_85",
+    "name": "Swept path areas",
+    "color": "#47cc5f",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_90",
+    "name": "Tunnel headrooms",
+    "color": "#ca30a8",
+    "elements": []
+  },
+  {
+    "code": "SL_80_98_97",
+    "name": "Working widths",
+    "color": "#5324b3",
+    "elements": []
+  },
+  {
+    "code": "SL_90",
+    "name": "General spaces",
+    "color": "#2eeb51",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10",
+    "name": "Circulation spaces",
+    "color": "#9c18bf",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_02",
+    "name": "Airlocks",
+    "color": "#3286d7",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_04",
+    "name": "Atriums",
+    "color": "#6fca43",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_08",
+    "name": "Breezeways",
+    "color": "#4d3eec",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_15",
+    "name": "Corridors",
+    "color": "#ddd639",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_16",
+    "name": "Covered walkways and internal bridges",
+    "color": "#121bb9",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_24",
+    "name": "Drop-off and collection areas",
+    "color": "#12b84f",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_27",
+    "name": "Entrance halls",
+    "color": "#9ba517",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_28",
+    "name": "Escalators",
+    "color": "#3d6deb",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_34",
+    "name": "Goods conveyors",
+    "color": "#a4d013",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_36",
+    "name": "Hallways",
+    "color": "#17cad5",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_46",
+    "name": "Landings",
+    "color": "#952d5d",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_47",
+    "name": "Lifts",
+    "color": "#3a99e4",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_51",
+    "name": "Lobbies",
+    "color": "#1db8af",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_64",
+    "name": "Porches",
+    "color": "#6022c2",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_68",
+    "name": "Public squares",
+    "color": "#a04d35",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_71",
+    "name": "Retail circulation spaces",
+    "color": "#d8586a",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_77",
+    "name": "Shelters",
+    "color": "#c65d20",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_87",
+    "name": "Stairways",
+    "color": "#2bc53a",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_90",
+    "name": "Travellators",
+    "color": "#eccb44",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_94",
+    "name": "Vestibules",
+    "color": "#b9d148",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_95",
+    "name": "Walkways",
+    "color": "#be1872",
+    "elements": []
+  },
+  {
+    "code": "SL_90_10_96",
+    "name": "Wheelchair circulation spaces",
+    "color": "#e01ed8",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20",
+    "name": "Common spaces",
+    "color": "#551fcb",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_01",
+    "name": "Accident and emergency waiting rooms",
+    "color": "#e66040",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_02",
+    "name": "Air spaces",
+    "color": "#29e7bd",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_04",
+    "name": "Audience seating areas",
+    "color": "#32adaf",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_05",
+    "name": "Audience standing areas",
+    "color": "#5f3ebd",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_08",
+    "name": "Breakout spaces",
+    "color": "#2c49c2",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_13",
+    "name": "Changing rooms",
+    "color": "#773199",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_14",
+    "name": "Cloakrooms",
+    "color": "#eb43de",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_15",
+    "name": "Corporate boxes and VIP seating",
+    "color": "#961e4f",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_16",
+    "name": "Customer service counter areas",
+    "color": "#3aae63",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_69",
+    "name": "Queuing areas",
+    "color": "#644ee3",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_82",
+    "name": "Spectator seating areas",
+    "color": "#d1ad2e",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_83",
+    "name": "Spectator standing areas",
+    "color": "#d87548",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_85",
+    "name": "Staffrooms",
+    "color": "#18ca3c",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_88",
+    "name": "Temporary seating areas",
+    "color": "#b330d6",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_89",
+    "name": "Ticket offices",
+    "color": "#a68d21",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_96",
+    "name": "Waiting rooms",
+    "color": "#32d8c0",
+    "elements": []
+  },
+  {
+    "code": "SL_90_20_98",
+    "name": "Work booths",
+    "color": "#ce1e77",
+    "elements": []
+  },
+  {
+    "code": "SL_90_30",
+    "name": "Construction voids",
+    "color": "#ca19d3",
+    "elements": []
+  },
+  {
+    "code": "SL_90_30_25",
+    "name": "Excavation volumes",
+    "color": "#23dd39",
+    "elements": []
+  },
+  {
+    "code": "SL_90_30_30",
+    "name": "Finishes allowances",
+    "color": "#49d97d",
+    "elements": []
+  },
+  {
+    "code": "SL_90_30_80",
+    "name": "Space proofing envelopes",
+    "color": "#ce21ac",
+    "elements": []
+  },
+  {
+    "code": "SL_90_30_90",
+    "name": "Tolerance zones",
+    "color": "#463fc0",
+    "elements": []
+  },
+  {
+    "code": "SL_90_40",
+    "name": "General levels",
+    "color": "#7aeb45",
+    "elements": []
+  },
+  {
+    "code": "SL_90_40_46",
+    "name": "Levels",
+    "color": "#6f10a8",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50",
+    "name": "Storage spaces",
+    "color": "#3c30c5",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_04",
+    "name": "Arms depots and armouries",
+    "color": "#31ea13",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_06",
+    "name": "Baggage storage areas",
+    "color": "#97ca19",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_07",
+    "name": "Battery stores",
+    "color": "#a60f8e",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_08",
+    "name": "Blood banks",
+    "color": "#722a97",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_09",
+    "name": "Boat storage spaces",
+    "color": "#86dc14",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_11",
+    "name": "Cargo storage areas",
+    "color": "#5191ce",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_12",
+    "name": "Carports",
+    "color": "#dac94b",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_13",
+    "name": "Chemicals stores",
+    "color": "#d6842c",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_14",
+    "name": "Clothes stores",
+    "color": "#d65b70",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_15",
+    "name": "Cold stores",
+    "color": "#4873c7",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_16",
+    "name": "Cleaners' cupboards",
+    "color": "#84bd16",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_17",
+    "name": "Cycle storage spaces",
+    "color": "#c8e13a",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_25",
+    "name": "Dungsteads",
+    "color": "#3669e9",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_27",
+    "name": "Equipment stores",
+    "color": "#59ca79",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_28",
+    "name": "Explosives and ordnance storerooms",
+    "color": "#1c809b",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_30",
+    "name": "Feed stores",
+    "color": "#3c26e0",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_31",
+    "name": "Flammable chemical stores",
+    "color": "#58e846",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_33",
+    "name": "Garages",
+    "color": "#1c4ac1",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_35",
+    "name": "General storerooms",
+    "color": "#44d1bb",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_36",
+    "name": "Goods stores",
+    "color": "#a6154d",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_37",
+    "name": "Grain stores",
+    "color": "#612dc5",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_38",
+    "name": "Hazardous waste storage spaces",
+    "color": "#6bcf20",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_44",
+    "name": "Janitor stores",
+    "color": "#2cdc9d",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_45",
+    "name": "Keg stores",
+    "color": "#4f4ecd",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_46",
+    "name": "Larders and pantries",
+    "color": "#b4601e",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_47",
+    "name": "Left luggage stores",
+    "color": "#3ce33d",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_48",
+    "name": "Locker rooms",
+    "color": "#8d2196",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_52",
+    "name": "Mineral storage spaces",
+    "color": "#af981e",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_54",
+    "name": "Morgues",
+    "color": "#41c4ca",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_55",
+    "name": "Mortuaries",
+    "color": "#e0e427",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_65",
+    "name": "Pharmaceutical stores",
+    "color": "#d37e2b",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_70",
+    "name": "Raw materials storage silos",
+    "color": "#4dd899",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_71",
+    "name": "Raw materials storage spaces",
+    "color": "#e7b13b",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_72",
+    "name": "Raw materials storage tanks",
+    "color": "#e51b19",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_77",
+    "name": "Secure storerooms",
+    "color": "#d1cc35",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_80",
+    "name": "Solid fuel storerooms",
+    "color": "#41ea18",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_84",
+    "name": "Storage rooms",
+    "color": "#7754ca",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_88",
+    "name": "Tissue and organ stores",
+    "color": "#41d986",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_90",
+    "name": "Vaults and strong rooms",
+    "color": "#28bcbc",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_93",
+    "name": "Walk-in wardrobes",
+    "color": "#cf30a2",
+    "elements": []
+  },
+  {
+    "code": "SL_90_50_98",
+    "name": "Wine cellars",
+    "color": "#32bac4",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60",
+    "name": "Unoccupied voids",
+    "color": "#479a23",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_01",
+    "name": "Access spaces",
+    "color": "#5fd1c0",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_02",
+    "name": "Air shafts",
+    "color": "#be2351",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_10",
+    "name": "Cavities",
+    "color": "#40e76f",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_12",
+    "name": "Chimneys",
+    "color": "#5cb215",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_13",
+    "name": "Chutes",
+    "color": "#d63f82",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_18",
+    "name": "Crawl spaces",
+    "color": "#45c2c2",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_49",
+    "name": "Lift pits",
+    "color": "#2d8e59",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_50",
+    "name": "Lift shafts",
+    "color": "#4033a4",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_51",
+    "name": "Light wells",
+    "color": "#bf3d38",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_64",
+    "name": "Platform voids",
+    "color": "#c65bca",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_72",
+    "name": "Roof surface spaces",
+    "color": "#383cac",
+    "elements": []
+  },
+  {
+    "code": "SL_90_60_74",
+    "name": "Roof voids",
+    "color": "#c74353",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90",
+    "name": "Plant and control spaces",
+    "color": "#1abb95",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_01",
+    "name": "Access floor voids",
+    "color": "#20b6a2",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_08",
+    "name": "Boiler rooms",
+    "color": "#ec8222",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_13",
+    "name": "Ceiling voids",
+    "color": "#40c1b5",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_15",
+    "name": "Control rooms",
+    "color": "#adb933",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_32",
+    "name": "Furnace rooms",
+    "color": "#34b918",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_42",
+    "name": "Incinerator rooms",
+    "color": "#a68617",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_48",
+    "name": "Lift machine rooms",
+    "color": "#6a45c1",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_64",
+    "name": "Plant rooms",
+    "color": "#a51ba7",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_68",
+    "name": "Pump rooms",
+    "color": "#ca38c1",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_77",
+    "name": "Server rooms",
+    "color": "#42b630",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_78",
+    "name": "Services shafts",
+    "color": "#23bca8",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_85",
+    "name": "Switch rooms",
+    "color": "#23963b",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_87",
+    "name": "Tank rooms",
+    "color": "#38d0cb",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_90",
+    "name": "Transformer rooms",
+    "color": "#1e9772",
+    "elements": []
+  },
+  {
+    "code": "SL_90_90_96",
+    "name": "Wall services voids",
+    "color": "#df13da",
+    "elements": []
+  }
+]

@@ -4,6 +4,7 @@ import React, {
   useState,
   useEffect,
   useRef,
+  useSyncExternalStore,
   useMemo,
   useCallback,
 } from "react";
@@ -71,6 +72,9 @@ import {
   Star,
   Cuboid,
   Search,
+  Loader2,
+  RotateCw,
+  Check,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -91,6 +95,19 @@ import {
   defaultExportFileName,
   normalizeExportFileName,
 } from "@/lib/export-file-name";
+import {
+  PRIMARY_UNICLASS_TABLE_COUNT,
+  UNICLASS_TABLES,
+  buildUniclassExportMeta,
+  isUniclassCode,
+  uniclassTableFromSetting,
+  type UniclassTableCode,
+} from "@/lib/uniclass";
+import { uniclassStore } from "@/lib/uniclass-store";
+import {
+  pickDefaultExportPreset,
+  type ExportClassificationPreset,
+} from "@/lib/classifications";
 import {
   Select,
   SelectContent,
@@ -147,6 +164,7 @@ export function ClassificationPanel() {
   const {
     classifications,
     addClassification,
+    addClassifications,
     removeClassification,
     updateClassification,
     toggleClassificationHighlight,
@@ -191,13 +209,11 @@ export function ClassificationPanel() {
   const [mapPropertyNameError, setMapPropertyNameError] = useState<
     string | null
   >(null);
-  const [defaultUniclassPr, setDefaultUniclassPr] = useState<
-    ClassificationItem[]
-  >([]);
-  const [isLoadingUniclass, setIsLoadingUniclass] = useState(true);
-  const [errorLoadingUniclass, setErrorLoadingUniclass] = useState<
-    string | null
-  >(null);
+  const uniclass = useSyncExternalStore(
+    uniclassStore.subscribe,
+    uniclassStore.getState,
+    uniclassStore.getState
+  );
 
   // State for eBKP-H
   const [defaultEBKPH, setDefaultEBKPH] = useState<ClassificationItem[]>([]);
@@ -223,7 +239,7 @@ export function ClassificationPanel() {
   const [hasAutoLoaded, setHasAutoLoaded] = useState(false);
 
   // ----- Export classification system metadata -----
-  const presetMeta: Record<"ebkp" | "cfc" | "eccc_bat" | "uniclass", ClassificationSystemMeta> = {
+  const presetMeta: Record<"ebkp" | "cfc" | "eccc_bat", ClassificationSystemMeta> = {
     ebkp: {
       name: "eBKP-H",
       source: "Bauen digital Schweiz / CRB",
@@ -245,18 +261,10 @@ export function ClassificationPanel() {
       description: "Code des coûts de construction par éléments - Bâtiment eCCC-Bât",
       referenceTokens: ["."],
     },
-    uniclass: {
-      name: "Uniclass 2015",
-      source: "NBS",
-      edition: "v1.11",
-      description: "Table PR – Products",
-      referenceTokens: ["_"],
-    },
   };
 
-  const [classificationPreset, setClassificationPreset] = useState<
-    "ebkp" | "cfc" | "eccc_bat" | "uniclass" | "custom"
-  >("custom");
+  const [userSelectedPreset, setUserSelectedPreset] =
+    useState<ExportClassificationPreset | null>(null);
   const [customMeta, setCustomMeta] = useState<ClassificationSystemMeta>({
     name: "MyClassification",
   });
@@ -301,30 +309,41 @@ export function ClassificationPanel() {
   const [exportFileName, setExportFileName] = useState("");
   const [exportError, setExportError] = useState<string | null>(null);
 
+  const ebkpCodeSet = useMemo(
+    () => new Set(defaultEBKPH.map((c) => c.code)),
+    [defaultEBKPH]
+  );
+  const cfcCodeSet = useMemo(
+    () => new Set(defaultCFC.map((c) => c.code)),
+    [defaultCFC]
+  );
+  const ecccBatCodeSet = useMemo(
+    () => new Set(defaultECCC_Bat.map((c) => c.code)),
+    [defaultECCC_Bat]
+  );
+
   // Detect which presets are relevant based on loaded classifications
   const hasEBKPPreset = useMemo(() => {
-    if (defaultEBKPH.length === 0) return false;
-    const ebkpCodes = new Set(defaultEBKPH.map((c) => c.code));
-    return Object.keys(classifications).some((code) => ebkpCodes.has(code));
-  }, [classifications, defaultEBKPH]);
+    if (ebkpCodeSet.size === 0) return false;
+    return Object.keys(classifications).some((code) => ebkpCodeSet.has(code));
+  }, [classifications, ebkpCodeSet]);
 
-  const hasUniclassPreset = useMemo(() => {
-    if (defaultUniclassPr.length === 0) return false;
-    const uniclassCodes = new Set(defaultUniclassPr.map((c) => c.code));
-    return Object.keys(classifications).some((code) => uniclassCodes.has(code));
-  }, [classifications, defaultUniclassPr]);
+  const hasUniclassPreset = useMemo(
+    () => Object.keys(classifications).some(isUniclassCode),
+    [classifications]
+  );
 
   const hasCFCPreset = useMemo(() => {
-    if (defaultCFC.length === 0) return false;
-    const cfcCodes = new Set(defaultCFC.map((c) => c.code));
-    return Object.keys(classifications).some((code) => cfcCodes.has(code));
-  }, [classifications, defaultCFC]);
+    if (cfcCodeSet.size === 0) return false;
+    return Object.keys(classifications).some((code) => cfcCodeSet.has(code));
+  }, [classifications, cfcCodeSet]);
 
   const hasECCC_BatPreset = useMemo(() => {
-    if (defaultECCC_Bat.length === 0) return false;
-    const ecccBatCodes = new Set(defaultECCC_Bat.map((c) => c.code));
-    return Object.keys(classifications).some((code) => ecccBatCodes.has(code));
-  }, [classifications, defaultECCC_Bat]);
+    if (ecccBatCodeSet.size === 0) return false;
+    return Object.keys(classifications).some((code) =>
+      ecccBatCodeSet.has(code)
+    );
+  }, [classifications, ecccBatCodeSet]);
 
   // Determine if any classifications have elements assigned
   const hasClassifiedElements = useMemo(() => {
@@ -452,27 +471,6 @@ export function ClassificationPanel() {
     } catch (e) {
       // ignore
     }
-    const fetchUniclassData = async () => {
-      setIsLoadingUniclass(true);
-      setErrorLoadingUniclass(null);
-      try {
-        const response = await fetch("/data/uniclass_pr.json");
-        if (!response.ok)
-          throw new Error(
-            `Failed to fetch Uniclass PR data: ${response.statusText}`
-          );
-        const data: ClassificationItem[] = await response.json();
-        setDefaultUniclassPr(data);
-      } catch (error) {
-        console.error("Error loading Uniclass PR data:", error);
-        setErrorLoadingUniclass(
-          error instanceof Error ? error.message : "Unknown error"
-        );
-      } finally {
-        setIsLoadingUniclass(false);
-      }
-    };
-
     const fetcheBKPHData = async () => {
       setIsLoadingEBKPH(true);
       setErrorLoadingEBKPH(null);
@@ -536,7 +534,6 @@ export function ClassificationPanel() {
       }
     };
 
-    fetchUniclassData();
     fetcheBKPHData();
     fetchCFCData();
     fetchECCC_BatData();
@@ -614,70 +611,37 @@ export function ClassificationPanel() {
     }
   }, [sortedClassificationEntries.length]); // Re-observe if the list appears/disappears
 
-  const handleAddAllUniclassPr = useCallback(() => {
-    if (!defaultUniclassPr || defaultUniclassPr.length === 0) return;
-    let addedCount = 0;
-    defaultUniclassPr.forEach((defClass) => {
-      if (!classifications[defClass.code]) {
-        addClassification(defClass);
-        addedCount++;
-      }
-    });
-    console.log(`Added ${addedCount} Uniclass Pr classifications.`);
-  }, [defaultUniclassPr, classifications, addClassification]);
+  const handleLoadUniclassTable = useCallback(
+    async (tableCode: UniclassTableCode) => {
+      const items = await uniclassStore.load(tableCode);
+      if (items) addClassifications(items);
+    },
+    [addClassifications]
+  );
 
   const handleAddAlleBKPH = useCallback(() => {
     if (!defaultEBKPH || defaultEBKPH.length === 0) return;
-    let addedCount = 0;
-    defaultEBKPH.forEach((defClass) => {
-      if (!classifications[defClass.code]) {
-        addClassification(defClass);
-        addedCount++;
-      }
-    });
-    console.log(`Added ${addedCount} eBKP-H classifications.`);
-  }, [defaultEBKPH, classifications, addClassification]);
+    addClassifications(defaultEBKPH);
+  }, [defaultEBKPH, addClassifications]);
 
   const handleAddAllCFC = useCallback(() => {
     if (!defaultCFC || defaultCFC.length === 0) return;
-    let addedCount = 0;
-    defaultCFC.forEach((defClass) => {
-      if (!classifications[defClass.code]) {
-        addClassification(defClass);
-        addedCount++;
-      }
-    });
-    console.log(`Added ${addedCount} CFC classifications.`);
-  }, [defaultCFC, classifications, addClassification]);
+    addClassifications(defaultCFC);
+  }, [defaultCFC, addClassifications]);
 
   const handleAddAllECCC_Bat = useCallback(() => {
     if (!defaultECCC_Bat || defaultECCC_Bat.length === 0) return;
-    let addedCount = 0;
-    defaultECCC_Bat.forEach((defClass) => {
-      if (!classifications[defClass.code]) {
-        addClassification(defClass);
-        addedCount++;
-      }
-    });
-    console.log(`Added ${addedCount} eCCC-Bat classifications.`);
-  }, [defaultECCC_Bat, classifications, addClassification]);
+    addClassifications(defaultECCC_Bat);
+  }, [defaultECCC_Bat, addClassifications]);
 
-  const areAllUniclassAdded = useCallback(() => {
-    if (
-      isLoadingUniclass ||
-      errorLoadingUniclass ||
-      defaultUniclassPr.length === 0
-    )
-      return false;
-    return defaultUniclassPr.every(
-      (defClass) => !!classifications[defClass.code]
-    );
-  }, [
-    isLoadingUniclass,
-    errorLoadingUniclass,
-    defaultUniclassPr,
-    classifications,
-  ]);
+  const isUniclassTableAdded = useCallback(
+    (code: UniclassTableCode) => {
+      const cached = uniclass.tables[code];
+      if (!cached || cached.length === 0) return false;
+      return cached.every((defClass) => !!classifications[defClass.code]);
+    },
+    [uniclass.tables, classifications]
+  );
 
   const areAlleBKPHAdded = useCallback(() => {
     if (isLoadingEBKPH || errorLoadingEBKPH || defaultEBKPH.length === 0)
@@ -705,15 +669,10 @@ export function ClassificationPanel() {
     try {
       const { defaultClassification, alwaysLoad } = JSON.parse(stored);
       if (!alwaysLoad) return;
-      if (
-        defaultClassification === "uniclass" &&
-        !isLoadingUniclass &&
-        !errorLoadingUniclass &&
-        defaultUniclassPr.length > 0 &&
-        !areAllUniclassAdded()
-      ) {
-        handleAddAllUniclassPr();
+      const uniclassTable = uniclassTableFromSetting(defaultClassification || "");
+      if (uniclassTable) {
         setHasAutoLoaded(true);
+        void handleLoadUniclassTable(uniclassTable.code);
       } else if (
         defaultClassification === "ebkph" &&
         !isLoadingEBKPH &&
@@ -746,24 +705,20 @@ export function ClassificationPanel() {
       console.error("Failed to auto load classifications", err);
     }
   }, [
-    isLoadingUniclass,
     isLoadingEBKPH,
     isLoadingCFC,
     isLoadingECCC_Bat,
-    defaultUniclassPr,
     defaultEBKPH,
     defaultCFC,
     defaultECCC_Bat,
-    errorLoadingUniclass,
     errorLoadingEBKPH,
     errorLoadingCFC,
     errorLoadingECCC_Bat,
     hasAutoLoaded,
-    areAllUniclassAdded,
     areAlleBKPHAdded,
     areAllCFCAdded,
     areAllECCC_BatAdded,
-    handleAddAllUniclassPr,
+    handleLoadUniclassTable,
     handleAddAlleBKPH,
     handleAddAllCFC,
     handleAddAllECCC_Bat,
@@ -918,9 +873,128 @@ export function ClassificationPanel() {
     );
   };
 
-  const selectedModelForExport = exportableModels.find(
-    (m) => m.id === selectedModelIdForExport
+  const selectedModelForExport = useMemo(
+    () => exportableModels.find((m) => m.id === selectedModelIdForExport),
+    [exportableModels, selectedModelIdForExport]
   );
+
+  const assignedCodesForSelectedModel = useMemo(() => {
+    if (!selectedModelForExport || selectedModelForExport.modelID === null) {
+      return [];
+    }
+    const codes: string[] = [];
+    for (const [code, item] of Object.entries(classifications)) {
+      const cls = item as ClassificationItem;
+      if (
+        cls.elements?.some(
+          (el) => el.modelID === selectedModelForExport.modelID
+        )
+      ) {
+        codes.push(code);
+      }
+    }
+    return codes;
+  }, [classifications, selectedModelForExport]);
+
+  const defaultExportPreset = useMemo(
+    () =>
+      pickDefaultExportPreset(
+        assignedCodesForSelectedModel,
+        Object.keys(classifications),
+        {
+          ebkp: ebkpCodeSet,
+          eccc_bat: ecccBatCodeSet,
+          cfc: cfcCodeSet,
+        }
+      ),
+    [
+      assignedCodesForSelectedModel,
+      classifications,
+      ebkpCodeSet,
+      ecccBatCodeSet,
+      cfcCodeSet,
+    ]
+  );
+
+  const classificationPreset: ExportClassificationPreset =
+    userSelectedPreset ?? defaultExportPreset;
+
+  const loadedUniclassCodeSets = useMemo(() => {
+    const sets: Partial<Record<UniclassTableCode, ReadonlySet<string>>> = {};
+    for (const [code, items] of Object.entries(uniclass.tables)) {
+      if (items && items.length > 0) {
+        sets[code as UniclassTableCode] = new Set(items.map((item) => item.code));
+      }
+    }
+    return sets;
+  }, [uniclass.tables]);
+
+  const uniclassExportMeta = useMemo(
+    () =>
+      buildUniclassExportMeta(
+        assignedCodesForSelectedModel,
+        loadedUniclassCodeSets
+      ),
+    [assignedCodesForSelectedModel, loadedUniclassCodeSets]
+  );
+
+  const getPresetMeta = (
+    preset: "ebkp" | "cfc" | "eccc_bat" | "uniclass"
+  ): ClassificationSystemMeta =>
+    preset === "uniclass" ? uniclassExportMeta : presetMeta[preset];
+
+  const loadingUniclassList = UNICLASS_TABLES.filter(
+    (table) => uniclass.loading[table.code]
+  );
+  const failedUniclassList = UNICLASS_TABLES.filter((table) =>
+    Boolean(uniclass.errors[table.code])
+  );
+  const isAnyUniclassLoading = loadingUniclassList.length > 0;
+  const defaultUniclassTable = uniclassTableFromSetting(
+    currentDefaultClassification
+  );
+
+  const renderUniclassMenuItems = () =>
+    UNICLASS_TABLES.map((table, idx) => {
+      const isLoading = Boolean(uniclass.loading[table.code]);
+      const error = uniclass.errors[table.code];
+      const isAdded = isUniclassTableAdded(table.code);
+      const isDefault = defaultUniclassTable?.code === table.code;
+      return (
+        <React.Fragment key={table.code}>
+          {idx === PRIMARY_UNICLASS_TABLE_COUNT && <DropdownMenuSeparator />}
+          <DropdownMenuItem
+            onSelect={() => {
+              void handleLoadUniclassTable(table.code);
+            }}
+            disabled={isLoading || isAdded}
+            className={
+              error ? "text-destructive focus:text-destructive" : undefined
+            }
+          >
+            <span className="flex-1 truncate">
+              <span className="font-mono font-medium">{table.code}</span>{" "}
+              <span className="text-muted-foreground">– {table.name}</span>
+            </span>
+            <span className="ml-2 text-xs text-muted-foreground tabular-nums">
+              {isLoading
+                ? t("buttons.loading")
+                : error
+                  ? t("buttons.retry")
+                  : `(${table.count})`}
+            </span>
+            {isLoading && <Loader2 className="ml-1 h-3.5 w-3.5 animate-spin" />}
+            {!isLoading && !error && isAdded && (
+              <Check className="ml-1 h-3.5 w-3.5 text-muted-foreground" />
+            )}
+            {!isLoading && error && <RotateCw className="ml-1 h-3.5 w-3.5" />}
+            {isDefault && (
+              <Star className="ml-1 h-3.5 w-3.5 text-yellow-400 fill-yellow-400" />
+            )}
+          </DropdownMenuItem>
+        </React.Fragment>
+      );
+    });
 
   // Returns true when the file was written, so the caller can close the form.
   const handleExportIFC = async (): Promise<boolean> => {
@@ -964,7 +1038,7 @@ export function ClassificationPanel() {
       const ifcData = await exportIfcWithClassificationsService(
         selectedModelForExport.rawBuffer,
         exportData,
-        classificationPreset === "custom" ? customMeta : presetMeta[classificationPreset]
+        classificationPreset === "custom" ? customMeta : getPresetMeta(classificationPreset)
       );
       downloadFile(
         ifcData,
@@ -1262,40 +1336,20 @@ export function ClassificationPanel() {
                     </DropdownMenuItem>
                   )}
 
-                {isLoadingUniclass && (
-                  <DropdownMenuItem disabled>
-                    {t("buttons.loadingUniclass")}
-                  </DropdownMenuItem>
-                )}
-                {errorLoadingUniclass && (
-                  <DropdownMenuItem disabled className="text-destructive">
-                    {t("buttons.uniclassError", {
-                      message: errorLoadingUniclass,
-                    })}
-                  </DropdownMenuItem>
-                )}
-                {!isLoadingUniclass &&
-                  !errorLoadingUniclass &&
-                  defaultUniclassPr.length > 0 && (
-                    <DropdownMenuItem
-                      onClick={handleAddAllUniclassPr}
-                      disabled={areAllUniclassAdded()}
-                    >
-                      {t("buttons.loadUniclass", {
-                        count: defaultUniclassPr.length,
-                      })}
-                      {currentDefaultClassification === "uniclass" && (
-                        <Star className="ml-2 h-4 w-4 text-yellow-400 fill-yellow-400" />
-                      )}
-                    </DropdownMenuItem>
-                  )}
-                {!isLoadingUniclass &&
-                  !errorLoadingUniclass &&
-                  defaultUniclassPr.length === 0 && (
-                    <DropdownMenuItem disabled>
-                      {t("buttons.noUniclassFound")}
-                    </DropdownMenuItem>
-                  )}
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>
+                    <span>{t("buttons.uniclass2015")}</span>
+                    {isAnyUniclassLoading && (
+                      <Loader2 className="ml-2 h-3.5 w-3.5 animate-spin" />
+                    )}
+                    {defaultUniclassTable && (
+                      <Star className="ml-2 h-4 w-4 text-yellow-400 fill-yellow-400" />
+                    )}
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent className="max-h-80 overflow-y-auto min-w-[16rem]">
+                    {renderUniclassMenuItems()}
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground px-2 py-1.5">
                   {t("sections.manageData")}
@@ -1363,6 +1417,64 @@ export function ClassificationPanel() {
           placeholder={t("classifications.searchPlaceholder")}
           className="w-full"
         />
+
+        {loadingUniclassList.length > 0 && (
+          <div className="flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+            <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
+            <span className="truncate">
+              {loadingUniclassList
+                .map((table) =>
+                  t("buttons.loadingUniclassTable", {
+                    code: table.code,
+                    name: table.name,
+                  })
+                )
+                .join(" · ")}
+            </span>
+          </div>
+        )}
+        {failedUniclassList.map((table) => (
+          <div
+            key={table.code}
+            role="alert"
+            className="flex items-center justify-between gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+              <span className="break-words">
+                {t("buttons.uniclassTableError", {
+                  code: table.code,
+                  name: table.name,
+                  message: uniclass.errors[table.code],
+                })}
+              </span>
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-6 px-2 text-xs"
+                onClick={() => {
+                  void handleLoadUniclassTable(table.code);
+                }}
+              >
+                <RotateCw className="mr-1 h-3 w-3" />
+                {t("buttons.retry")}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="h-6 w-6"
+                aria-label={t("buttons.dismiss")}
+                onClick={() => uniclassStore.dismissError(table.code)}
+              >
+                <X className="h-3.5 w-3.5" />
+              </Button>
+            </div>
+          </div>
+        ))}
 
         {/* "Add New Classification" Dialog - Restored */}
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -1730,22 +1842,26 @@ export function ClassificationPanel() {
                 {t("addClassification")}
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
-                {isLoadingUniclass ? (
-                  <Button disabled>{t("buttons.loadingUniclass")}</Button>
-                ) : errorLoadingUniclass ? (
-                  <Button variant="destructive" disabled>
-                    {t("buttons.uniclassError", { message: errorLoadingUniclass })}
-                  </Button>
-                ) : defaultUniclassPr.length > 0 ? (
-                  <Button
-                    onClick={handleAddAllUniclassPr}
-                    disabled={areAllUniclassAdded()}
-                  >
-                    {t("buttons.loadUniclass", { count: defaultUniclassPr.length })}
-                  </Button>
-                ) : (
-                  <Button disabled>{t("buttons.noUniclassFound")}</Button>
-                )}
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button disabled={isAnyUniclassLoading}>
+                      {isAnyUniclassLoading ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          {t("buttons.loading")}
+                        </>
+                      ) : (
+                        <>
+                          {t("buttons.uniclass2015")}
+                          <ChevronDown className="ml-2 h-4 w-4" />
+                        </>
+                      )}
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="max-h-80 overflow-y-auto min-w-[16rem]">
+                    {renderUniclassMenuItems()}
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 {isLoadingEBKPH ? (
                   <Button disabled>{t("buttons.loadingEbkph")}</Button>
                 ) : errorLoadingEBKPH ? (
@@ -1947,18 +2063,7 @@ export function ClassificationPanel() {
             open={exportPopoverOpen}
             onOpenChange={(open) => {
               if (open) {
-                const defaultPreset = hasEBKPPreset
-                  ? "ebkp"
-                  : hasECCC_BatPreset
-                    ? "eccc_bat"
-                    : hasCFCPreset
-                      ? "cfc"
-                      : hasUniclassPreset
-                        ? "uniclass"
-                        : "custom";
-                setClassificationPreset(
-                  defaultPreset as "ebkp" | "cfc" | "eccc_bat" | "uniclass" | "custom"
-                );
+                setUserSelectedPreset(null);
                 setShowAdvancedMeta(false);
                 setExportFileName(
                   defaultExportFileName(selectedModelForExport?.name ?? "")
@@ -2008,11 +2113,9 @@ export function ClassificationPanel() {
                   </Label>
                   <Select
                     value={classificationPreset}
-                    onValueChange={(val) =>
-                      setClassificationPreset(
-                        val as "ebkp" | "cfc" | "eccc_bat" | "uniclass" | "custom"
-                      )
-                    }
+                    onValueChange={(val) => {
+                      setUserSelectedPreset(val as ExportClassificationPreset);
+                    }}
                   >
                     <SelectTrigger className="w-full mt-1 h-8 text-sm">
                       <SelectValue placeholder="Choose" />
@@ -2022,7 +2125,7 @@ export function ClassificationPanel() {
                       {hasECCC_BatPreset && <SelectItem value="eccc_bat">eCCC-Bat</SelectItem>}
                       {hasCFCPreset && <SelectItem value="cfc">CFC</SelectItem>}
                       {hasUniclassPreset && (
-                        <SelectItem value="uniclass">Uniclass</SelectItem>
+                        <SelectItem value="uniclass">Uniclass 2015</SelectItem>
                       )}
                       <SelectItem value="custom">Custom</SelectItem>
                     </SelectContent>
@@ -2031,35 +2134,23 @@ export function ClassificationPanel() {
 
                 {classificationPreset !== "custom" && (
                   <div className="text-xs text-muted-foreground border rounded p-2">
-                    {Object.entries(
-                      classificationPreset === "ebkp"
-                        ? presetMeta.ebkp
-                        : classificationPreset === "cfc"
-                          ? presetMeta.cfc
-                          : classificationPreset === "eccc_bat"
-                            ? presetMeta.eccc_bat
-                            : presetMeta.uniclass
-                    ).map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-1">
-                        <span className="capitalize">{k}</span>
-                        <span className="text-right break-all">{v as string}</span>
-                      </div>
-                    ))}
+                    {Object.entries(getPresetMeta(classificationPreset))
+                      .filter(([, v]) => v !== undefined)
+                      .map(([k, v]) => (
+                        <div key={k} className="flex justify-between gap-1">
+                          <span className="capitalize">{k}</span>
+                          <span className="text-right break-all">
+                            {Array.isArray(v) ? v.join(", ") : String(v)}
+                          </span>
+                        </div>
+                      ))}
                     <Button
                       variant="link"
                       size="sm"
                       className="px-0 mt-1"
                       onClick={() => {
-                        const meta =
-                          classificationPreset === "ebkp"
-                            ? presetMeta.ebkp
-                            : classificationPreset === "cfc"
-                              ? presetMeta.cfc
-                              : classificationPreset === "eccc_bat"
-                                ? presetMeta.eccc_bat
-                                : presetMeta.uniclass;
-                        setCustomMeta(meta);
-                        setClassificationPreset("custom");
+                        setCustomMeta(getPresetMeta(classificationPreset));
+                        setUserSelectedPreset("custom");
                         setShowAdvancedMeta(true);
                       }}
                     >
@@ -2086,25 +2177,28 @@ export function ClassificationPanel() {
                         <Input
                           placeholder="Name"
                           value={customMeta.name ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, name: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, name: e.target.value });
+                          }}
                           className="col-span-2 h-8"
                         />
                         <Input
                           placeholder="Source"
                           value={customMeta.source ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, source: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, source: e.target.value });
+                          }}
                           className="col-span-2 h-8"
                         />
                         <Input
                           placeholder="Edition"
                           value={customMeta.edition ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, edition: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, edition: e.target.value });
+                          }}
                           className="h-8"
                         />
                         <Input
@@ -2112,9 +2206,10 @@ export function ClassificationPanel() {
                           title={t("classifications.editionDate")}
                           aria-label={t("classifications.editionDate")}
                           value={customMeta.editionDate ?? ""}
-                          onChange={(e) =>
-                            setCustomMeta({ ...customMeta, editionDate: e.target.value })
-                          }
+                          onChange={(e) => {
+                            setUserSelectedPreset("custom");
+                            setCustomMeta({ ...customMeta, editionDate: e.target.value });
+                          }}
                           className="h-8"
                         />
                       </div>
