@@ -74,21 +74,20 @@ export function uniclassTableFromSetting(settingValue: string): UniclassTableInf
  * Builds IFC classification-system metadata for Uniclass 2015 exports.
  * Description stays table-independent so re-exporting with additional tables
  * never leaves a stale table-specific description on the reused IfcClassification.
- * Edition fields are emitted only when every assigned Uniclass code belongs to
- * an already-loaded app table (and Pr is not mixed with other tables).
+ * Edition fields are emitted only when every assigned code, of any system,
+ * belongs to an already-loaded app table (and Pr is not mixed with other tables):
+ * the exporter writes all of them below this one system.
  */
 export function buildUniclassExportMeta(
   codes: Iterable<string>,
   loadedTableCodes: Readonly<Partial<Record<UniclassTableCode, ReadonlySet<string>>>> = {},
 ): ClassificationSystemMeta {
-  const uniclassCodes: string[] = [];
   const tables = new Set<UniclassTableCode>();
+  let allFromLoadedTables = true;
   for (const code of codes) {
     const table = getUniclassTableCode(code);
-    if (table) {
-      uniclassCodes.push(code);
-      tables.add(table);
-    }
+    if (table) tables.add(table);
+    if (!table || !loadedTableCodes[table]?.has(code)) allFromLoadedTables = false;
   }
 
   const meta: ClassificationSystemMeta = {
@@ -98,14 +97,7 @@ export function buildUniclassExportMeta(
     referenceTokens: ["_"],
   };
 
-  const allFromLoadedTables =
-    uniclassCodes.length > 0 &&
-    uniclassCodes.every((code) => {
-      const table = getUniclassTableCode(code)!;
-      return loadedTableCodes[table]?.has(code) ?? false;
-    });
-
-  if (allFromLoadedTables) {
+  if (allFromLoadedTables && tables.size > 0) {
     if (tables.size === 1 && tables.has("Pr")) {
       meta.edition = "v1.11";
     } else if (!tables.has("Pr")) {

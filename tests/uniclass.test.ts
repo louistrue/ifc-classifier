@@ -168,6 +168,9 @@ test("export metadata states edition only when every assigned Uniclass code is i
 
   // Unknown code in an otherwise loaded non-Pr table -> no edition.
   assert.deepEqual(buildUniclassExportMeta(["Ss_25_10", "Ss_99_99"], { Ss: ssCodes }), withoutEdition);
+
+  // A code of another system, exported below the same IfcClassification -> no edition.
+  assert.deepEqual(buildUniclassExportMeta(["Ss_25_10", "A01.01"], { Ss: ssCodes }), withoutEdition);
 });
 
 test("all 12 Uniclass static data files have valid codes, prefixes, counts, names, colors, and sort order", () => {

@@ -97,12 +97,12 @@ import {
 import {
   PRIMARY_UNICLASS_TABLE_COUNT,
   UNICLASS_TABLES,
-  UNICLASS_TABLE_BY_CODE,
   buildUniclassExportMeta,
   isUniclassCode,
   uniclassTableFromSetting,
   type UniclassTableCode,
 } from "@/lib/uniclass";
+import { uniclassLoader } from "@/lib/uniclass-loader";
 import {
   pickDefaultExportPreset,
   type ExportClassificationPreset,
@@ -179,6 +179,7 @@ export function ClassificationPanel() {
     unassignClassificationFromElement,
     unassignElementFromAllClassifications,
     removeAllClassifications,
+    getClearCount,
     exportClassificationsAsJson,
     exportClassificationsAsExcel,
     importClassificationsFromJson,
@@ -208,25 +209,13 @@ export function ClassificationPanel() {
   const [mapPropertyNameError, setMapPropertyNameError] = useState<
     string | null
   >(null);
-  const [uniclassCache, setUniclassCache] = useState<
-    Partial<Record<UniclassTableCode, ClassificationItem[]>>
-  >({});
+  const [uniclassCache, setUniclassCache] = useState(uniclassLoader.loaded);
   const [loadingUniclassTables, setLoadingUniclassTables] = useState<
     Partial<Record<UniclassTableCode, boolean>>
   >({});
   const [uniclassTableErrors, setUniclassTableErrors] = useState<
     Partial<Record<UniclassTableCode, string>>
   >({});
-  const uniclassCacheRef = useRef<
-    Partial<Record<UniclassTableCode, ClassificationItem[]>>
-  >({});
-  const uniclassInFlightRef = useRef<
-    Partial<Record<UniclassTableCode, Promise<void>>>
-  >({});
-  const clearEpochRef = useRef(0);
-  const desiredEpochRef = useRef<Partial<Record<UniclassTableCode, number>>>(
-    {}
-  );
 
   // State for eBKP-H
   const [defaultEBKPH, setDefaultEBKPH] = useState<ClassificationItem[]>([]);
@@ -626,83 +615,34 @@ export function ClassificationPanel() {
 
   const handleLoadUniclassTable = useCallback(
     async (tableCode: UniclassTableCode) => {
-      desiredEpochRef.current[tableCode] = clearEpochRef.current;
-
-      const cached = uniclassCacheRef.current[tableCode];
-      if (cached && cached.length > 0) {
-        setUniclassTableErrors((prev) => {
-          if (!prev[tableCode]) return prev;
-          const next = { ...prev };
-          delete next[tableCode];
-          return next;
-        });
-        addClassifications(cached);
-        return;
-      }
-
+      // Dropped when everything is removed before the download finishes, also
+      // when that happens in another instance of this panel
+      const clearCount = getClearCount();
       setLoadingUniclassTables((prev) => ({ ...prev, [tableCode]: true }));
-      setUniclassTableErrors((prev) => {
-        if (!prev[tableCode]) return prev;
-        const next = { ...prev };
-        delete next[tableCode];
-        return next;
-      });
-
-      if (uniclassInFlightRef.current[tableCode]) {
-        return uniclassInFlightRef.current[tableCode];
+      setUniclassTableErrors((prev) => ({ ...prev, [tableCode]: undefined }));
+      try {
+        const items = await uniclassLoader.load(tableCode);
+        setUniclassCache(uniclassLoader.loaded);
+        if (getClearCount() === clearCount) addClassifications(items);
+      } catch (error) {
+        console.error(`Error loading Uniclass ${tableCode} data:`, error);
+        if (getClearCount() !== clearCount) return;
+        setUniclassTableErrors((prev) => ({
+          ...prev,
+          [tableCode]: error instanceof Error ? error.message : "Unknown error",
+        }));
+      } finally {
+        setLoadingUniclassTables((prev) => ({ ...prev, [tableCode]: false }));
       }
-
-      const table = UNICLASS_TABLE_BY_CODE[tableCode];
-      const request = (async () => {
-        try {
-          const response = await fetch(table.file);
-          if (!response.ok) {
-            throw new Error(
-              `HTTP ${response.status} ${response.statusText}`.trim()
-            );
-          }
-          const data: unknown = await response.json();
-          if (!Array.isArray(data) || data.length === 0) {
-            throw new Error("Empty or invalid Uniclass table data");
-          }
-          const items = data as ClassificationItem[];
-          uniclassCacheRef.current[tableCode] = items;
-          setUniclassCache((prev) => ({ ...prev, [tableCode]: items }));
-          if (desiredEpochRef.current[tableCode] === clearEpochRef.current) {
-            addClassifications(items);
-          }
-        } catch (error) {
-          console.error(`Error loading Uniclass ${tableCode} data:`, error);
-          if (desiredEpochRef.current[tableCode] === clearEpochRef.current) {
-            setUniclassTableErrors((prev) => ({
-              ...prev,
-              [tableCode]:
-                error instanceof Error ? error.message : "Unknown error",
-            }));
-          }
-        } finally {
-          delete uniclassInFlightRef.current[tableCode];
-          setLoadingUniclassTables((prev) => {
-            if (!prev[tableCode]) return prev;
-            const next = { ...prev };
-            delete next[tableCode];
-            return next;
-          });
-        }
-      })();
-
-      uniclassInFlightRef.current[tableCode] = request;
-      return request;
     },
-    [addClassifications]
+    [addClassifications, getClearCount]
   );
 
-  const handleRemoveAllClassifications = useCallback(() => {
-    clearEpochRef.current += 1;
+  const handleRemoveAllClassifications = () => {
     setLoadingUniclassTables({});
     setUniclassTableErrors({});
     removeAllClassifications();
-  }, [removeAllClassifications]);
+  };
 
   const dismissUniclassError = useCallback((tableCode: UniclassTableCode) => {
     setUniclassTableErrors((prev) => {
@@ -1026,7 +966,7 @@ export function ClassificationPanel() {
   const uniclassExportMeta = useMemo(
     () =>
       buildUniclassExportMeta(
-        assignedCodesForSelectedModel.filter(isUniclassCode),
+        assignedCodesForSelectedModel,
         loadedUniclassCodeSets
       ),
     [assignedCodesForSelectedModel, loadedUniclassCodeSets]
