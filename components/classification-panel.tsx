@@ -178,9 +178,7 @@ export function ClassificationPanel() {
     loadedModels,
     selectedElement,
     selectedElements,
-    assignClassificationToElement,
-    unassignClassificationFromElement,
-    unassignElementFromAllClassifications,
+    updateClassificationAssignments,
     removeAllClassifications,
     exportClassificationsAsJson,
     exportClassificationsAsExcel,
@@ -782,25 +780,25 @@ export function ClassificationPanel() {
 
   const handleAssignSelected = () => {
     if (highlightedClassificationCode && selectedElements.length) {
-      selectedElements.forEach((el) =>
-        assignClassificationToElement(highlightedClassificationCode, el)
+      updateClassificationAssignments(
+        { type: "assign", code: highlightedClassificationCode },
+        selectedElements
       );
     }
   };
 
   const handleUnassignSelected = () => {
     if (highlightedClassificationCode && selectedElements.length) {
-      selectedElements.forEach((el) =>
-        unassignClassificationFromElement(highlightedClassificationCode, el)
+      updateClassificationAssignments(
+        { type: "unassign", code: highlightedClassificationCode },
+        selectedElements
       );
     }
   };
 
   const handleClearSelected = () => {
     if (selectedElements.length) {
-      selectedElements.forEach((el) =>
-        unassignElementFromAllClassifications(el)
-      );
+      updateClassificationAssignments({ type: "clear" }, selectedElements);
     }
   };
 

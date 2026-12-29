@@ -10,6 +10,10 @@ import React, {
   useMemo,
   useRef,
 } from "react";
+import {
+  applyClassificationAction,
+  type ClassificationAction,
+} from "@/lib/classification-assignments";
 import { ElementSet } from "@/lib/element-set";
 import {
   expandToOccurrences,
@@ -189,6 +193,10 @@ interface IFCContextType {
   importRulesFromExcel: (file: File) => Promise<void>;
   removeAllRules: () => void;
 
+  updateClassificationAssignments: (
+    action: ClassificationAction,
+    elements: readonly SelectedElementInfo[],
+  ) => void;
   assignClassificationToElement: (
     classificationCode: string,
     element: SelectedElementInfo,
@@ -1536,80 +1544,29 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
     [setClassifications],
   );
 
-  const assignClassificationToElement = useCallback(
-    (classificationCode: string, element: SelectedElementInfo) => {
-      setClassifications((prev) => {
-        const current = prev[classificationCode];
-        if (!current) return prev;
-        const already = current.elements?.some(
-          (el: SelectedElementInfo) =>
-            el.modelID === element.modelID &&
-            el.expressID === element.expressID,
-        );
-        if (already) return prev;
-        const updated = {
-          ...prev,
-          [classificationCode]: {
-            ...current,
-            elements: [...(current.elements || []), element],
-          },
-        };
-        return updated;
-      });
+  const updateClassificationAssignments = useCallback(
+    (action: ClassificationAction, elements: readonly SelectedElementInfo[]) => {
+      setClassifications((prev) => applyClassificationAction(prev, action, elements));
     },
     [setClassifications],
+  );
+
+  const assignClassificationToElement = useCallback(
+    (code: string, element: SelectedElementInfo) =>
+      updateClassificationAssignments({ type: "assign", code }, [element]),
+    [updateClassificationAssignments],
   );
 
   const unassignClassificationFromElement = useCallback(
-    (classificationCode: string, element: SelectedElementInfo) => {
-      setClassifications((prev) => {
-        const current = prev[classificationCode];
-        if (!current || !current.elements) return prev;
-        const newElements = current.elements.filter(
-          (el: SelectedElementInfo) =>
-            !(
-              el.modelID === element.modelID &&
-              el.expressID === element.expressID
-            ),
-        );
-        if (newElements.length === current.elements.length) return prev;
-        return {
-          ...prev,
-          [classificationCode]: { ...current, elements: newElements },
-        };
-      });
-    },
-    [setClassifications],
+    (code: string, element: SelectedElementInfo) =>
+      updateClassificationAssignments({ type: "unassign", code }, [element]),
+    [updateClassificationAssignments],
   );
 
   const unassignElementFromAllClassifications = useCallback(
-    (element: SelectedElementInfo) => {
-      setClassifications((prev) => {
-        let changed = false;
-        const updated: Record<string, any> = {};
-        for (const [code, item] of Object.entries(prev)) {
-          if (item.elements) {
-            const newEls = item.elements.filter(
-              (el: SelectedElementInfo) =>
-                !(
-                  el.modelID === element.modelID &&
-                  el.expressID === element.expressID
-                ),
-            );
-            if (newEls.length !== item.elements.length) {
-              changed = true;
-              updated[code] = { ...item, elements: newEls };
-            } else {
-              updated[code] = item;
-            }
-          } else {
-            updated[code] = item;
-          }
-        }
-        return changed ? updated : prev;
-      });
-    },
-    [setClassifications],
+    (element: SelectedElementInfo) =>
+      updateClassificationAssignments({ type: "clear" }, [element]),
+    [updateClassificationAssignments],
   );
 
   const getClassificationsForElement = useCallback(
@@ -1978,6 +1935,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
         removeClassification,
         removeAllClassifications,
         updateClassification,
+        updateClassificationAssignments,
         assignClassificationToElement,
         unassignClassificationFromElement,
         unassignElementFromAllClassifications,
