@@ -251,7 +251,12 @@ export class IfcParser {
     return new Promise((resolve, reject) => {
       const id = this.nextId++;
       this.pending.set(id, { resolve, reject, modelID });
-      this.port.postMessage({ id, method, args }, []);
+      try {
+        this.port.postMessage({ id, method, args }, []);
+      } catch (error) {
+        this.pending.delete(id);
+        reject(error);
+      }
     });
   }
 }
