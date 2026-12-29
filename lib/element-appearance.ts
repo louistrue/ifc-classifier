@@ -121,6 +121,27 @@ export function buildClassificationTints(
   return tints;
 }
 
+// Selection only needs membership in this model. Expand directly into the set
+// in the same order as expandToOccurrences, without creating occurrence refs.
+function selectedIdsInModel(
+  modelID: number,
+  elements: ElementRef[],
+  lookup?: ModelOccurrenceLookup,
+): Set<number> {
+  const selected = new Set<number>();
+  for (const element of elements) {
+    if (element.modelID !== modelID) continue;
+    const { expressID } = element;
+    const occurrences = lookup?.types.get(expressID) ?? lookup?.materials.get(expressID);
+    if (occurrences === undefined) {
+      selected.add(expressID);
+    } else {
+      for (let i = 0; i < occurrences.length; i++) selected.add(occurrences[i]);
+    }
+  }
+  return selected;
+}
+
 /**
  * Prepares the lookups for one model and returns how each of its elements
  * looks. In rising priority: classification colours, the highlighted
@@ -138,7 +159,7 @@ export function elementAppearance(
     perModel ? expandToOccurrences(refs, perModel) : refs;
 
   const hidden = new ElementSet(expand(state.userHiddenElements)).idsIn(modelID);
-  const selected = new ElementSet(expand(state.selectedElements)).idsIn(modelID);
+  const selected = selectedIdsInModel(modelID, state.selectedElements, perModel?.get(modelID));
 
   const tints: ReadonlyMap<number, Tint> | null = state.showAllClassificationColors
     ? (state.precomputedTints ??

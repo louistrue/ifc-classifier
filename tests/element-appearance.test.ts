@@ -52,6 +52,46 @@ test("hidden beats colours, selected beats hidden, other models do not matter", 
   assert.equal(of(3).visible, true);
 });
 
+test("selection expands only local types and materials, including overlaps and unused IDs", () => {
+  const local: ModelOccurrenceLookup = {
+    types: new Map([[100, [1, 1, 2]], [101, []]]),
+    materials: new Map([[100, [4]], [101, [5]], [200, [2, 3]], [201, []]]),
+  };
+  const other: ModelOccurrenceLookup = {
+    types: new Map([[100, [6]]]),
+    materials: new Map(),
+  };
+  const selection = state({
+    selectedElements: [el(100), el(100, 1), el(2), el(200), el(200), el(101), el(201)],
+    userHiddenElements: [el(3)],
+    previewElements: [el(6, 1)],
+    occurrenceLookup: new Map([[0, local], [1, other]]),
+  });
+  const selected = { visible: true, material: "selected" };
+  const hidden = { visible: false, material: "original" };
+  for (const occurrenceLookup of [selection.occurrenceLookup, local]) {
+    const of = elementAppearance(0, { ...selection, occurrenceLookup });
+    for (const id of [1, 2, 3]) assert.deepEqual(of(id), selected);
+    // A type wins even when empty. Expanded source IDs are never selected.
+    for (const id of [4, 5, 6, 100, 101, 200, 201]) assert.deepEqual(of(id), hidden);
+  }
+  const ofOther = elementAppearance(1, selection);
+  assert.deepEqual(ofOther(6), selected);
+  assert.deepEqual(ofOther(1), hidden);
+});
+
+test("selection keeps direct IDs when the model or the entire lookup is missing", () => {
+  const other: ModelOccurrenceLookup = { types: new Map([[100, [1]]]), materials: new Map() };
+  for (const occurrenceLookup of [undefined, new Map([[0, other]])]) {
+    const of = elementAppearance(1, state({
+      occurrenceLookup,
+      selectedElements: [el(100, 1), el(1), el(100, 1)],
+    }));
+    assert.deepEqual(of(100), { visible: true, material: "selected" });
+    assert.deepEqual(of(1), { visible: true, material: "original" });
+  }
+});
+
 test("ElementSet reports what is new and tells models apart", () => {
   const set = new ElementSet([el(1)]);
   assert.equal(set.add(el(1)), false);
