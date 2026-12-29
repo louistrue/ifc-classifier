@@ -32,8 +32,24 @@ export interface RuleCandidate {
 export interface RuleCandidateSource {
   elementsOfClasses: (classes: string[]) => Promise<ModelElement[]>;
   objects: () => Promise<ModelElement[]>;
+  objectIDs?: () => Promise<ReadonlySet<number>>;
   materials: () => Promise<ModelMaterial[]>;
   occurrenceLookup: () => Promise<ModelOccurrenceLookup>;
+}
+
+function collectObjectIDs(objects: ModelElement[]): ReadonlySet<number> {
+  return new Set(objects.map((el) => el.expressID));
+}
+
+/** Share one object snapshot and its lazy membership index within a single model and rule run. */
+export function createRuleObjectCache(loadObjects: RuleCandidateSource["objects"]) {
+  let objectsPromise: Promise<ModelElement[]> | undefined;
+  let idsPromise: Promise<ReadonlySet<number>> | undefined;
+  const objects = () => (objectsPromise ??= loadObjects());
+  return {
+    objects,
+    objectIDs: () => (idsPromise ??= objects().then(collectObjectIDs)),
+  };
 }
 
 /**
@@ -120,7 +136,9 @@ export async function candidatesForRule(
   }
   // target === "elements": occurrences only. A class filter can also name
   // entities that are no objects, such as IfcCartesianPoint.
-  const objectIDs = new Set((await source.objects()).map((el) => el.expressID));
+  const objectIDs = source.objectIDs
+    ? await source.objectIDs()
+    : collectObjectIDs(await source.objects());
   return base.filter((el) => objectIDs.has(el.expressID) && !lookup.types.has(el.expressID));
 }
 
