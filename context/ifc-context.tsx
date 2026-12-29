@@ -20,6 +20,7 @@ import { parseRulesFromJson, type RuleTarget } from "@/lib/rule-json";
 import {
   candidateClassesForRule,
   candidatesForRule,
+  createRuleObjectCache,
   matchesRuleConditions,
   materialMetaToParsedProperties,
   materialToParsedProperties,
@@ -536,7 +537,6 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
       modelID: number,
       preloadedByClass?: Map<string, ModelElement[]>,
     ): RuleCandidateSource => {
-      let objectsPromise: Promise<ModelElement[]> | null = null;
       return {
         elementsOfClasses: async (classes) => {
           if (preloadedByClass) {
@@ -556,10 +556,7 @@ export function IFCContextProvider({ children }: { children: ReactNode }) {
           }
           return activeParser.elementsOfClasses(modelID, classes);
         },
-        objects: () => {
-          objectsPromise ??= activeParser.objects(modelID);
-          return objectsPromise;
-        },
+        ...createRuleObjectCache(() => activeParser.objects(modelID)),
         materials: () => activeParser.materials(modelID),
         occurrenceLookup: () => activeParser.occurrenceLookup(modelID),
       };
